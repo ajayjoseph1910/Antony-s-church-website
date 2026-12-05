@@ -121,8 +121,8 @@ nav a.active {
     inset: 0;
     background-image:
         linear-gradient(
-            rgba(0, 0, 0, 0.548),
-            rgba(0, 0, 0, 0.548)
+            rgba(0, 0, 0,0.753),
+            rgba(0, 0, 0, 0.753)
         ),
         url("../home/hero1.png");
     background-size: cover;
@@ -148,27 +148,9 @@ nav a.active {
     align-items: center;
     padding: 70px 8%;
     color: white;
-    isolation: isolate;
+
 }
 
-.events-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("../home/hero1.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: -2;
-}
-
-.events-hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: -1;
-}
 
 .hero-content {
     width: 100%;
@@ -502,10 +484,10 @@ nav a.active {
     padding: 70px 20px;
     background:
         linear-gradient(
-            rgba(6, 25, 35, 0.90),
-            rgba(6, 25, 35, 0.90)
+            rgba(6, 25, 35, 0.929),
+            rgba(6, 25, 35, 0.929)
         ),
-        url("../home/hero1.png") center / cover no-repeat;
+
 }
 
 .welcome-content {
@@ -662,7 +644,7 @@ footer p {
     }
 
     .events-hero {
-        min-height: 55vh;
+        min-height: 73vh;
         padding: 55px 25px;
     }
 
@@ -741,7 +723,7 @@ footer p {
     }
 
     .events-hero {
-        min-height: 55vh;
+        min-height: 73vh;
         padding: 45px 18px;
     }
 

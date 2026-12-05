@@ -120,8 +120,8 @@ nav a.active {
     inset: 0;
     background-image:
         linear-gradient(
-            rgba(0, 0, 0, 0.548),
-            rgba(0, 0, 0, 0.548)
+            rgba(0, 0, 0, 0.763),
+            rgba(0, 0, 0, 0.763)
         ),
         url("../home/hero1.png");
     background-size: cover;
@@ -152,24 +152,7 @@ nav a.active {
     isolation: isolate;
 }
 
-.ministries-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("../home/hero1.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: -2;
-}
 
-.ministries-hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: -1;
-}
 
 .ministries-hero .small-title {
     color: #e5b84b;
@@ -310,12 +293,12 @@ nav a.active {
     min-height: 520px;
     background-image:
         linear-gradient(
-            rgba(6, 25, 35, 0.55),
-            rgba(6, 25, 35, 0.55)
+            rgba(0, 0, 0, 0.763),
+            rgba(0, 0, 0, 0.763)
         ),
         url("../home/hero1.png");
     background-size: cover;
-    background-position: center;
+    background-position: 70% center;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -442,10 +425,10 @@ nav a.active {
     padding: 70px 20px;
     background:
         linear-gradient(
-            rgba(6, 25, 35, 0.90),
-            rgba(6, 25, 35, 0.90)
+            rgba(6, 25, 35, 0.763),
+            rgba(6, 25, 35, 0.763)
         ),
-        url("../home/hero1.png") center / cover no-repeat;
+       
 }
 
 .welcome-content {
@@ -607,8 +590,9 @@ footer p {
     }
 
     .ministries-hero {
-        min-height: 55vh;
-        padding: 55px 25px;
+        min-height: 70vh;
+        height:auto;
+        padding: 90px 25px;
         margin-top: 0;
     }
 
@@ -708,8 +692,8 @@ footer p {
     }
 
     .ministries-hero {
-        min-height: 55vh;
-        padding: 45px 18px;
+        min-height: 70vh;
+        padding:90px 18px;
     }
 
     .ministries-hero .small-title {

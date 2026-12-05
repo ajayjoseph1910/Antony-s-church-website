@@ -112,21 +112,21 @@ nav a.active {
 
 .hero::before {
     content: "";
-    position: absolute;
+    position: fixed;
     inset: 0;
     background-image: url("hero1.png");
     background-size: cover;
-    background-position: center;
+    background-position:80% center;
     background-repeat: no-repeat;
-    z-index: 0;
+    z-index: -2;
 }
 
 .hero::after {
     content: "";
-    position: absolute;
+    position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 1;
+    background: rgba(0, 0, 0, 0.763);
+    z-index: -1;
 }
 
 .hero-content {
@@ -188,7 +188,28 @@ nav a.active {
     border: 1px solid #d6aa3c;
     color: white;
 }
+.hero {
+    position: relative;
+    overflow: visible;
+    margin-bottom: 0;
+}
 
+.hero-wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    z-index: 2;
+    transform: translateY(99%);
+    pointer-events: none;
+}
+
+.hero-wave svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
 /* QUICK INFO */
 .quick-info {
     display: grid;
@@ -261,7 +282,7 @@ nav a.active {
 
 /* MASS */
 .mass {
-    background: #071d28;
+    background: #071d2895;
     color: white;
     padding: 70px 8%;
     display: flex;
@@ -275,7 +296,7 @@ nav a.active {
 }
 
 .timing-card {
-    background: #102d3b;
+    background: #102d3b95;
     border: 1px solid #705a27;
     padding: 30px;
     min-width: 180px;
@@ -349,10 +370,16 @@ nav a.active {
     background: white;
 }
 
+.ministries-layout {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
 .ministry-container {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(4, 250px);
+    gap: 18px;
 }
 
 .ministry-container div {
@@ -363,6 +390,48 @@ nav a.active {
     line-height: 2;
 }
 
+.view-ministries {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    background: #e5b84b;
+    color: #061923;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.5;
+    max-width: 220px;
+    min-width: 180px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: 0.3s ease;
+}
+
+.view-ministries:hover {
+    background: #d6a936;
+    transform: translateY(-3px);
+}
+/* MOBILE */
+@media (max-width: 1100px) {
+    .ministries-layout {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .ministry-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .ministries-layout {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
 /* VERSE */
 .verse {
     background: #071d28;
@@ -386,7 +455,7 @@ nav a.active {
 /* GALLERY */
 .gallery {
     padding: 80px 8%;
-    background: #071d28;
+    background: #071d2895;
 }
 
 .gallery h2 {
@@ -949,4 +1018,188 @@ html[lang="ta"] .small-title {
     html[lang="ta"] .hero p {
         font-size: 14px;
     }
+}
+
+/* =========================================
+   SUNDAY ANNOUNCEMENTS
+========================================= */
+
+.sunday-announcements {
+    background: #061923e6;
+    padding: 85px 10%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative background */
+
+.sunday-announcements::before {
+    content: "✝";
+    position: absolute;
+    right: 5%;
+    top: 5px;
+    font-size: 220px;
+    color: rgba(229, 184, 75, 0.035);
+    pointer-events: none;
+}
+
+/* HEADER */
+
+.announcement-header {
+    text-align: center;
+    margin-bottom: 55px;
+    position: relative;
+    z-index: 1;
+}
+
+.announcement-tag {
+    display: inline-block;
+    color: #e5b84b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.announcement-header h2 {
+    font-family: Georgia, serif;
+    color: #fff;
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.announcement-header > p {
+    color: #c5ced0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.announcement-divider {
+    margin: 25px auto 0;
+    width: 150px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e5b84b;
+}
+
+.announcement-divider::before,
+.announcement-divider::after {
+    content: "";
+    height: 1px;
+    background: #b58b2e;
+    flex: 1;
+}
+
+/* ANNOUNCEMENT LIST */
+
+.announcement-list {
+    max-width: 950px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.announcement-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+
+    padding: 27px 30px;
+    margin-bottom: 16px;
+
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(229, 184, 75, 0.2);
+    border-left: 4px solid #e5b84b;
+
+    transition: 0.3s ease;
+}
+
+.announcement-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+    border-color: #e5b84b;
+}
+
+/* NUMBER */
+
+.announcement-number {
+    min-width: 45px;
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #e5b84b;
+    color: #061923;
+
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+
+    border-radius: 50%;
+}
+
+/* CONTENT */
+
+.announcement-content {
+    flex: 1;
+}
+
+.announcement-content h3 {
+    color: #f5d98e;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.announcement-content p {
+    color: #e0e6e6;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.announcement-empty {
+    color: #e0e6e6;
+    text-align: center;
+    padding: 30px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .sunday-announcements {
+        padding: 65px 6%;
+    }
+
+    .announcement-header h2 {
+        font-size: 32px;
+    }
+
+    .announcement-tag {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .announcement-item {
+        gap: 15px;
+        padding: 22px 16px;
+    }
+
+    .announcement-number {
+        min-width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .announcement-content h3 {
+        font-size: 18px;
+    }
+
+    .announcement-content p {
+        font-size: 13px;
+    }
+
 }

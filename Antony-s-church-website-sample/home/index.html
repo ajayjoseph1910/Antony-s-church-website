@@ -23,7 +23,7 @@
             <a href="../ministries/ministries.html" data-key="navMinistries">Ministries</a>
             <a href="../events/events.html" data-key="navEvents">Events</a>
             <a href="../gallery/gallery.html" data-key="navGallery">Gallery</a>
-            <a href="#contact" data-key="navContact">Contact</a>
+            <a href="../contact us/contact.html" data-i18n="navContact">Contact</a>
 
             <div class="language-switch">
                 <button type="button" id="englishBtn" class="active">English</button>
@@ -53,35 +53,44 @@
                    class="btn outline" data-key="learnMore">Learn More</a>
             </div>
         </div>
+        <div class="hero-wave">
+  <svg viewBox="0 0 1440 120"
+       preserveAspectRatio="none">
+    <path d="M0,40 C360,120 1080,120 1440,40 L1440,120 L0,120 Z"
+          fill="#0b3454"/>
+  </svg>
+</div>
     </section>
 
-    <!-- QUICK INFO -->
-    <section class="quick-info">
-        <div>
+<!-- SUNDAY ANNOUNCEMENTS -->
+<section class="sunday-announcements" id="announcements">
+
+    <div class="announcement-header">
+        <span class="announcement-tag">✦  ✦</span>
+
+        <h2 data-key="announcementHeading">
+            Sunday Announcements
+        </h2>
+
+        <p data-key="announcementSubtitle">
+            Important updates, events and messages from our parish family.
+        </p>
+
+        <div class="announcement-divider">
             <span>✝</span>
-            <h3 data-key="quickMass">Mass Timings</h3>
-            <p data-key="quickMassText">Sunday &amp; Weekday Masses</p>
         </div>
+    </div>
 
-        <div>
-            <span>🕊</span>
-            <h3 data-key="confession">Confession</h3>
-            <p data-key="confessionText">Every Saturday</p>
-        </div>
+    <div class="announcement-list" id="announcementList">
 
-        <div>
-            <span>🙏</span>
-            <h3 data-key="prayer">Prayer Requests</h3>
-            <p data-key="prayerText">Let us pray for you</p>
-        </div>
+        <!-- Announcement items are loaded dynamically here -->
 
-        <div>
-            <span>👥</span>
-            <h3 data-key="community">Our Community</h3>
-            <p data-key="communityText">A family in Christ</p>
-        </div>
-    </section>
+    </div>
 
+
+</section>
+
+</section>
     <!-- ABOUT -->
     <section class="about" id="about">
         <div class="church-image">
@@ -171,20 +180,41 @@
         </a>
     </section>
 
-    <!-- MINISTRIES -->
-    <section class="ministries" id="ministries">
-        <p class="small-title" data-key="ministriesLabel">OUR MINISTRIES</p>
-        <h2 data-key="ministriesHeading">Serving Together</h2>
+   <!-- MINISTRIES -->
+<section class="ministries" id="ministries">
+
+    <p class="small-title" data-key="ministriesLabel">OUR MINISTRIES</p>
+    <h2 data-key="ministriesHeading">Serving Together</h2>
+
+    <div class="ministries-layout">
 
         <div class="ministry-container">
-            <div>✝<br><span data-key="ministry1">Altar Servers</span></div>
-            <div>👩<br><span data-key="ministry2">Legion of Mary</span></div>
-            <div>👥<br><span data-key="ministry3">Youth Ministry</span></div>
-            <div>📖<br><span data-key="ministry4">Catechism</span></div>
-            <div>🎵<br><span data-key="ministry5">Choir</span></div>
-            <div>❤<br><span data-key="ministry6">Social Service</span></div>
+
+            <div>✝<br>
+                <span data-key="ministry1">New Ministry 1</span>
+            </div>
+
+            <div>🙏<br>
+                <span data-key="ministry2">New Ministry 2</span>
+            </div>
+
+            <div>👥<br>
+                <span data-key="ministry3">New Ministry 3</span>
+            </div>
+
+            <div>📖<br>
+                <span data-key="ministry4">New Ministry 4</span>
+            </div>
+
         </div>
-    </section>
+
+      <a href="../ministries/ministries.html" class="view-ministries"
+   data-key="viewAllMinistries">
+    View All Ministries →
+</a>
+    </div>
+
+</section>
 
     <!-- BIBLE VERSE -->
     <section class="verse">
@@ -226,7 +256,7 @@
 
         <div>
             <h3 data-key="footerContact">Contact</h3>
-            <p data-key="location">📍 St. Antony's Church</p>
+            <p  data-key="location">📍https://maps.app.goo.gl/a7RG4zzcchNQ1pmG9 </p>
             <p>📞 +91 XXXXX XXXXX</p>
             <p>✉️ church@email.com</p>
         </div>

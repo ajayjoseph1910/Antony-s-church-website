@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact St. Antony's Church for prayer requests, Mass intentions, events and general enquiries.">
+    <title>Contact Us | St. Antony's Church</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+
+    <!-- Fixed Header -->
+    <header>
+        <div class="logo">
+            <span class="cross">✝</span>
+            <span data-key="churchName">St. Antony's Church</span>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="../home/index.html" data-key="navHome">Home</a>
+            <a href="../about/about.html" data-key="navAbout">About</a>
+            <a href="../mass-timings/mass-timings.html" data-key="navMass">Mass Timings</a>
+            <a href="../ministries/ministries.html" data-key="navMinistries">Ministries</a>
+            <a href="../events/events.html" data-key="navEvents">Events</a>
+            <a href="../gallery/gallery.html" data-key="navGallery">Gallery</a>
+            <a href="../contact/contact.html" class="active" aria-current="page" data-key="navContact">Contact</a>
+
+            <div class="language-switch">
+                <button type="button" id="englishBtn" class="active">English</button>
+                <span>|</span>
+                <button type="button" id="tamilBtn">தமிழ்</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="contact-hero">
+            <div class="hero-content">
+                <p class="small-title" data-key="heroTagline">WE ARE HERE FOR YOU</p>
+                <h1 data-key="heroTitle">Contact Us</h1>
+                <p class="hero-description" data-key="heroDescription">
+                    Reach out to us for prayer requests, Mass intentions, events or any
+                    question about our parish. We would love to hear from you.
+                </p>
+                <a href="#location" class="hero-button" data-key="heroButton">View Location</a>
+            </div>
+        </section>
+
+        <!-- Contact Details -->
+        <section class="info-section" id="contact-details">
+            <div class="section-heading">
+                <p class="small-title" data-key="infoTagline">GET IN TOUCH</p>
+                <h2 data-key="infoTitle">Ways to Reach Us</h2>
+                <p data-key="infoDescription">
+                    Use any of the details below to contact the parish office.
+                    Replace these placeholders with your church's confirmed details.
+                </p>
+            </div>
+
+            <div class="info-grid">
+                <article class="info-card">
+                    <div class="card-icon" aria-hidden="true">📍</div>
+                    <h3 data-key="visitTitle">Visit Us</h3>
+                    <p class="info-label" data-key="visitLabel">Church Address</p>
+                    <p class="info-value" data-key="visitValue">Add church address</p>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon" aria-hidden="true">📞</div>
+                    <h3 data-key="callTitle">Call Us</h3>
+                    <p class="info-label" data-key="callLabel">Parish Office</p>
+                    <p class="info-value"><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></p>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon" aria-hidden="true">✉️</div>
+                    <h3 data-key="emailTitle">Email Us</h3>
+                    <p class="info-label" data-key="emailLabel">General Enquiries</p>
+                    <p class="info-value"><a href="mailto:church@email.com">church@email.com</a></p>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon" aria-hidden="true">🕊</div>
+                    <h3 data-key="hoursTitle">Office Hours</h3>
+                    <p class="info-label" data-key="hoursLabel">Parish Office</p>
+                    <p class="info-value" data-key="hoursValue">Add confirmed timing</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Location -->
+        <section class="location-section" id="location">
+            <div class="section-heading">
+                <p class="small-title" data-key="mapTagline">FIND US</p>
+                <h2 data-key="mapTitle">Our Location</h2>
+                <p data-key="mapNote">
+                    Parking and directions can be confirmed with the parish office.
+                </p>
+            </div>
+
+            <div class="map-box">
+             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d444.1354061867904!2d78.15072286396826!3d8.802267053746265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b03ef9f5582b1fd%3A0xc34651413d4be625!2sSt.%20Antony's%20Shrine!5e1!3m2!1sen!2sin!4v1796389294342!5m2!1sen!2sin" 
+             width="600" 
+             height="450" 
+             style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </section>
+
+        <!-- Prayer Invitation -->
+        <section class="prayer-section">
+            <div class="prayer-content">
+                <span class="prayer-cross" aria-hidden="true">✝</span>
+                <h2 data-key="prayerTitle">We Are Praying for You</h2>
+                <p data-key="prayerDescription">
+                    Share your prayer intentions with us and let us pray together
+                    as one family in Christ.
+                </p>
+                <a href="../home/index.html" class="prayer-button" data-key="backHome">Back to Home</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer matching the Home page -->
+    <footer id="contact">
+        <div class="footer-church">
+            <h2>✝ <span data-key="churchName">St. Antony's Church</span></h2>
+            <p data-key="footerTagline">Faith • Hope • Love</p>
+        </div>
+
+        <div class="footer-links">
+            <h3 data-key="quickLinks">Quick Links</h3>
+            <a href="../home/index.html" data-key="navHome">Home</a>
+            <a href="../about/about.html" data-key="navAbout">About</a>
+            <a href="../mass-timings/mass-timings.html" data-key="navMass">Mass Timings</a>
+            <a href="../events/events.html" data-key="navEvents">Events</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3 data-key="footerContact">Contact</h3>
+            <p data-key="location">📍 St. Antony's Church</p>
+            <p>📞 +91 XXXXX XXXXX</p>
+            <p>✉️ church@email.com</p>
+        </div>
+    </footer>
+
+    <div class="copyright">
+        © 2026 St. Antony's Church. <span data-key="copyright">All Rights Reserved.</span>
+    </div>
+
+    <script src="contact.js"></script>
+</body>
+</html>

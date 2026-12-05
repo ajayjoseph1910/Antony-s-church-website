@@ -58,12 +58,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         ministriesLabel: "OUR MINISTRIES",
         ministriesHeading: "Serving Together",
-        ministry1: "Altar Servers",
-        ministry2: "Legion of Mary",
-        ministry3: "Youth Ministry",
-        ministry4: "Catechism",
-        ministry5: "Choir",
-        ministry6: "Social Service",
+        ministry1: "parish council",
+        ministry2: "Parish priest",
+        ministry3: "anbiyangal",
+        ministry4: "Groups of Devotees",
+        viewAllMinistries: "View All Ministries →",
 
         verse: "“For I know the plans I have for you,”",
         verseRef: "— Jeremiah 29:11",
@@ -77,7 +76,9 @@ document.addEventListener("DOMContentLoaded", function () {
         quickLinks: "Quick Links",
         footerContact: "Contact",
         location: "📍 St. Antony's Church",
-        copyright: "All Rights Reserved."
+        copyright: "All Rights Reserved.",
+        announcementHeading: "Sunday Announcements",
+announcementSubtitle: "Important updates, events and messages from our parish family.",
     };
 
 
@@ -135,12 +136,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         ministriesLabel: "எங்கள் திருச்சபை பணிகள்",
         ministriesHeading: "ஒன்றிணைந்து சேவை செய்வோம்",
-        ministry1: "பலிபீடப் பணியாளர்கள்",
-        ministry2: "லெஜியன் ஆஃப் மேரி",
-        ministry3: "இளைஞர் பணி",
-        ministry4: "மறைக்கல்வி",
-        ministry5: "பாடகர் குழு",
-        ministry6: "சமூக சேவை",
+        ministry1: "பங்குப் பேரவை",
+        ministry2: "பங்குத்தந்தை",
+        ministry3: "அன்பியங்கள்",
+        ministry4: "பக்த சபைகள்",
+        viewAllMinistries: "அனைத்து பணிகளையும் காண்க →",
 
         verse: "“நான் உங்களுக்காக வைத்திருக்கும் திட்டங்களை அறிவேன்,”",
         verseRef: "— எரேமியா 29:11",
@@ -154,7 +154,9 @@ document.addEventListener("DOMContentLoaded", function () {
         quickLinks: "விரைவு இணைப்புகள்",
         footerContact: "தொடர்பு",
         location: "📍 புனித அந்தோணியார் திருச்சபை",
-        copyright: "All Rights Reserved."
+        copyright: "All Rights Reserved.",
+        announcementHeading: "ஞாயிறு அறிவிப்புகள்",
+announcementSubtitle: "நமது பங்கின் முக்கிய அறிவிப்புகள், நிகழ்வுகள் மற்றும் செய்திகள்.",
     };
 
 
@@ -256,24 +258,271 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // GALLERY IMAGE LIGHTBOX
-    document.querySelectorAll(".gallery-container img").forEach(function (image) {
+  // GALLERY IMAGE LIGHTBOX
+document.querySelectorAll(".gallery-container img").forEach(function (image) {
 
-        image.addEventListener("click", function () {
+    image.addEventListener("click", function () {
 
-            const lightbox = document.createElement("div");
-            lightbox.className = "image-lightbox";
+        const overlay = document.createElement("div");
 
-            const largeImage = document.createElement("img");
-            largeImage.src = image.src;
-            largeImage.alt = image.alt;
-
-            lightbox.appendChild(largeImage);
-            document.body.appendChild(lightbox);
-
-            lightbox.addEventListener("click", function () {
-                lightbox.remove();
-            });
+        // Apply styles directly so CSS errors cannot hide the overlay
+        Object.assign(overlay.style, {
+            position: "fixed",
+            inset: "0",
+            zIndex: "2147483647",
+            background: "rgba(0, 0, 0, 0.94)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "15px",
+            boxSizing: "border-box"
         });
+
+        const largeImage = new Image();
+
+        largeImage.src = image.currentSrc || image.src;
+        largeImage.alt = image.alt;
+
+        Object.assign(largeImage.style, {
+            maxWidth: "100%",
+            maxHeight: "100%",
+            width: "auto",
+            height: "auto",
+            objectFit: "contain",
+            display: "block"
+        });
+
+        overlay.appendChild(largeImage);
+        // Return arrow button
+const backButton = document.createElement("button");
+backButton.innerHTML = "&#8592;";
+backButton.setAttribute("aria-label", "Return to gallery");
+
+Object.assign(backButton.style, {
+    position: "absolute",
+    top: "20px",
+    left: "20px",
+    width: "48px",
+    height: "48px",
+    border:"None",
+    background: "rgba(6, 25, 35, 0.18)",
+    color: "#f9f9f9",
+    fontSize: "30px",
+    cursor: "pointer",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: "10"
+});
+
+backButton.addEventListener("click", function (event) {
+    event.stopPropagation();
+    overlay.remove();
+});
+
+overlay.appendChild(backButton);
+        document.body.appendChild(overlay);
+
+        // Tap outside the image to close
+        overlay.addEventListener("click", function () {
+            overlay.remove();
+        });
+
+        // Tapping the image itself should not close it
+        largeImage.addEventListener("click", function (event) {
+            event.stopPropagation();
+        });
+
     });
 
+});
+
+});
+
+
+/* =========================================
+   SUNDAY ANNOUNCEMENTS
+========================================= */
+
+/*
+    FUTURE STRUCTURE:
+
+    Admin Panel
+        ↓
+    Backend API
+        ↓
+    Database
+        ↓
+    Church Homepage
+
+    For now, sample data is used.
+    Later, loadAnnouncements() will fetch
+    announcements from the backend API.
+*/
+
+const sampleAnnouncements = [
+
+    {
+        id: 1,
+
+        title: {
+            en: "Parish Feast Celebration",
+            ta: "பங்கு திருவிழா"
+        },
+
+        description: {
+            en: "All parishioners are invited to participate in our upcoming parish feast celebrations.",
+            ta: "வரவிருக்கும் பங்கு திருவிழாவில் அனைத்து பங்கு மக்களும் கலந்து கொள்ள அன்புடன் அழைக்கப்படுகிறார்கள்."
+        },
+
+        order: 1
+    },
+
+    {
+        id: 2,
+
+        title: {
+            en: "Youth Fellowship Meeting",
+            ta: "இளைஞர் இயக்கக் கூட்டம்"
+        },
+
+        description: {
+            en: "All youth members are requested to attend the upcoming fellowship meeting.",
+            ta: "அனைத்து இளைஞர்களும் வரவிருக்கும் கூட்டத்தில் கலந்து கொள்ளுமாறு கேட்டுக்கொள்ளப்படுகிறார்கள்."
+        },
+
+        order: 2
+    },
+
+    {
+        id: 3,
+
+        title: {
+            en: "Special Prayer Gathering",
+            ta: "சிறப்பு ஜெபக் கூட்டம்"
+        },
+
+        description: {
+            en: "Join our parish community for a special time of prayer and spiritual reflection.",
+            ta: "சிறப்பு ஜெபத்திலும் ஆன்மீகச் சிந்தனையிலும் பங்கேற்க எங்கள் பங்குச் சமூகத்துடன் இணையுங்கள்."
+        },
+
+        order: 3
+    }
+
+];
+
+
+/* Render announcements */
+
+function renderAnnouncements(announcements) {
+
+    const list = document.getElementById("announcementList");
+
+    if (!list) return;
+
+    const language =
+        document.documentElement.lang === "ta" ? "ta" : "en";
+
+    list.replaceChildren();
+
+    if (!announcements || announcements.length === 0) {
+
+        const emptyMessage = document.createElement("p");
+
+        emptyMessage.className = "announcement-empty";
+
+        emptyMessage.textContent =
+            language === "ta"
+                ? "தற்போது அறிவிப்புகள் எதுவும் இல்லை."
+                : "There are no announcements at the moment.";
+
+        list.appendChild(emptyMessage);
+
+        return;
+    }
+
+    announcements
+        .slice()
+        .sort((a, b) => a.order - b.order)
+        .forEach((announcement, index) => {
+
+            const item = document.createElement("article");
+            item.className = "announcement-item";
+
+            const number = document.createElement("div");
+            number.className = "announcement-number";
+            number.textContent = index + 1;
+
+            const content = document.createElement("div");
+            content.className = "announcement-content";
+
+            const title = document.createElement("h3");
+            title.textContent = announcement.title[language];
+
+            const description = document.createElement("p");
+            description.textContent =
+                announcement.description[language];
+
+            content.appendChild(title);
+            content.appendChild(description);
+
+            item.appendChild(number);
+            item.appendChild(content);
+
+            list.appendChild(item);
+
+        });
+
+}
+
+
+/* Load announcements */
+
+async function loadAnnouncements() {
+
+    let announcements;
+
+    try {
+
+        /*
+          FUTURE:
+          Replace this URL with your actual backend API endpoint.
+        */
+
+        const response = await fetch("/api/announcements");
+
+        if (!response.ok) {
+            throw new Error("Announcement API unavailable");
+        }
+
+        announcements = await response.json();
+
+    } catch (error) {
+
+        // Temporary fallback until backend is developed.
+        announcements = sampleAnnouncements;
+
+    }
+
+    renderAnnouncements(announcements);
+
+}
+
+
+/* Initial load */
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadAnnouncements();
+});
+
+
+/* Re-render when language changes */
+
+document.getElementById("englishBtn")?.addEventListener("click", () => {
+    loadAnnouncements();
+});
+
+document.getElementById("tamilBtn")?.addEventListener("click", () => {
+    loadAnnouncements();
 });
