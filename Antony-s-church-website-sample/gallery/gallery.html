@@ -13,57 +13,36 @@
 
     <div class="page-content">
 
-        <!-- NAVBAR -->
-        <header>
-            <a class="logo" href="../home/index.html">
-                <span class="cross">✝</span>
-                <span>St. Antony's Church</span>
-            </a>
+       <!-- TOP HEADER -->
+<header class="top-header">
+    <div class="logo">✝ <span data-translate="logo">St. Antony's Church</span></div>
+    <div class="header-contact">
+        <a href="tel:+91XXXXXXXXXX">☎ +91 XXXXX XXXXX</a>
+        <a href="mailto:church@email.com">✉ church@email.com</a>
+    </div>
+</header>
 
-            <nav>
-                <a href="../home/index.html" data-translate="home">Home</a>
-                <a href="../about/about.html" data-translate="about">About</a>
-                <a href="../mass-timings/mass-timings.html"
-                   data-translate="mass">Mass Timings</a>
-                <a href="../ministries/ministries.html"
-                   data-translate="ministries">Ministries</a>
-                <a href="../events/events.html" data-translate="events">Events</a>
-                <a href="../gallery/gallery.html" class="active"
-                   data-translate="gallery">Gallery</a>
-                <a href="../contact us/contact.html" data-i18n="navContact">Contact</a>
+<!-- HERO IMAGE -->
+<section class="gallery-hero"></section>
 
-                <div class="language-switch">
-                    <button type="button" id="englishBtn" class="selected">
-                        English
-                    </button>
-                    <span>|</span>
-                    <button type="button" id="tamilBtn">
-                        தமிழ்
-                    </button>
-                </div>
-            </nav>
-        </header>
+<!-- MAIN NAVIGATION (UNDER THE HERO) -->
+<div class="main-navigation">
+    <nav aria-label="Main navigation">
+        <a href="../home/index.html" data-translate="home">Home</a>
+        <a href="../about/about.html" data-translate="about">About</a>
+        <a href="../mass-timings/mass-timings.html" data-translate="mass">Mass Timings</a>
+        <a href="../ministries/ministries.html" data-translate="ministries">Ministries</a>
+        <a href="../events/events.html" data-translate="events">Events</a>
+        <a href="gallery.html" class="active" data-translate="gallery">Gallery</a>
+        <a href="../contact us/contact.html" data-translate="contact">Contact</a>
+    </nav>
 
-        <!-- HERO -->
-        <section class="gallery-hero">
-            <div class="hero-content">
-                <p class="small-title" data-translate="heroLabel">
-                    OUR GALLERY
-                </p>
-
-                <h1 data-translate="heroTitle">Moments of Faith</h1>
-
-                <p class="subtitle" data-translate="heroSubtitle">
-                    Memories from our parish family
-                </p>
-
-                <p class="intro" data-translate="heroIntro">
-                    A collection of moments that reflect the life, faith
-                    and community of St. Antony's Church.
-                </p>
-            </div>
-        </section>
-
+    <div class="language-switch">
+        <button type="button" id="englishBtn" class="selected">English</button>
+        <span>|</span>
+        <button type="button" id="tamilBtn">தமிழ்</button>
+    </div>
+</div>
         <!-- GALLERY SECTION -->
         <section class="gallery-section">
             <div class="section-heading">
@@ -189,17 +168,28 @@
             </div>
         </section>
 
-        <!-- FOOTER / CONTACT TARGET -->
-        <footer id="contact">
-            <h3>St. Antony's Church</h3>
-            <p data-translate="tagline">A Home for Prayer, a Family in Christ</p>
-            <div class="footer-line"></div>
-            <p class="copyright" data-translate="copyright">
-                © 2026 St. Antony's Church. All Rights Reserved.
-            </p>
-        </footer>
-
+       <!-- FOOTER -->
+<footer id="contact">
+    <div>
+        <h2>✝ <span data-translate="footerChurch">St. Antony's Church</span></h2>
+        <p data-translate="footerTag">Faith • Hope • Love</p>
     </div>
+    <div>
+        <h3 data-translate="quickLinks">Quick Links</h3>
+        <a href="../home/index.html" data-translate="home">Home</a>
+        <a href="../about/about.html" data-translate="about">About</a>
+        <a href="../mass-timings/mass-timings.html" data-translate="mass">Mass Timings</a>
+        <a href="../events/events.html" data-translate="events">Events</a>
+    </div>
+    <div>
+        <h3 data-translate="footerContact">Contact</h3>
+        <p>📞 +91 XXXXX XXXXX</p>
+        <p>✉️ church@email.com</p>
+    </div>
+</footer>
+<div class="copyright" data-translate="copyright">
+    © 2026 St. Antony's Church. All Rights Reserved.
+</div>
 
     <script src="gallery.js"></script>
 </body>

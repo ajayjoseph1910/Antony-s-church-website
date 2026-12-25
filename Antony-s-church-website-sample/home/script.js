@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
         navGallery: "Gallery",
         navContact: "Contact",
 
-        logo: "St. Antony's Church",
+        logo: "St. Antony's Shrine",
         welcome: "WELCOME TO",
         heroTitle: "St. Antony's Church",
         heroSubtitle: "A Home for Prayer, A Family in Christ",
@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
         communityText: "A family in Christ",
 
         aboutLabel: "ABOUT US",
-        aboutHeading: "St. Antony's Church",
+        aboutHeading: "St. Antony's Shrine",
         aboutText: "St. Antony's Church is a place of worship, prayer and community. We come together as one family to grow in faith and live the Gospel in our daily lives.",
         ourStory: "Our Story →",
 

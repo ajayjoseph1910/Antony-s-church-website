@@ -20,29 +20,25 @@ const ministryTranslations = {
     "Through our ministries, parishioners of every age can pray, learn, serve and grow together as one family in Christ.":
         "எங்கள் பணிக்குழுக்கள் மூலம், எல்லா வயதினரும் ஜெபிக்கவும், கற்கவும், சேவை செய்யவும், கிறிஸ்துவில் ஒரே குடும்பமாக ஒன்றாக வளரவும் முடியும்.",
 
-    "Altar Servers": "பலிபீடப் பணியாளர்கள்",
-    "Serving at the altar with reverence and devotion during Holy Mass and other liturgical celebrations.":
-        "திருப்பலி மற்றும் பிற வழிபாட்டு நிகழ்வுகளின்போது பயபக்தியுடனும் அர்ப்பணிப்புடனும் பலிபீடத்தில் சேவை செய்தல்.",
+       "Parish Council": "பங்குப் பேரவை",
+    "The elected representatives who help the parish priest guide and manage the life of the parish.":
+        "பங்குத்தந்தைக்குத் துணையாக பங்கின் வாழ்வை வழிநடத்தவும் நிர்வகிக்கவும் உதவும் தேர்ந்தெடுக்கப்பட்ட பிரதிநிதிகள்.",
+    "MEMBERS": "உறுப்பினர்கள்",
 
-    "Legion of Mary": "மரியாவின் சேனை",
-    "A ministry dedicated to prayer, service and helping others through the love of Mary.":
-        "அன்னை மரியாவின் அன்பின் வழியாக ஜெபம், சேவை மற்றும் பிறருக்கு உதவுதல் ஆகியவற்றில் அர்ப்பணிக்கப்பட்ட பணிக்குழு.",
+    "Parish Priest": "பங்குத்தந்தை",
+    "Our shepherd, who leads the parish in worship, the sacraments and pastoral care.":
+        "வழிபாடு, அருளடையாளங்கள் மற்றும் மேய்ப்புப் பணியில் பங்கை வழிநடத்தும் நமது மேய்ப்பர்.",
+    "OUR PRIESTS": "குருக்கள்",
 
-    "Youth Ministry": "இளைஞர் பணிக்குழு",
-    "Encouraging young people to grow in faith, friendship, responsibility and Christian service.":
-        "இளைஞர்கள் விசுவாசம், நட்பு, பொறுப்புணர்வு மற்றும் கிறிஸ்தவ சேவையில் வளர ஊக்குவித்தல்.",
+    "Anbiyangal": "அன்பியங்கள்",
+    "Small Christian communities formed by neighbouring families, who meet to pray, share and support one another.":
+        "அருகிலுள்ள குடும்பங்கள் இணைந்து ஜெபிக்கவும், பகிரவும், ஒருவருக்கொருவர் துணை நிற்கவும் கூடும் சிறு கிறிஸ்தவ சமூகங்கள்.",
+    "AREAS": "பகுதிகள்",
 
-    "Catechism": "மறைக்கல்வி",
-    "Helping children and young people learn about Jesus Christ, Scripture and the Catholic faith.":
-        "குழந்தைகளும் இளைஞர்களும் இயேசு கிறிஸ்து, திருவிவிலியம் மற்றும் கத்தோலிக்க விசுவாசத்தை அறிந்துகொள்ள உதவுதல்.",
-
-    "Choir": "பாடகர் குழு",
-    "Leading the parish community in worship through music and joyful praise.":
-        "இசை மற்றும் மகிழ்ச்சியான புகழ்பாடல்கள் மூலம் பங்கு மக்களை வழிபாட்டில் வழிநடத்துதல்.",
-
-    "Social Service": "சமூக சேவை",
-    "Reaching out to those in need and putting Christian love into action through service and compassion.":
-        "தேவையில் இருப்பவர்களுக்கு உதவி செய்து, சேவை மற்றும் இரக்கத்தின் மூலம் கிறிஸ்தவ அன்பைச் செயல்படுத்துதல்.",
+    "Groups of Devotees": "பக்த சபைகள்",
+    "Prayer groups and associations that strengthen the faith and devotion of the parish.":
+        "பங்கின் விசுவாசத்தையும் பக்தியையும் வலுப்படுத்தும் ஜெபக் குழுக்களும் சபைகளும்.",
+    "GROUPS": "குழுக்கள்",
 
     "SERVING TOGETHER": "ஒன்றிணைந்து சேவை செய்வோம்",
     "Everyone has a place": "ஒவ்வொருவருக்கும் ஓர் இடம் உண்டு",
@@ -81,9 +77,10 @@ const ministryTranslations = {
     "Discover your gifts, meet your parish family and become part of the life of St. Antony's Church.":
         "உங்கள் திறமைகளைக் கண்டறிந்து, பங்கு குடும்பத்தினரைச் சந்தித்து, புனித அந்தோணியார் ஆலயத்தின் வாழ்க்கையில் பங்கேற்க வாருங்கள்.",
 
-    "A Home for Prayer, a Family in Christ": "ஜெபத்தின் இல்லம், கிறிஸ்துவில் ஒரு குடும்பம்",
-    "© 2026 St. Antony's Church.": "© 2026 புனித அந்தோணியார் ஆலயம்.",
-    "All Rights Reserved.": "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+       "Quick Links": "விரைவு இணைப்புகள்",
+    "Faith • Hope • Love": "விசுவாசம் • நம்பிக்கை • அன்பு",
+    "© 2026 St. Antony's Church. All Rights Reserved.":
+        "© 2026 புனித அந்தோணியார் ஆலயம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
 };
 
 const englishBtn = document.getElementById("englishBtn");

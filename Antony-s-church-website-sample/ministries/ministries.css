@@ -17,8 +17,8 @@ html {
 body {
     font-family: Arial, sans-serif;
     color: #10232c;
-    background: #f7f3e9;
-    padding-top: 75px;
+    background: #000;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -26,108 +26,180 @@ a {
 }
 
 /* =========================================
-   FIXED HEADER — MATCH OTHER PAGES
+   TOP HEADER
 ========================================= */
 
-header {
-    position: fixed;
+.top-header {
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    min-height: 75px;
-    z-index: 1000;
-    background: #061923;
-    color: #e5b84b;
+    min-height: 85px;
+    padding: 24px 7% 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding: 12px 5%;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    background: linear-gradient(rgba(0,0,0,.65), transparent);
+    color: white;
+    z-index: 10;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 20px;
-    font-weight: bold;
+    gap: 12px;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    letter-spacing: 1px;
     white-space: nowrap;
+    color: #e5b84b;
+    text-shadow: 0 2px 12px rgba(0,0,0,.25);
 }
 
-.logo .cross {
-    font-size: 30px;
-    line-height: 1;
-}
-
-nav {
+.header-contact {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 20px;
+    gap: 32px;
 }
 
-nav a {
-    color: #f5eee0;
+.header-contact a {
+    color: white;
     text-decoration: none;
-    font-size: 14px;
-    white-space: nowrap;
-    transition: color 0.25s ease;
+    font-size: 13px;
+    opacity: .9;
+    text-shadow: 0 1px 6px #000;
 }
 
-nav a:hover,
-nav a.active {
-    color: #ff9800;
+.header-contact a:hover {
+    color: #e5b84b;
+    opacity: 1;
 }
 
 /* =========================================
-   ENGLISH | TAMIL LANGUAGE SWITCH
+   HERO IMAGE AREA
+========================================= */
+
+.ministries-hero {
+    width: 100%;
+    height: 80vh;
+    min-height: 550px;
+    background: transparent;
+}
+
+/* =========================================
+   MAIN NAVIGATION
+========================================= */
+
+.main-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 65px;
+    padding: 12px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: radial-gradient(circle at 50% 0%, #123342 0%, #061923 70%);
+    box-shadow: 0 6px 22px rgba(0,0,0,.18);
+    backdrop-filter: blur(14px);
+}
+
+.main-navigation nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 38px;
+}
+
+.main-navigation nav a {
+    position: relative;
+    display: inline-block;
+    padding: 8px 0;
+    color: #f5eee0;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+.main-navigation nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #e5b84b;
+    border-radius: 5px;
+    transition: width .3s ease;
+}
+
+.main-navigation nav a:hover,
+.main-navigation nav a.active {
+    color: #e5b84b;
+}
+
+.main-navigation nav a:hover::after,
+.main-navigation nav a.active::after {
+    width: 100%;
+}
+
+/* =========================================
+   LANGUAGE SWITCH
 ========================================= */
 
 .language-switch {
+    position: absolute;
+    right: 3%;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
+    margin: 0;
     white-space: nowrap;
 }
 
 .language-switch button {
     padding: 4px 0;
+    background: none;
     border: none;
-    background: transparent;
     color: #f5eee0;
     font-family: Arial, sans-serif;
     font-size: 13px;
     cursor: pointer;
-    transition: color 0.25s ease;
+    transition: color .3s ease;
 }
 
 .language-switch button:hover,
 .language-switch button.active {
-    color: #ff9800;
+    color: #e5b84b;
+}
+
+.language-switch button:focus-visible {
+    outline: 2px solid #e5b84b;
+    outline-offset: 4px;
 }
 
 .language-switch span {
     color: #f5eee0;
 }
 
+html[lang="ta"] .logo { font-size: 18px; }
+html[lang="ta"] .main-navigation nav a { font-size: 13px; }
+
 /* =========================================
-   STATIC BACKGROUND
+   FIXED BACKGROUND
 ========================================= */
 
 .background-image {
     position: fixed;
     inset: 0;
-    background-image:
-        linear-gradient(
-            rgba(0, 0, 0, 0.763),
-            rgba(0, 0, 0, 0.763)
-        ),
-        url("../home/hero1.png");
-    background-size: cover;
-    background-position: 80% center;
-    background-repeat: no-repeat;
-    z-index: -1;
+    z-index: 0;
+    pointer-events: none;
+    background: url("../home/hero1.png") center / cover no-repeat;
 }
 
 .page-content {
@@ -136,56 +208,23 @@ nav a.active {
 }
 
 /* =========================================
-   MINISTRIES HERO — MATCH MASS TIMINGS
+   SMALL TITLE
 ========================================= */
 
-.ministries-hero {
-    position: relative;
-    min-height: 60vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 70px 8%;
-    color: white;
-    isolation: isolate;
-}
-
-
-
-.ministries-hero .small-title {
-    color: #e5b84b;
-    letter-spacing: 4px;
+.small-title {
+    display: inline-block;
+    color: #bd9131;
     font-size: 13px;
     font-weight: bold;
+    letter-spacing: 4px;
     line-height: 1.6;
     margin-bottom: 15px;
 }
 
-.ministries-hero h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(38px, 5vw, 58px);
-    line-height: 1.2;
-    margin-bottom: 15px;
-    color: white;
-}
-
-.ministries-hero .subtitle {
+.image-overlay .small-title,
+.welcome-content .small-title {
     color: #e5b84b;
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-size: 18px;
-    margin-bottom: 20px;
 }
-
-.ministries-hero .intro {
-    line-height: 1.8;
-    max-width: 550px;
-    color: #f5eee0;
-    font-size: 16px;
-}
-
 /* =========================================
    COMMON SECTION STYLES
 ========================================= */
@@ -226,59 +265,152 @@ nav a.active {
 }
 
 /* =========================================
-   MINISTRY GRID
+   MINISTRY CARDS (CLICK TO OPEN LIST)
 ========================================= */
 
 .ministry-container {
-    max-width: 1050px;
+    max-width: 1100px;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: 25px;
 }
 
 .ministry-card {
     background: white;
-    padding: 35px 30px;
-    text-align: center;
-    border-top: 3px solid #e5b84b;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    border-left: 4px solid #d0a438;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .ministry-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 15px 30px rgba(6, 25, 35, 0.13);
+}
+
+.ministry-card summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 30px 28px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ministry-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.ministry-card summary:focus-visible {
+    outline: 2px solid #e5b84b;
+    outline-offset: -4px;
 }
 
 .ministry-icon {
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 20px;
+    flex: 0 0 60px;
+    width: 60px;
+    height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
     background: #061923;
     color: #e5b84b;
-    font-size: 25px;
+    font-size: 24px;
 }
 
-.ministry-card h3 {
+.ministry-head {
+    flex: 1;
+    min-width: 0;
+}
+
+.ministry-head h3 {
     font-family: Georgia, serif;
-    font-size: 23px;
+    font-size: 25px;
     line-height: 1.4;
     font-weight: normal;
     color: #10232c;
-    margin-bottom: 15px;
+    margin-bottom: 8px;
 }
 
-.ministry-card p {
+.ministry-head p {
     color: #59676e;
     font-size: 14px;
     line-height: 1.8;
 }
 
+.ministry-toggle {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d0a438;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.ministry-toggle::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #a77b1b;
+    border-bottom: 2px solid #a77b1b;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.ministry-card[open] .ministry-toggle {
+    background: #d0a438;
+}
+
+.ministry-card[open] .ministry-toggle::before {
+    border-color: #061923;
+    transform: translateY(2px) rotate(225deg);
+}
+
+.ministry-body {
+    margin: 0 28px;
+    padding: 4px 0 28px;
+    border-top: 1px solid #eee6d2;
+}
+
+.list-title {
+    margin: 20px 0 6px;
+    color: #a77b1b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.ministry-list {
+    list-style: none;
+}
+
+.ministry-list li {
+    position: relative;
+    padding: 11px 0 11px 24px;
+    border-bottom: 1px solid #eee6d2;
+    color: #10232c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.ministry-list li:last-child {
+    border-bottom: none;
+}
+
+.ministry-list li::before {
+    content: "✝";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    color: #bd9131;
+    font-size: 12px;
+}
 /* =========================================
    SERVING SECTION
 ========================================= */
@@ -423,12 +555,7 @@ nav a.active {
     justify-content: center;
     text-align: center;
     padding: 70px 20px;
-    background:
-        linear-gradient(
-            rgba(6, 25, 35, 0.763),
-            rgba(6, 25, 35, 0.763)
-        ),
-       
+    background:rgba(7, 29, 40, 0.88);
 }
 
 .welcome-content {
@@ -459,70 +586,72 @@ nav a.active {
 ========================================= */
 
 footer {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding: 60px 8%;
     background: #061923;
-    color: #f5eee0;
-    text-align: center;
-    padding: 55px 20px;
+    color: white;
+    border-top: 1px solid rgba(229,184,75,.2);
     scroll-margin-top: 90px;
 }
 
+footer h2,
 footer h3 {
     color: #e5b84b;
     font-family: Georgia, serif;
-    font-size: 24px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 footer p {
-    font-size: 12px;
     line-height: 1.8;
-    color: rgba(245, 238, 224, 0.7);
+    overflow-wrap: anywhere;
 }
 
-.footer-line {
-    width: 50px;
-    height: 1px;
-    background: #e5b84b;
-    margin: 25px auto;
+footer a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 8px 0;
+    transition: all .3s ease;
+}
+
+footer a:hover {
+    color: #e5b84b;
+    padding-left: 5px;
 }
 
 .copyright {
-    font-size: 10px;
+    background: #041219;
+    color: #aaa;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
 }
-
-/* Contact anchor offset */
-#contact {
-    scroll-margin-top: 90px;
-}
-
 /* =========================================
    TABLET
 ========================================= */
 
-@media (max-width: 1100px) {
-    header {
+@media (min-width: 801px) and (max-width: 1100px) {
+    .main-navigation {
+        justify-content: space-between;
         padding: 12px 3%;
-        gap: 12px;
     }
 
-    .logo {
-        font-size: 17px;
-        gap: 8px;
+    .main-navigation nav {
+        gap: 18px;
     }
 
-    .logo .cross {
-        font-size: 26px;
+    .main-navigation nav a {
+        font-size: 13px;
     }
 
-    nav {
-        gap: 12px;
+    .language-switch {
+        position: static;
     }
+}
 
-    nav a,
-    .language-switch button {
-        font-size: 12px;
-    }
-
+@media (max-width: 1100px) {
     .ministries-section,
     .serve-section {
         padding: 70px 5%;
@@ -531,10 +660,6 @@ footer p {
     .ministry-container,
     .serve-container {
         gap: 16px;
-    }
-
-    .ministry-card {
-        padding: 30px 18px;
     }
 
     .serve-card {
@@ -548,65 +673,80 @@ footer p {
 
 @media (max-width: 800px) {
     html {
-        scroll-padding-top: 160px;
+        scroll-padding-top: 110px;
     }
 
-    body {
-        padding-top: 0;
+    .background-image {
+        background:
+            linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)),
+            url("../home/hero1.png") left -150vw top 50px / 260vw auto no-repeat,
+            #000;
     }
 
-    header {
-        flex-direction: row;
-        flex-wrap: wrap;
+    .top-header {
+        min-height: 0;
+        padding: 16px;
+        flex-direction: column;
         justify-content: center;
-        gap: 10px;
-        padding: 12px;
+        gap: 8px;
+        text-align: center;
     }
 
     .logo {
         width: 100%;
         justify-content: center;
+        font-size: 21px;
         white-space: normal;
-        text-align: center;
-        font-size: 19px;
     }
 
-    nav {
-        width: 100%;
+    .header-contact {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 10px 15px;
+        gap: 6px 16px;
     }
 
-    nav a {
-        font-size: 13px;
-        white-space: normal;
-    }
-
-    .language-switch {
-        width: 100%;
-        justify-content: center;
-        margin-top: 2px;
+    .header-contact a {
+        font-size: 12px;
     }
 
     .ministries-hero {
-        min-height: 70vh;
-        height:auto;
-        padding: 90px 25px;
-        margin-top: 0;
+        height: 75vh;
+        min-height: 520px;
     }
 
-    .ministries-hero h1 {
-        font-size: clamp(34px, 6vw, 44px);
+    .main-navigation {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 8px 0;
     }
 
-    .ministries-hero .subtitle {
-        font-size: 17px;
+    .main-navigation nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 24px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 5px 18px 10px;
+        scrollbar-width: none;
     }
 
-    .ministries-hero .intro {
-        font-size: 15px;
+    .main-navigation nav::-webkit-scrollbar {
+        display: none;
     }
+
+    .main-navigation nav a {
+        flex: 0 0 auto;
+    }
+
+    .language-switch {
+        position: static;
+        width: 100%;
+        justify-content: center;
+    }
+
+    html[lang="ta"] .logo { font-size: 16px; }
+    html[lang="ta"] .main-navigation nav a { font-size: 12px; }
 
     .ministries-section,
     .serve-section {
@@ -622,7 +762,7 @@ footer p {
     }
 
     .ministry-container {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
     }
 
     .serving-section {
@@ -655,7 +795,9 @@ footer p {
     }
 
     footer {
-        padding: 45px 20px;
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 40px 6%;
     }
 }
 
@@ -664,55 +806,25 @@ footer p {
 ========================================= */
 
 @media (max-width: 480px) {
-    html {
-        scroll-padding-top: 180px;
-    }
-
-    header {
-        padding: 10px 8px;
-        gap: 8px;
+    .top-header {
+        padding: 18px 16px;
     }
 
     .logo {
-        font-size: 17px;
-        gap: 7px;
-    }
-
-    .logo .cross {
-        font-size: 24px;
-    }
-
-    nav {
-        gap: 8px 12px;
-    }
-
-    nav a,
-    .language-switch button {
-        font-size: 12px;
+        font-size: 19px;
     }
 
     .ministries-hero {
-        min-height: 70vh;
-        padding:90px 18px;
+        height: 65vh;
+        min-height: 400px;
     }
 
-    .ministries-hero .small-title {
-        font-size: 11px;
-        letter-spacing: 3px;
+    .main-navigation nav {
+        gap: 20px;
     }
 
-    .ministries-hero h1 {
-        font-size: 32px;
-        line-height: 1.25;
-    }
-
-    .ministries-hero .subtitle {
-        font-size: 16px;
-    }
-
-    .ministries-hero .intro {
-        font-size: 14px;
-        line-height: 1.7;
+    .main-navigation nav a {
+        font-size: 13px;
     }
 
     .ministries-section,
@@ -733,15 +845,9 @@ footer p {
         grid-template-columns: 1fr;
         gap: 16px;
     }
-
-    .ministry-card {
-        padding: 28px 22px;
-    }
-
-    .ministry-card h3 {
+    .ministry-head h3 {
         font-size: 22px;
     }
-
     .serving-image {
         min-height: 320px;
     }
@@ -777,9 +883,5 @@ footer p {
 
     footer {
         padding: 35px 18px;
-    }
-
-    footer h3 {
-        font-size: 22px;
     }
 }

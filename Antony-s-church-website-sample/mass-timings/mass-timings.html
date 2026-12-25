@@ -13,46 +13,72 @@
 
     <!-- Fixed Header -->
    
-<header>
+
+<!-- TOP HEADER -->
+<header class="top-header">
+
     <div class="logo">
         <span class="cross">✝</span>
         <span data-key="churchName">St. Antony's Church</span>
     </div>
 
-    <nav aria-label="Main navigation">
-        <a href="../home/index.html" data-key="navHome">Home</a>
-        <a href="../about/about.html" data-key="navAbout">About</a>
-        <a href="../mass-timings/mass-timings.html"
-           class="active" aria-current="page" data-key="navMass">
-            Mass Timings
-        </a>
-        <a href="../ministries/ministries.html" data-key="navMinistries">Ministries</a>
-        <a href="../events/events.html" data-key="navEvents">Events</a>
-        <a href="../gallery/gallery.html" data-key="navGallery">Gallery</a>
-        <a href="../contact us/contact.html" data-i18n="navContact">Contact</a>
+    <div class="header-contact">
+        <a href="tel:+91XXXXXXXXXX">☎ +91 XXXXX XXXXX</a>
+        <a href="mailto:church@email.com">✉ church@email.com</a>
+    </div>
 
-        <div class="language-switch">
-            <button type="button" id="englishBtn" class="active">English</button>
-            <span>|</span>
-            <button type="button" id="tamilBtn">தமிழ்</button>
-        </div>
-    </nav>
 </header>
 
+<!-- HERO IMAGE -->
+<section class="mass-hero">
 
-    <main>
-        <!-- Hero Section -->
-        <section class="mass-hero">
-            <div class="hero-content">
-                <p class="small-title">WORSHIP • PRAYER • FAITH</p>
-                <h1 data-key="heroTitle">Mass Timings</h1>
-                <p class="hero-description">
-                    Join us in prayer and worship. Come together as a community
-                    to celebrate the Holy Mass and strengthen your faith.
-                </p>
-                <a href="#weekly-timings" class="hero-button">View Mass Timings</a>
-            </div>
-        </section>
+   
+
+</section>
+
+<!-- MAIN NAVIGATION -->
+<div class="main-navigation">
+
+    <nav aria-label="Main navigation">
+
+        <a href="../home/index.html" data-key="navHome">Home</a>
+
+        <a href="../about/about.html" data-key="navAbout">About</a>
+
+        <a href="../mass-timings/mass-timings.html"
+           class="active"
+           aria-current="page"
+           data-key="navMass">
+            Mass Timings
+        </a>
+
+        <a href="../ministries/ministries.html" data-key="navMinistries">Ministries</a>
+
+        <a href="../events/events.html" data-key="navEvents">Events</a>
+
+        <a href="../gallery/gallery.html" data-key="navGallery">Gallery</a>
+
+        <a href="../contact us/contact.html" data-key="navContact">Contact</a>
+
+    </nav>
+
+    <div class="language-switch">
+
+        <button type="button" id="englishBtn" class="active">
+            English
+        </button>
+
+        <span>|</span>
+
+        <button type="button" id="tamilBtn">
+            தமிழ்
+        </button>
+
+    </div>
+
+</div>
+
+    
 
         <!-- Mass Timings Section -->
         <section class="timings-section" id="weekly-timings">

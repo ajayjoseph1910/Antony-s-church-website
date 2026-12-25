@@ -4,7 +4,7 @@
 
 const translations = {
     en: {
-        churchName: "St. Antony's Church",
+        churchName: "St. Antony's Shrine",
         navHome: "Home",
         navAbout: "About",
         navMass: "Mass Timings",
@@ -50,7 +50,8 @@ const translations = {
         quickLinks: "Quick Links",
         footerContact: "Contact",
         location: "📍 St. Antony's Church",
-        copyright: "All Rights Reserved."
+                copyright: "All Rights Reserved.",
+        copyrightFull: "© 2026 St. Antony's Church. All Rights Reserved."
     },
 
     ta: {
@@ -101,7 +102,8 @@ const translations = {
         quickLinks: "விரைவு இணைப்புகள்",
         footerContact: "தொடர்புக்கு",
         location: "📍 புனித அந்தோணியார் ஆலயம்",
-        copyright: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+                copyright: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+        copyrightFull: "© 2026 புனித அந்தோணியார் ஆலயம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
     }
 };
 

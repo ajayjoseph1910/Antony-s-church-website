@@ -1,287 +1,186 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | St. Antony's Shrine</title>
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
 
-        <title>About Us | St. Antony's Church</title>
+<div class="background-image" aria-hidden="true"></div>
 
-        <link rel="stylesheet" href="about.css">
-    </head>
+<div class="page-content">
 
-    <body>
+<!-- TOP HEADER -->
+<header class="top-header">
+    <div class="logo">✝ <span>St. Antony's Shrine</span></div>
+    <div class="header-contact">
+        <a href="tel:+91XXXXXXXXXX">☎ +91 XXXXX XXXXX</a>
+        <a href="mailto:church@email.com">✉ church@email.com</a>
+    </div>
+</header>
 
-        <!-- FIXED BACKGROUND -->
-        <div class="background-image"></div>
+<!-- HERO IMAGE -->
+<section class="about-hero"></section>
 
-        <!-- CONTENT OVER BACKGROUND -->
-        <div class="page-content">
-
-            <!-- NAVBAR -->
-            <header>
-                <div class="logo">
-                    <span class="cross">✝</span> <span class="name">St. Antony's Church</span>
-                </div>
-
-    <nav>
-        <a href="../home/index.html" data-i18n="navHome">Home</a>
-        <a href="about.html" data-i18n="navAbout">About</a>
-        <a href="../mass-timings/mass-timings.html" data-i18n="navMass">Mass Timings</a>
-        <a href="../ministries/ministries.html" data-i18n="navMinistries">Ministries</a>
-        <a href="../events/events.html" data-i18n="navEvents">Events</a>
-        <a href="../gallery/gallery.html" data-i18n="navGallery">Gallery</a>
-        <a href="../contact us/contact.html" data-i18n="navContact">Contact</a>
-
-        <div class="language-switch">
-            <button id="englishBtn">English</button>
-            <span>|</span>
-            <button id="tamilBtn">தமிழ்</button>
-        </div>
+<!-- MAIN NAVIGATION (UNDER THE HERO) -->
+<div class="main-navigation">
+    <nav aria-label="Main navigation">
+        <a href="../home/index.html" data-key="navHome">Home</a>
+        <a href="about.html" class="active" data-key="navAbout">About</a>
+        <a href="../mass-timings/mass-timings.html" data-key="navMass">Mass Timings</a>
+        <a href="../ministries/ministries.html" data-key="navMinistries">Ministries</a>
+        <a href="../events/events.html" data-key="navEvents">Events</a>
+        <a href="../gallery/gallery.html" data-key="navGallery">Gallery</a>
+        <a href="../contact us/contact.html" data-key="navContact">Contact</a>
     </nav>
-            </header>
 
-
-            <!-- ABOUT HERO -->
-            <section class="about-hero">
-
-                <p class="small-title" data-i18n="aboutUs">ABOUT US</p>
-
-                <h1 data-i18n="churchName">St. Antony's Church</h1>
-
-                <p class="subtitle" data-i18n="tagline">
-                    A Home for Prayer, a Family in Christ
-                </p>
-
-                <p class="intro" data-i18n="welcome">
-                    Welcome to St. Antony's Church, a community built on faith,
-                    prayer, love and service. Our church seeks to bring people
-                    closer to God and to one another through worship, fellowship
-                    and Christian service.
-                </p>
-
-            </section>
-
-
-            <!-- CHURCH DESCRIPTION -->
-            <section class="about-section">
-
-                <div class="section-heading">
-                    <span data-i18n="ourChurch">OUR CHURCH</span>
-                    <h2 data-i18n="aboutChurch">About St. Antony's Church</h2>
-                </div>
-
-                <div class="description-box">
-
-                    <p data-i18n="description1">
-                        St. Antony's Church is a spiritual home for families,
-                        children, young people and everyone who seeks God's
-                        presence in their lives.
-                    </p>
-
-                    <p data-i18n="description1">
-                        Through Holy Mass, prayer, sacraments, community
-                        activities and charitable service, the church continues
-                        to encourage people to live according to the teachings
-                        of Jesus Christ.
-                    </p>
-
-                    <p  data-i18n="description3">
-                        Our parish community is united by faith and guided by
-                        the values of love, compassion, forgiveness and service.
-                        The church welcomes everyone to grow in faith and become
-                        part of a loving Christian community.
-                    </p>
-
-                </div>
-
-            </section>
-
-
-            <!-- HISTORY -->
-            <section class="history-section">
-
-                <div class="section-heading">
-                    <span data-i18n="ourJourney">OUR JOURNEY</span>
-                    <h2 data-i18n="historyTitle">History of Our Church</h2>
-                    <p data-i18n="historyIntro">
-                        A journey of faith, dedication and God's grace through
-                        the years.
-                    </p>
-                </div>
-
-
-                <!-- YEAR 1 -->
-                <div class="history-item">
-
-                    <div class="history-image">
-                        <img src="history-1.jpg" alt="Early history of St. Antony's Church">
-                    </div>
-
-                    <div class="history-text">
-
-                        <span class="year">19XX</span>
-
-                        <h3>The Beginning</h3>
-
-                        <p>
-                            Enter the actual history of the church here.
-                            Describe how the Christian community began,
-                            who established it and what circumstances led
-                            to the beginning of the church.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- YEAR 2 -->
-                <div class="history-item reverse">
-
-                    <div class="history-image">
-                        <img src="history-2.jpg" alt="St. Antony's Church history">
-                    </div>
-
-                    <div class="history-text">
-
-                        <span class="year">19XX</span>
-
-                        <h3>A Growing Community</h3>
-
-                        <p>
-                            Add the important events that happened during
-                            this year. Mention developments in the parish,
-                            construction, priests, parishioners or important
-                            spiritual events.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- YEAR 3 -->
-                <div class="history-item">
-
-                    <div class="history-image">
-                        <img src="history-3.jpg" alt="Church development">
-                    </div>
-
-                    <div class="history-text">
-
-                        <span class="year">19XX</span>
-
-                        <h3>A New Chapter</h3>
-
-                        <p>
-                            Describe another important stage in the history
-                            of the church. Replace this text with the actual
-                            historical information.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- YEAR 4 -->
-                <div class="history-item reverse">
-
-                    <div class="history-image">
-                        <img src="history-4.jpg" alt="Church community">
-                    </div>
-
-                    <div class="history-text">
-
-                        <span class="year">20XX</span>
-
-                        <h3>Strengthening Our Faith</h3>
-
-                        <p>
-                            Add the significant events from this period.
-                            You can include photographs, parish milestones,
-                            celebrations and community developments.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- PRESENT -->
-                <div class="history-item">
-
-                    <div class="history-image">
-                        <img src="history-current.jpg" alt="St. Antony's Church today">
-                    </div>
-
-                    <div class="history-text">
-
-                        <span class="year" data-i18n="today">TODAY</span>
-
-                        <h3 data-i18n="todayTitle">Our Church Today</h3>
-
-                        <p  data-i18n="todayText">
-                            Today, St. Antony's Church continues its mission
-                            of bringing people closer to Christ through prayer,
-                            worship, fellowship and service.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- ADDRESS -->
-            <section class="address-section">
-
-                <div class="section-heading">
-                    <span data-i18n="findUs">FIND US</span>
-                    <h2 data-i18n="churchAddress">Church Address</h2>
-                </div>
-
-                <div class="address-card">
-
-                    <div class="address-icon">
-                        📍
-                    </div>
-
-                    <div>
-                        <h3 data-i18n="churchName">St. Antony's Church</h3>
-
-                        <p>
-                            [Church Address]<br>
-                            [Area / Village]<br>
-                            [District], Tamil Nadu<br>
-                            India – [PIN Code]
-                        </p>
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- FOOTER -->
-            <footer>
-
-                <h3>St. Antony's Church</h3>
-
-                <p>
-                    A Home for Prayer, a Family in Christ
-                </p>
-
-                <div class="footer-line"></div>
-
-                <p class="copyright">
-                    © 2026 St. Antony's Church. All Rights Reserved.
-                </p>
-
-            </footer>
-
+    <div class="language-switch">
+        <button type="button" id="englishBtn" class="active">English</button>
+        <span>|</span>
+        <button type="button" id="tamilBtn">தமிழ்</button>
+    </div>
+</div>
+
+<main>
+
+    <!-- WIDE DESCRIPTION -->
+    <section class="about-intro">
+        <p class="small-title" data-key="aboutLabel">ABOUT US</p>
+        <h2 data-key="aboutHeading">Welcome to St. Antony's Church</h2>
+        <div class="gold-line"></div>
+        <p class="wide-text" data-key="aboutP1">
+            St. Antony's Church is a place of worship, prayer and community.
+            For generations, our parish family has gathered here to celebrate
+            the Eucharist, to pray together and to support one another in
+            joy and in sorrow.
+        </p>
+        <p class="wide-text" data-key="aboutP2">
+            Guided by the example of St. Antony, we strive to live the Gospel
+            in our daily lives through humility, charity and service to those
+            in need. Our doors are open to every person and every family who
+            wishes to grow in faith, hope and love.
+        </p>
+        <p class="wide-text" data-key="aboutP3">
+            Through our liturgies, ministries, youth groups and parish events,
+            we continue to build a community where everyone is welcome and
+            where faith is passed from one generation to the next.
+        </p>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="history">
+        <div class="section-heading">
+            <p class="small-title" data-key="historyLabel">OUR HISTORY</p>
+            <h2 data-key="historyHeading">Our Church Through the Years</h2>
         </div>
-    <script src="about.js"></script>
-    </body>
-    </html>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">19XX</div>
+                <div class="timeline-card">
+                    <h3 data-key="history1Title">The Beginning</h3>
+                    <p data-key="history1Text">
+                        A few faithful families began gathering for prayer
+                        and the celebration of Mass in this village.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">19XX</div>
+                <div class="timeline-card">
+                    <h3 data-key="history2Title">The First Church</h3>
+                    <p data-key="history2Text">
+                        With the generosity of the parishioners, the first
+                        church was built and dedicated to St. Antony.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">20XX</div>
+                <div class="timeline-card">
+                    <h3 data-key="history3Title">Growing Together</h3>
+                    <p data-key="history3Text">
+                        The parish grew, new ministries and associations
+                        were formed, and the church was renovated.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2026</div>
+                <div class="timeline-card">
+                    <h3 data-key="history4Title">Today</h3>
+                    <p data-key="history4Text">
+                        Today St. Antony's Shrine continues to be a home
+                        for prayer and a family in Christ.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BIBLE VERSE -->
+    <section class="verse">
+        <p data-key="verse">“For I know the plans I have for you,”</p>
+        <span data-key="verseRef">— Jeremiah 29:11</span>
+    </section>
+
+    <!-- ADDRESS -->
+    <section class="address-section">
+        <div class="section-heading">
+            <p class="small-title" data-key="addressLabel">VISIT US</p>
+            <h2 data-key="addressHeading">Our Church Address</h2>
+        </div>
+
+        <div class="address-layout">
+            <div class="address-card">
+                <h3 data-key="addressChurch">St. Antony's Church</h3>
+                <p>Street Name / Village Name</p>
+                <p>Town, District</p>
+                <p>Tamil Nadu – PIN CODE</p>
+                <p>📞 +91 XXXXX XXXXX</p>
+                <p>✉ church@email.com</p>
+                <a href="https://maps.app.goo.gl/a7RG4zzcchNQ1pmG9"
+                   target="_blank" rel="noopener" class="mass-btn"
+                   data-key="getDirections">Get Directions →</a>
+            </div>
+
+            <div class="map-box">
+                <!-- Paste your Google Maps "Embed a map" iframe here -->
+               <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4060.9068433015223!2d78.1508703!3d8.8022829!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b03ef9f5582b1fd%3A0xc34651413d4be625!2sSt.%20Antony's%20Shrine!5e1!3m2!1sen!2sin!4v1798030531623!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <div>
+        <h2>✝ <span data-key="footerChurch">St. Antony's Church</span></h2>
+        <p data-key="footerTag">Faith • Hope • Love</p>
+    </div>
+    <div>
+        <h3 data-key="quickLinks">Quick Links</h3>
+        <a href="../home/index.html" data-key="navHome">Home</a>
+        <a href="about.html" data-key="navAbout">About</a>
+        <a href="../mass-timings/mass-timings.html" data-key="navMass">Mass Timings</a>
+        <a href="../events/events.html" data-key="navEvents">Events</a>
+    </div>
+    <div>
+        <h3 data-key="footerContact">Contact</h3>
+        <p>📞 +91 XXXXX XXXXX</p>
+        <p>✉️ church@email.com</p>
+    </div>
+</footer>
+<div class="copyright">© 2026 St. Antony's Shrine. All Rights Reserved.</div>
+
+</div>
+
+<script src="about.js"></script>
+</body>
+</html>

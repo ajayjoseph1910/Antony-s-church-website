@@ -1,5 +1,7 @@
 
 const translations = {
+    "Quick Links": "விரைவு இணைப்புகள்",
+"Faith • Hope • Love": "விசுவாசம் • நம்பிக்கை • அன்பு",
     "Home": "முகப்பு",
     "About": "எங்களைப் பற்றி",
     "Mass Timings": "திருப்பலி நேரங்கள்",
@@ -87,7 +89,7 @@ function setLanguage(language) {
         const key = original.replace(/\s+/g, " ").trim();
 
         if (tamil && translations[key]) {
-            node.nodeValue = original.replace(key, translations[key]);
+           node.nodeValue = " " + translations[key] + " ";
         } else {
             node.nodeValue = original;
         }

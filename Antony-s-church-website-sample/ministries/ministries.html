@@ -28,15 +28,20 @@
     <div class="page-content">
 
 
-        <!-- NAVBAR -->
-
-        
-<header>
-    <div class="logo">
-        <span class="cross">✝</span>
-        <span>St. Antony's Church</span>
+ <!-- TOP HEADER -->
+<header class="top-header">
+    <div class="logo">✝ <span>St. Antony's Church</span></div>
+    <div class="header-contact">
+        <a href="tel:+91XXXXXXXXXX">☎ +91 XXXXX XXXXX</a>
+        <a href="mailto:church@email.com">✉ church@email.com</a>
     </div>
+</header>
 
+<!-- HERO IMAGE -->
+<section class="ministries-hero"></section>
+
+<!-- MAIN NAVIGATION (UNDER THE HERO) -->
+<div class="main-navigation">
     <nav aria-label="Main navigation">
         <a href="../home/index.html">Home</a>
         <a href="../about/about.html">About</a>
@@ -44,213 +49,123 @@
         <a href="ministries.html" class="active" aria-current="page">Ministries</a>
         <a href="../events/events.html">Events</a>
         <a href="../gallery/gallery.html">Gallery</a>
-        <a href="../contact us/contact.html" data-i18n="navContact">Contact</a>
-
-        <div class="language-switch">
-            <button type="button" id="englishBtn" class="active">English</button>
-            <span>|</span>
-            <button type="button" id="tamilBtn">தமிழ்</button>
-        </div>
+        <a href="../contact us/contact.html">Contact</a>
     </nav>
-</header>
 
+    <div class="language-switch">
+        <button type="button" id="englishBtn" class="active">English</button>
+        <span>|</span>
+        <button type="button" id="tamilBtn">தமிழ்</button>
+    </div>
+</div>
+<!-- MINISTRIES -->
+<section class="ministries-section">
 
+    <div class="section-heading">
+        <span>SERVING OUR PARISH</span>
+        <h2>Growing Together in Faith</h2>
+        <p>
+            Through our ministries, parishioners of every age can pray,
+            learn, serve and grow together as one family in Christ.
+        </p>
+    </div>
 
+    <div class="ministry-container">
 
-        <!-- HERO -->
-
-        <section class="ministries-hero">
-
-            <p class="small-title">
-                OUR MINISTRIES
-            </p>
-
-
-            <h1>
-                Serving Together
-            </h1>
-
-
-            <p class="subtitle">
-                Many gifts, one community
-            </p>
-
-
-            <p class="intro">
-                Our ministries give everyone an opportunity
-                to use their gifts in the service of God,
-                the Church and one another.
-            </p>
-
-        </section>
-
-
-
-        <!-- INTRODUCTION -->
-
-        <section class="ministries-section">
-
-
-            <div class="section-heading">
-
-                <span>
-                    SERVING OUR PARISH
-                </span>
-
-                <h2>
-                    Growing Together in Faith
-                </h2>
-
-                <p>
-                    Through our ministries, parishioners of
-                    every age can pray, learn, serve and
-                    grow together as one family in Christ.
-                </p>
-
+        <!-- PARISH COUNCIL -->
+        <details class="ministry-card">
+            <summary>
+                <div class="ministry-icon">✝</div>
+                <div class="ministry-head">
+                    <h3>Parish Council</h3>
+                    <p>
+                        The elected representatives who help the parish priest
+                        guide and manage the life of the parish.
+                    </p>
+                </div>
+                <span class="ministry-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="ministry-body">
+                <p class="list-title">MEMBERS</p>
+                <ul class="ministry-list">
+                    <li>Member Name – Position</li>
+                    <li>Member Name – Position</li>
+                    <li>Member Name – Position</li>
+                </ul>
             </div>
+        </details>
 
-
-            <!-- MINISTRY GRID -->
-
-            <div class="ministry-container">
-
-
-                <!-- ALTAR SERVERS -->
-
-                <div class="ministry-card">
-
-                    <div class="ministry-icon">
-                        ✝
-                    </div>
-
-                    <h3>
-                        Altar Servers
-                    </h3>
-
+        <!-- PARISH PRIEST -->
+        <details class="ministry-card">
+            <summary>
+                <div class="ministry-icon">🙏</div>
+                <div class="ministry-head">
+                    <h3>Parish Priest</h3>
                     <p>
-                        Serving at the altar with reverence
-                        and devotion during Holy Mass and
-                        other liturgical celebrations.
+                        Our shepherd, who leads the parish in worship,
+                        the sacraments and pastoral care.
                     </p>
-
                 </div>
-
-
-
-                <!-- LEGION OF MARY -->
-
-                <div class="ministry-card">
-
-                    <div class="ministry-icon">
-                        ♡
-                    </div>
-
-                    <h3>
-                        Legion of Mary
-                    </h3>
-
-                    <p>
-                        A ministry dedicated to prayer,
-                        service and helping others through
-                        the love of Mary.
-                    </p>
-
-                </div>
-
-
-
-                <!-- YOUTH -->
-
-                <div class="ministry-card">
-
-                    <div class="ministry-icon">
-                        👥
-                    </div>
-
-                    <h3>
-                        Youth Ministry
-                    </h3>
-
-                    <p>
-                        Encouraging young people to grow
-                        in faith, friendship, responsibility
-                        and Christian service.
-                    </p>
-
-                </div>
-
-
-
-                <!-- CATECHISM -->
-
-                <div class="ministry-card">
-
-                    <div class="ministry-icon">
-                        📖
-                    </div>
-
-                    <h3>
-                        Catechism
-                    </h3>
-
-                    <p>
-                        Helping children and young people
-                        learn about Jesus Christ, Scripture
-                        and the Catholic faith.
-                    </p>
-
-                </div>
-
-
-
-                <!-- CHOIR -->
-
-                <div class="ministry-card">
-
-                    <div class="ministry-icon">
-                        ♪
-                    </div>
-
-                    <h3>
-                        Choir
-                    </h3>
-
-                    <p>
-                        Leading the parish community in
-                        worship through music and joyful
-                        praise.
-                    </p>
-
-                </div>
-
-
-
-                <!-- SOCIAL SERVICE -->
-
-                <div class="ministry-card">
-
-                    <div class="ministry-icon">
-                        ♥
-                    </div>
-
-                    <h3>
-                        Social Service
-                    </h3>
-
-                    <p>
-                        Reaching out to those in need and
-                        putting Christian love into action
-                        through service and compassion.
-                    </p>
-
-                </div>
-
+                <span class="ministry-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="ministry-body">
+                <p class="list-title">OUR PRIESTS</p>
+                <ul class="ministry-list">
+                    <li>Rev. Fr. Name – Parish Priest</li>
+                    <li>Rev. Fr. Name – Assistant Priest</li>
+                </ul>
             </div>
+        </details>
 
-        </section>
+        <!-- ANBIYANGAL -->
+        <details class="ministry-card">
+            <summary>
+                <div class="ministry-icon">👥</div>
+                <div class="ministry-head">
+                    <h3>Anbiyangal</h3>
+                    <p>
+                        Small Christian communities formed by neighbouring
+                        families, who meet to pray, share and support one another.
+                    </p>
+                </div>
+                <span class="ministry-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="ministry-body">
+                <p class="list-title">AREAS</p>
+                <ul class="ministry-list">
+                    <li>Area Name</li>
+                    <li>Area Name</li>
+                    <li>Area Name</li>
+                </ul>
+            </div>
+        </details>
 
+        <!-- GROUPS OF DEVOTEES -->
+        <details class="ministry-card">
+            <summary>
+                <div class="ministry-icon">📖</div>
+                <div class="ministry-head">
+                    <h3>Groups of Devotees</h3>
+                    <p>
+                        Prayer groups and associations that strengthen the
+                        faith and devotion of the parish.
+                    </p>
+                </div>
+                <span class="ministry-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="ministry-body">
+                <p class="list-title">GROUPS</p>
+                <ul class="ministry-list">
+                    <li>Group Name</li>
+                    <li>Group Name</li>
+                    <li>Group Name</li>
+                </ul>
+            </div>
+        </details>
 
+    </div>
 
+</section>
         <!-- SERVING TOGETHER -->
 
         <section class="serving-section">
@@ -439,29 +354,28 @@
 
 
 
-        <!-- FOOTER -->
-
-        <footer id="contact">
-
-            <h3>
-                St. Antony's Church
-            </h3>
-
-            <p>
-                A Home for Prayer, a Family in Christ
-            </p>
-
-            <div class="footer-line"></div>
-
-            <p class="copyright">
-                © 2026 St. Antony's Church.
-                All Rights Reserved.
-            </p>
-
-        </footer>
-
-
+      <!-- FOOTER -->
+<footer id="contact">
+    <div>
+        <h2>✝ <span>St. Antony's Church</span></h2>
+        <p>Faith • Hope • Love</p>
     </div>
+    <div>
+        <h3>Quick Links</h3>
+        <a href="../home/index.html">Home</a>
+        <a href="../about/about.html">About</a>
+        <a href="../mass-timings/mass-timings.html">Mass Timings</a>
+        <a href="../events/events.html">Events</a>
+    </div>
+    <div>
+        <h3>Contact</h3>
+        <p>📞 +91 XXXXX XXXXX</p>
+        <p>✉️ church@email.com</p>
+    </div>
+</footer>
+<div class="copyright">© 2026 St. Antony's Church. All Rights Reserved.</div>
+
+</div>
 
 <script src="ministries.js"></script>
 </body>

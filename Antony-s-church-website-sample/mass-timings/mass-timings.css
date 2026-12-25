@@ -669,3 +669,827 @@ footer a:hover {
         margin-top: 3px;
     }
 }
+
+/* =========================================
+   ST. ANTONY'S CHURCH
+   HOME PAGE HEADER + NAVIGATION + HERO
+========================================= */
+
+/* GLOBAL ADJUSTMENT */
+
+body {
+    padding-top: 0;
+}
+
+html {
+    scroll-padding-top: 100px;
+}
+
+/* HEADER */
+
+header.top-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 85px;
+    padding: 24px 7% 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    background: transparent !important;
+backdrop-filter: none;
+-webkit-backdrop-filter: none;
+
+    color: white;
+    box-shadow: none;
+    z-index: 10;
+  
+}
+
+/* CHURCH LOGO */
+
+.top-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+    letter-spacing: 1px;
+
+    color: #e5b84b;
+    white-space: nowrap;
+}
+
+.top-header .cross {
+    color: #e5b84b;
+    font-size: 30px;
+    line-height: 1;
+}
+
+/* HEADER CONTACT */
+
+.top-header .header-contact {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.top-header .header-contact a {
+    color: #f5eee0;
+    text-decoration: none;
+    font-size: 13px;
+    opacity: 0.9;
+    text-shadow: 0 1px 6px #000;
+}
+
+/* HERO */
+
+.mass-hero {
+    position: relative;
+
+    width: 100%;
+    height: 80vh;
+    min-height: 550px;
+
+    margin: 0;
+    padding: 0 8%;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    color: white;
+
+    background-color: #090506;
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0),
+            rgba(0, 0, 0, 0)
+        ),
+        url("hero1.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+/* REMOVE OLD FIXED HERO OVERLAYS */
+
+.mass-hero::before,
+.mass-hero::after {
+    content: none;
+    display: none;
+}
+
+/* HERO CONTENT */
+
+.mass-hero .hero-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 700px;
+}
+
+.mass-hero .small-title {
+    color: #e5b84b;
+    font-family: Arial, sans-serif;
+}
+
+.mass-hero h1 {
+    color: #fff;
+    font-family: Georgia, serif;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.main-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+    min-height: 62px;
+
+    padding: 12px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(6, 25, 35, 0.97);
+
+    border-top: 1px solid rgba(229, 184, 75, 0.35);
+    border-bottom: 1px solid rgba(229, 184, 75, 0.35);
+}
+
+/* NAV LINKS */
+
+.main-navigation nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 38px;
+
+    width: auto;
+    margin: 0;
+}
+
+.main-navigation nav a {
+    position: relative;
+
+    display: inline-block;
+    padding: 8px 0;
+
+    color: #f5eee0;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: color 0.3s ease;
+}
+
+.main-navigation nav a:hover,
+.main-navigation nav a.active {
+    color: #e5b84b;
+}
+
+/* GOLD UNDERLINE */
+
+.main-navigation nav a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 1px;
+
+    background: #e5b84b;
+
+    transition: width 0.3s ease;
+}
+
+.main-navigation nav a:hover::after,
+.main-navigation nav a.active::after {
+    width: 100%;
+}
+
+/* LANGUAGE SWITCH */
+
+.main-navigation .language-switch {
+    position: absolute;
+    right: 3%;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: auto;
+    margin: 0;
+}
+
+.main-navigation .language-switch button {
+    padding: 4px 0;
+
+    border: none;
+    background: transparent;
+
+    color: #f5eee0;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.main-navigation .language-switch button:hover,
+.main-navigation .language-switch button.active {
+    color: #e5b84b;
+}
+
+.main-navigation .language-switch span {
+    color: #f5eee0;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (min-width: 801px) and (max-width: 1100px) {
+
+    .top-header {
+        padding: 24px 4% 40px;
+    }
+
+    .top-header .logo {
+        font-size: 21px;
+    }
+
+    .top-header .header-contact {
+        gap: 15px;
+    }
+
+    .main-navigation {
+        justify-content: space-between;
+        padding: 12px 3%;
+    }
+
+    .main-navigation nav {
+        gap: 18px;
+    }
+
+    .main-navigation nav a {
+        font-size: 12px;
+    }
+
+    .main-navigation .language-switch {
+        position: static;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 800px) {
+
+    html {
+        scroll-padding-top: 110px;
+    }
+
+    /* HEADER */
+
+    header.top-header {
+        min-height: 0;
+
+        padding: 18px 16px;
+
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 8px;
+    }
+
+    .top-header .logo {
+        width: 100%;
+
+        justify-content: center;
+        text-align: center;
+
+        font-size: 21px;
+        white-space: normal;
+    }
+
+    .top-header .cross {
+        font-size: 27px;
+    }
+
+    .top-header .header-contact {
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        justify-content: center;
+        gap: 6px 16px;
+    }
+
+    .top-header .header-contact a {
+        font-size: 12px;
+    }
+
+    /* HERO */
+
+    .mass-hero {
+        height:60vh;
+        min-height:420px;
+
+        padding: 0 22px;
+
+        background-size: cover;
+
+        /* Center the statue and raise its position */
+        background-position: center 42%;
+        background-attachment: scroll;
+    }
+
+    .mass-hero .hero-content {
+        max-width: 100%;
+    }
+
+    .mass-hero h1 {
+        font-size: clamp(34px, 6vw, 44px);
+    }
+
+    /* NAVIGATION */
+
+    .main-navigation {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 5px;
+        padding: 8px 0;
+    }
+
+    .main-navigation nav {
+        width: 100%;
+
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+
+        gap: 24px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        padding: 5px 18px 10px;
+
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .main-navigation nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .main-navigation nav a {
+        flex: 0 0 auto;
+        font-size: 14px;
+    }
+
+    /* LANGUAGE */
+
+    .main-navigation .language-switch {
+        position: static;
+
+        width: 100%;
+        justify-content: center;
+
+        margin: 0;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    html {
+        scroll-padding-top: 110px;
+    }
+
+    .top-header .logo {
+        font-size: 19px;
+    }
+
+    .mass-hero {
+        height: 65vh;
+        min-height: 430px;
+
+        padding: 0 18px;
+
+        background-position: center 42%;
+    }
+
+    .mass-hero .small-title {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .mass-hero h1 {
+        font-size: 32px;
+    }
+
+    .mass-hero .hero-description {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .main-navigation nav {
+        gap: 20px;
+    }
+
+    .main-navigation nav a {
+        font-size: 13px;
+    }
+}
+.mass-hero {
+    background-attachment: fixed;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Keep the background fixed on desktop, but avoid mobile browser issues */
+@media (max-width: 800px) {
+    .mass-hero {
+        background-attachment: scroll;
+    }
+}
+.mass-hero {
+    background-attachment: fixed !important;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+@media (max-width: 800px) {
+    .mass-hero {
+        background-attachment: fixed !important;
+        background-position: center 42%;
+        background-size: cover;
+    }
+}
+
+/* =========================================
+   ST. ANTONY'S CHURCH — PREMIUM UI
+========================================= */
+
+:root {
+    --navy: #061923;
+    --navy-light: #123342;
+    --gold: #e5b84b;
+    --gold-dark: #bd9131;
+    --cream: #f5eee0;
+    --white: #ffffff;
+}
+
+/* 1. GLOBAL REFINEMENT */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    text-wrap: balance;
+}
+
+p {
+    line-height: 1.8;
+}
+
+/* 2. PREMIUM HEADER */
+
+.top-header {
+    backdrop-filter: blur(10px);
+}
+
+.top-header .logo {
+    letter-spacing: 0.4px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+.top-header .cross {
+    text-shadow: 0 0 15px rgba(229,184,75,0.3);
+}
+
+.top-header .header-contact a {
+    transition: color 0.3s ease;
+}
+
+.top-header .header-contact a:hover {
+    color: var(--gold);
+}
+
+/* 3. PREMIUM NAVIGATION */
+
+.main-navigation {
+    backdrop-filter: blur(14px);
+    box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+}
+
+.main-navigation nav a {
+    letter-spacing: 0.7px;
+    transition: color 0.3s ease;
+}
+
+.main-navigation nav a::after {
+    height: 2px;
+    border-radius: 5px;
+}
+
+.main-navigation nav a:hover {
+    color: var(--gold);
+}
+
+/* 4. HERO BACKGROUND FINISH */
+
+.mass-hero {
+    background-color: var(--navy);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.mass-hero::after {
+    pointer-events: none;
+}
+
+/* 5. SECTION HEADING DETAILS */
+
+.mass h2,
+section h2 {
+    letter-spacing: -0.7px;
+    position: relative;
+}
+
+.mass h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 2px;
+    margin-top: 14px;
+    background: var(--gold);
+}
+
+/* 6. TIMING CARDS */
+
+.timing-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(189,145,49,0.15);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #fff, #faf7f0);
+    box-shadow: 0 8px 25px rgba(6,25,35,0.07);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.timing-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), #f4d98a);
+}
+
+.timing-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 16px 35px rgba(6,25,35,0.13);
+}
+
+/* 7. PRAYER / SPECIAL SECTIONS */
+
+.verse,
+.prayer-section {
+    background:
+        radial-gradient(circle at top, #153b4b, var(--navy) 75%);
+    border-top: 1px solid rgba(229,184,75,0.2);
+    border-bottom: 1px solid rgba(229,184,75,0.2);
+}
+
+.verse p {
+    line-height: 1.9;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.3);
+}
+
+/* 8. BUTTON FINISH */
+
+button,
+.hero-button,
+.mass-btn,
+.btn {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.hero-button:hover,
+.mass-btn:hover,
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(6,25,35,0.18);
+}
+
+/* 9. ANNOUNCEMENT / NOTICE CARDS */
+
+.announcement-item,
+.notice-card {
+    border: 1px solid rgba(229,184,75,0.18);
+    border-radius: 10px;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.announcement-item:hover,
+.notice-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(6,25,35,0.1);
+}
+
+/* 10. FOOTER FINISH */
+
+footer {
+    border-top: 1px solid rgba(229,184,75,0.3);
+}
+
+footer a {
+    transition: color 0.25s ease;
+}
+
+footer a:hover {
+    color: var(--gold);
+}
+
+/* 11. SELECTION COLOUR */
+
+::selection {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* 12. ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* 13. MOBILE REFINEMENT */
+
+@media (max-width: 800px) {
+
+    .timing-card:hover,
+    .announcement-item:hover,
+    .notice-card:hover {
+        transform: none;
+    }
+
+    .main-navigation {
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .mass h2::after {
+        margin-top: 10px;
+    }
+}
+
+/* 14. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+/* PREMIUM DEEP BLUE NAVIGATION */
+
+.main-navigation {
+    background: radial-gradient(
+        circle at 50% 0%,
+        #123342 0%,
+        #061923 70%
+    );
+
+    border: none;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.18);
+    backdrop-filter: blur(12px);
+}
+
+.main-navigation nav a {
+    color: #f5eee0;
+}
+
+.main-navigation nav a:hover,
+.main-navigation nav a.active {
+    color: #e5b84b;
+}
+
+.main-navigation nav a::after {
+    background: #e5b84b;
+    height: 2px;
+}
+
+.main-navigation .language-switch button {
+    color: #f5eee0;
+}
+
+.main-navigation .language-switch button:hover,
+.main-navigation .language-switch button.active {
+    color: #e5b84b;
+}
+
+/* ===== MOBILE: MATCH HOME PAGE (keep last) ===== */
+@media (max-width: 800px) {
+    body {
+        position: relative;
+        isolation: isolate;
+        background: transparent;
+        padding-top: 0;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background-color: #090506;
+        background-image:
+            linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)),
+            url("hero1.png");
+        background-repeat: no-repeat;
+        background-size: 100% 100%, 260vw auto;
+        background-position: 0 0, left -150vw top 50px;
+    }
+
+    .mass-hero {
+        height: 75vh;
+        min-height: 520px;
+        margin: 0;
+        padding: 0;
+        background: transparent !important;
+    }
+
+    header.top-header {
+        padding: 16px;
+        gap: 8px;
+        background: linear-gradient(rgba(0,0,0,.75), transparent) !important;
+        backdrop-filter: none;
+    }
+
+    .main-navigation {
+        border-top: 1px solid rgba(229,184,75,.35);
+        border-bottom: 1px solid rgba(229,184,75,.35);
+    }
+
+    .main-navigation nav a { font-family: Georgia, serif; }
+    .main-navigation nav a::after { height: 1px; }
+}
+/* MOBILE HERO HEIGHT ONLY */
+@media (max-width: 800px) {
+    .mass-hero {
+        height: 480px !important;
+        min-height: 0 !important;
+    }
+}
