@@ -8,10 +8,15 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Ministries | St. Antony's Church</title>
+    <title>Ministries | St. Antony's Shrine, Thoothukudi</title>
+    <meta name="description" content="Meet the parish priests and parish council and explore the Anbiyangal and devotional groups of St. Antony's Shrine in Thoothukudi.">
+    <link rel="canonical" href="https://stantonysshrinetuty.com/ministries/ministries.html">
 
     <link rel="stylesheet" href="ministries.css">
 
+    <link rel="stylesheet" href="../shared/youtube.css">
+    <link rel="stylesheet" href="../shared/navigation.css">
+    <script defer src="../shared/navigation.js"></script>
 </head>
 
 
@@ -30,10 +35,10 @@
 
  <!-- TOP HEADER -->
 <header class="top-header">
-    <div class="logo">✝ <span>St. Antony's Church</span></div>
+    <div class="logo">✝ <span>St. Antony's Shrine</span></div>
     <div class="header-contact">
-        <a href="tel:+91XXXXXXXXXX">☎ +91 XXXXX XXXXX</a>
-        <a href="mailto:church@email.com">✉ church@email.com</a>
+        <a href="tel:+914612320108">☎ 0461-2320108</a>
+        <a href="mailto:anthonyschurch1195@gmail.com">✉ anthonyschurch1195@gmail.com</a>
     </div>
 </header>
 
@@ -72,10 +77,38 @@
 
     <div class="ministry-container">
 
-        <!-- PARISH COUNCIL -->
-        <details class="ministry-card">
+        <!-- PARISH PRIESTS -->
+        <details class="ministry-card directory">
             <summary>
-                <div class="ministry-icon">✝</div>
+                <div class="ministry-icon" aria-hidden="true">✝</div>
+                <div class="ministry-head">
+                    <h3>Our Parish Priests</h3>
+                    <p>Our priests celebrate Holy Mass, proclaim the Gospel, hear confessions and bring Holy Communion to the sick.</p>
+                </div>
+                <span class="ministry-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="priest-profile">
+                <div class="priest-heading priest-with-photo">
+                    <img src="fr-babiston.png" alt="Fr. Babiston" width="391" height="373" loading="lazy">
+                    <div>
+                        <p>Parish Priest</p>
+                        <h4>Fr. Babiston</h4>
+                    </div>
+                </div>
+                <div class="priest-heading priest-with-photo">
+                    <img src="fr-anthony-chandra-vivek.jpg" alt="Fr. Anthony Chandra Vivek J." width="138" height="166" loading="lazy">
+                    <div>
+                        <p>Assistant Parish Priest</p>
+                        <h4>Fr. Anthony Chandra Vivek J.</h4>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <!-- PARISH COUNCIL -->
+        <details class="ministry-card directory">
+            <summary>
+                <div class="ministry-icon" aria-hidden="true">✝</div>
                 <div class="ministry-head">
                     <h3>Parish Council</h3>
                     <p>
@@ -85,63 +118,67 @@
                 </div>
                 <span class="ministry-toggle" aria-hidden="true"></span>
             </summary>
-            <div class="ministry-body">
-                <p class="list-title">MEMBERS</p>
-                <ul class="ministry-list">
-                    <li>Member Name – Position</li>
-                    <li>Member Name – Position</li>
-                    <li>Member Name – Position</li>
-                </ul>
-            </div>
-        </details>
-
-        <!-- PARISH PRIEST -->
-        <details class="ministry-card">
-            <summary>
-                <div class="ministry-icon">🙏</div>
-                <div class="ministry-head">
-                    <h3>Parish Priest</h3>
-                    <p>
-                        Our shepherd, who leads the parish in worship,
-                        the sacraments and pastoral care.
-                    </p>
-                </div>
-                <span class="ministry-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="ministry-body">
-                <p class="list-title">OUR PRIESTS</p>
-                <ul class="ministry-list">
-                    <li>Rev. Fr. Name – Parish Priest</li>
-                    <li>Rev. Fr. Name – Assistant Priest</li>
-                </ul>
-            </div>
-        </details>
-
-        <!-- ANBIYANGAL -->
-        <details class="ministry-card">
-            <summary>
-                <div class="ministry-icon">👥</div>
-                <div class="ministry-head">
-                    <h3>Anbiyangal</h3>
-                    <p>
-                        Small Christian communities formed by neighbouring
-                        families, who meet to pray, share and support one another.
-                    </p>
-                </div>
-                <span class="ministry-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="ministry-body">
-                <p class="list-title">AREAS</p>
-                <ul class="ministry-list">
-                    <li>Area Name</li>
-                    <li>Area Name</li>
-                    <li>Area Name</li>
-                </ul>
+            <div class="council-body">
+                <h4 class="list-title" id="council-title">MEMBERS</h4>
+                <ul class="council-members" aria-labelledby="council-title">
+                    <!-- council -->
+                    <li><strong><span class="published" lang="en">President · Parish Priest</span><span class="published" lang="ta">தலைவர் · பங்குத்தந்தை</span></strong><span class="published" lang="en">Fr. A. Babiston</span><span class="published" lang="ta">அருள்தந்தை அ. பபிஸ்டன்</span></li>
+                    <li><strong><span class="published" lang="en">Vice President</span><span class="published" lang="ta">துணைத் தலைவர்</span></strong><span class="published" lang="en">Mr. S. Xavier Immanuel</span><span class="published" lang="ta">திரு. S. சேவியர் இம்மானுவேல்</span></li>
+                    <li><strong><span class="published" lang="en">Secretary</span><span class="published" lang="ta">செயலர்</span></strong><span class="published" lang="en">Mr. S. Kaiser Jesuraj</span><span class="published" lang="ta">திரு. S. கெய்சர் ஜேசுராஜ்</span></li>
+                    <li><strong><span class="published" lang="en">Joint Secretary</span><span class="published" lang="ta">இணைச் செயலர்</span></strong><span class="published" lang="en">Mrs. P. Shirani</span><span class="published" lang="ta">திருமதி. P. ஷிராணி</span></li>
+                    <li><strong><span class="published" lang="en">Treasurer</span><span class="published" lang="ta">பொருளர்</span></strong><span class="published" lang="en">Mr. P. Francis Amal George</span><span class="published" lang="ta">திரு. P. பிரான்சிஸ் அமல்ஜார்ஜ்</span></li>
+                    <li><strong><span class="published" lang="en">Ex officio</span><span class="published" lang="ta">பணிவழி</span></strong><span class="published" lang="en">Sr. Malar</span><span class="published" lang="ta">அருட்சகோதரி மலர்</span></li>
+                    <li><strong><span class="published" lang="en">Executive Committee</span><span class="published" lang="ta">செயற்குழு உறுப்பினர்</span></strong><span class="published" lang="en">Mr. Sanjay</span><span class="published" lang="ta">திரு. சஞ்சய்</span></li>
+                    <li><strong><span class="published" lang="en">Executive Committee</span><span class="published" lang="ta">செயற்குழு உறுப்பினர்</span></strong><span class="published" lang="en">Mr. Nirmal Vinoth Amalanathan</span><span class="published" lang="ta">திரு. நிர்மல் வினோத் அமலநாதன்</span></li>
+                    <li><strong><span class="published" lang="en">Executive Committee</span><span class="published" lang="ta">செயற்குழு உறுப்பினர்</span></strong><span class="published" lang="en">Mr. Vayola Johnson</span><span class="published" lang="ta">திரு. வயோலா ஜான்சன்</span></li>
+                    <li><strong><span class="published" lang="en">Executive Committee</span><span class="published" lang="ta">செயற்குழு உறுப்பினர்</span></strong><span class="published" lang="en">Ponselvi</span><span class="published" lang="ta">திரு. பொன்செல்வி</span></li>
+                    <li><strong><span class="published" lang="en">Finance Committee</span><span class="published" lang="ta">நிதிக் குழு உறுப்பினர்</span></strong><span class="published" lang="en">Mr. Rajkumar</span><span class="published" lang="ta">திரு. ராஜ்குமார்</span></li>
+                    <li><strong><span class="published" lang="en">Finance Committee</span><span class="published" lang="ta">நிதிக் குழு உறுப்பினர்</span></strong><span class="published" lang="en">Mrs. Lisy Gladwin</span><span class="published" lang="ta">திருமதி. லிசி கிளாட்வின்</span></li>
+                    <li><strong><span class="published" lang="en">Finance Committee</span><span class="published" lang="ta">நிதிக் குழு உறுப்பினர்</span></strong><span class="published" lang="en">Mrs. Anthoni Rajam</span><span class="published" lang="ta">திருமதி. அந்தோனி ராஜம்</span></li>
+                    <li><span class="published" lang="en">Anthony Yogaraj</span><span class="published" lang="ta">அந்தோனி யோகராஜ்</span></li>
+                    <li><span class="published" lang="en">Thomas</span><span class="published" lang="ta">தாமஸ்</span></li>
+                    <li><span class="published" lang="en">Leena</span><span class="published" lang="ta">லீனா</span></li>
+                    <li><span class="published" lang="en">Serodas</span><span class="published" lang="ta">செரோடஸ்</span></li>
+                    <li><span class="published" lang="en">Margaret</span><span class="published" lang="ta">மார்க்ரெட்</span></li>
+                    <li><span class="published" lang="en">James</span><span class="published" lang="ta">ஜேம்ஸ்</span></li>
+                    <li><span class="published" lang="en">Jothi</span><span class="published" lang="ta">ஜோதி</span></li>
+                    <li><span class="published" lang="en">Anto Fernando</span><span class="published" lang="ta">அண்டோ பர்ணாண்டோ</span></li>
+                    <li><span class="published" lang="en">Medona</span><span class="published" lang="ta">மெடோனா</span></li>
+                    <li><span class="published" lang="en">A. Jhansi Mary</span><span class="published" lang="ta">A. ஜான்சி மேரி</span></li>
+                    <li><span class="published" lang="en">P. Irudhayaraj</span><span class="published" lang="ta">P. இருதயராஜ்</span></li>
+                    <li><span class="published" lang="en">Mary Sheela</span><span class="published" lang="ta">மேரி ஷீலா</span></li>
+                    <li><span class="published" lang="en">Bernatsha</span><span class="published" lang="ta">பெர்னாட்ஷா</span></li>
+                    <li><span class="published" lang="en">Paul Rositta</span><span class="published" lang="ta">பவுல் ரொசிட்டா</span></li>
+                    <li><span class="published" lang="en">Anton J.P. Rayar</span><span class="published" lang="ta">அண்டன் J.P. ராயர்</span></li>
+                    <li><span class="published" lang="en">Sagaya Mary</span><span class="published" lang="ta">சகாயமேரி</span></li>
+                    <li><span class="published" lang="en">Aarogya Ajeesh Dileep Kumar</span><span class="published" lang="ta">ஆரோக்கிய அஜீஸ் திலிப் குமார்</span></li>
+                    <li><span class="published" lang="en">Dheepa Ponpaandi</span><span class="published" lang="ta">தீபா பொன்பாண்டி</span></li>
+                    <li><span class="published" lang="en">Jesu Chandrasekar</span><span class="published" lang="ta">ஜேசு சந்திரசேகர்</span></li>
+                    <li><span class="published" lang="en">Jospin</span><span class="published" lang="ta">ஜோஸ்பின்</span></li>
+                    <li><span class="published" lang="en">Dileep</span><span class="published" lang="ta">திலீப்</span></li>
+                    <li><span class="published" lang="en">Metrilda</span><span class="published" lang="ta">மெற்றில்டா</span></li>
+                    <li><span class="published" lang="en">Soosai Jesu Raja</span><span class="published" lang="ta">சூசை ஜேசு ராஜா</span></li>
+                    <li><span class="published" lang="en">Valarmathi</span><span class="published" lang="ta">வளர்மதி</span></li>
+                    <li><span class="published" lang="en">Venansius</span><span class="published" lang="ta">வெனான்சியுஸ்</span></li>
+                    <li><span class="published" lang="en">Viveka</span><span class="published" lang="ta">விவேகா</span></li>
+                    <li><span class="published" lang="en">Dinesh</span><span class="published" lang="ta">தினேஷ்</span></li>
+                    <li><span class="published" lang="en">Kalaiarasi</span><span class="published" lang="ta">கலையரசி</span></li>
+                    <li><span class="published" lang="en">Jenat Mary</span><span class="published" lang="ta">ஜெனட்மேரி</span></li>
+                    <li><span class="published" lang="en">Victor Pushparaj</span><span class="published" lang="ta">விக்டர் புஷ்பராஜ்</span></li>
+                    <li><span class="published" lang="en">Brijit</span><span class="published" lang="ta">பிரிஜிட்</span></li>
+                    <li><span class="published" lang="en">Navis Dhanaraj</span><span class="published" lang="ta">நேவிஸ் தனராஜ்</span></li>
+                    <li><span class="published" lang="en">Lourdh Jeronsi</span><span class="published" lang="ta">லூர்து ஜெரோன்ஸி</span></li>
+                    <li><span class="published" lang="en">Irudhaya Baby</span><span class="published" lang="ta">இருதய பேபி</span></li>
+                    <li><span class="published" lang="en">A. Jhansi Rani</span><span class="published" lang="ta">A. ஜான்சி ராணி</span></li>
+                    <li><span class="published" lang="en">G. Regan</span><span class="published" lang="ta">G. ரீகன்</span></li>
+                    <li><span class="published" lang="en">A. Shini Divya</span><span class="published" lang="ta">A. சினி திவ்யா</span></li>
+                    <li><span class="published" lang="en">Edwin</span><span class="published" lang="ta">எட்வின்</span></li>
+                <!-- /council --></ul>
             </div>
         </details>
 
         <!-- GROUPS OF DEVOTEES -->
-        <details class="ministry-card">
+        <details class="ministry-card directory societies">
             <summary>
                 <div class="ministry-icon">📖</div>
                 <div class="ministry-head">
@@ -153,13 +190,271 @@
                 </div>
                 <span class="ministry-toggle" aria-hidden="true"></span>
             </summary>
-            <div class="ministry-body">
-                <p class="list-title">GROUPS</p>
-                <ul class="ministry-list">
-                    <li>Group Name</li>
-                    <li>Group Name</li>
-                    <li>Group Name</li>
-                </ul>
+            <div class="directory-content">
+                <div class="directory-tools">
+                    <h4><span lang="en">St. Antony’s Shrine Parish Groups</span><span lang="ta">புனித அந்தோணியார் திருத்தலப் பங்கு பக்த சபைகள்</span></h4>
+                    <label for="society-search"><span lang="en">Search by group name or number</span><span lang="ta">சபையின் பெயர் அல்லது எண் மூலம் தேடுங்கள்</span></label>
+                    <input type="search" id="society-search" autocomplete="off">
+                </div>
+                <section class="zone society-list">
+                    <header>
+                        <span class="society-number"><span lang="en">No.</span><span lang="ta">வ. எண்</span></span>
+                        <h4><span lang="en">Group name</span><span lang="ta">சபையின் பெயர்</span></h4>
+                    </header>
+                    <ul>
+                        <!-- groups -->
+                    <li><span class="society-number">1</span><h5><span class="published" lang="en">Legion of Mary Curia</span><span class="published" lang="ta">மரியாயின் சேனை கியூரியா</span></h5></li>
+                    <li><span class="society-number">1அ</span><h5><span class="published" lang="en">Our Lady of Heaven Praesidium</span><span class="published" lang="ta">பரலோக மாதா பிரசீடியம்</span></h5></li>
+                    <li><span class="society-number">1ஆ</span><h5><span class="published" lang="en">Our Lady of Lourdes Praesidium</span><span class="published" lang="ta">லூர்து மாதா பிரசீடியம்</span></h5></li>
+                    <li><span class="society-number">1இ</span><h5><span class="published" lang="en">Mother of Glory Praesidium</span><span class="published" lang="ta">மாட்சியின் அன்னை பிரசீடியம்</span></h5></li>
+                    <li><span class="society-number">2</span><h5><span class="published" lang="en">Holy Family Society</span><span class="published" lang="ta">திருக்குடும்ப சபை</span></h5></li>
+                    <li><span class="society-number">3</span><h5><span class="published" lang="en">Society of St. Vincent de Paul</span><span class="published" lang="ta">வின்சென்ட் தே பவுல் சபை</span></h5></li>
+                    <li><span class="society-number">4</span><h5><span class="published" lang="en">St. Antony’s Youth Movement</span><span class="published" lang="ta">அந்தோனியார் இளையோர் இயக்கம்</span></h5></li>
+                    <li><span class="society-number">5</span><h5><span class="published" lang="en">Immaculate Conception Society</span><span class="published" lang="ta">அமலோற்பவ மாதா சபை</span></h5></li>
+                    <li><span class="society-number">6</span><h5><span class="published" lang="en">Sindhathirai Matha Kolping</span><span class="published" lang="ta">சிந்தாத்திரை மாதா கோல்ஃபிங்</span></h5></li>
+                    <li><span class="society-number">7</span><h5><span class="published" lang="en">St. Antony’s Kolping</span><span class="published" lang="ta">அந்தோனியார் கோல்ஃபிங்</span></h5></li>
+                    <li><span class="society-number">8</span><h5><span class="published" lang="en">Catechism</span><span class="published" lang="ta">மறைக்கல்வி</span></h5></li>
+                <!-- /groups --></ul>
+                </section>
+                <p class="no-match" role="status" hidden><span lang="en">No matching groups. Try another name or number.</span><span lang="ta">சபைகள் எதுவும் கிடைக்கவில்லை. வேறு பெயர் அல்லது எண்ணைத் தேடுங்கள்.</span></p>
+            </div>
+        </details>
+
+        <!-- ANBIYANGAL -->
+        <details class="ministry-card directory">
+            <summary>
+                <div class="ministry-icon">✝</div>
+                <div class="ministry-head">
+                    <h3>Anbiyangal</h3>
+                    <p>
+                        Small Christian communities formed by neighbouring
+                        families, who meet to pray, share and support one another.
+                    </p>
+                </div>
+                <span class="ministry-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="directory-content">
+                <div class="directory-tools">
+                    <h4><span lang="en">St. Antony’s Shrine Parish Anbiyangal</span><span lang="ta">புனித அந்தோனியார் திருத்தலப் பங்கு அன்பியங்கள்</span></h4>
+                    <label for="area-search"><span lang="en">Search by street, name or zone</span><span lang="ta">தெரு, பெயர் அல்லது மண்டலம் மூலம் தேடுங்கள்</span></label>
+                    <input id="area-search" type="search" autocomplete="off">
+                </div>
+                <!-- areas --><section class="zone">
+                    <header><h4><span lang="en">St. Alphonsa Zone</span><span lang="ta">புனித அல்போன்சா மண்டலம்</span></h4><p class="names">
+                        <span class="contact-label"><span lang="en">Zone contacts</span><span lang="ta">மண்டல தொடர்பாளர்கள்</span></span>
+                        <span class="person blue"><span lang="en">Anto</span><span lang="ta">அண்டோ</span></span>
+                        <span class="person red"><span lang="en">Leena</span><span lang="ta">லீனா</span></span>
+                    </p></header>
+                    <ul>
+                        <li>
+                            <h5><span lang="en">Paraloga Matha Anbiyam</span><span lang="ta">பரலோக மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Antony Yogaraj</span><span lang="ta">அந்தோனி யோகராஜ்</span></span>
+                                <span class="person red"><span lang="en">Mary Gerald Viola</span><span lang="ta">மேரி ஜெரால்டு வயோலா</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">St. Antony’s Church Street, first section</span><span lang="ta">புனித அந்தோனியார் கோவில் தெரு முற்பகுதி</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Sagaya Matha Anbiyam</span><span lang="ta">சகாய மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Thomas</span><span lang="ta">தாமஸ்</span></span>
+                                <span class="person red"><span lang="en">Leena</span><span lang="ta">லீனா</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">St. Antony’s Church Street, latter section</span><span lang="ta">புனித அந்தோனியார் கோவில் தெரு பிற்பகுதி</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Sengol Matha Anbiyam</span><span lang="ta">செங்கோல் மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Serodas</span><span lang="ta">செரோடஸ்</span></span>
+                                <span class="person red"><span lang="en">Margaret</span><span lang="ta">மார்க்ரெட்</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Jeyalani Street, South New Street, Mee. Ka. Street, South Sambantha Moorthy Street</span><span lang="ta">ஜெயலானி தெரு, தெற்கு புதுத் தெரு, மீ.கா. தெரு, தெற்கு சம்பந்த மூர்த்தி தெரு</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Thirukkalyana Matha Anbiyam</span><span lang="ta">திருக்கல்யாண மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">James</span><span lang="ta">ஜேம்ஸ்</span></span>
+                                <span class="person red"><span lang="en">Jothi</span><span lang="ta">ஜோதி</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Kumarar Street, Andal Street, Avudaiyarpuram, Balavinayagar Kovil Street, North Car Street, West Car Street, Mela Ranganathapuram, Nammalvar Street, V.O.C. Road</span><span lang="ta">குமாரர் தெரு, ஆண்டாள் தெரு, ஆவுடையார்புரம், பாலவிநாயகர் கோவில் தெரு, வடக்கு ரதவீதி, மேற்கு ரதவீதி, மேல ரங்கநாதபுரம், நம்மாள்வார் தெரு, வ.உ.சி. சாலை</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Lourdes Matha Anbiyam</span><span lang="ta">லூர்து மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Anto Fernando</span><span lang="ta">அண்டோ பர்னாண்டோ</span></span>
+                                <span class="person red"><span lang="en">Medona</span><span lang="ta">மெடோனா</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Rice Mill Street, Rathna Colony, V.E. Road, Panangattu Street</span><span lang="ta">ரைஸ்மில் தெரு, ரத்னா காலனி, V.E. ரோடு, பனங்காட்டு தெரு</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Malai Matha Anbiyam</span><span lang="ta">மலை மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Sanjay</span><span lang="ta">சஞ்சய்</span></span>
+                                <span class="person red"><span lang="en">A. Jhansi Mary</span><span lang="ta">A. ஜான்சி மேரி</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Devarpuram Road, Pagam Piriyal Street, Puthukiramam, Sankarapuram, Gin Factory Road</span><span lang="ta">தேவர்புரம் ரோடு, பாகம் பிரியாள் தெரு, புதுக்கிராமம், சங்கராபுரம், ஜின் பேக்டரி ரோடு</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Vyagula Matha Anbiyam</span><span lang="ta">வியாகுல மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">P. Irudayaraj</span><span lang="ta">P. இருதயராஜ்</span></span>
+                                <span class="person red"><span lang="en">Mary Sheela</span><span lang="ta">மேரி ஷீலா</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Mela Shanmugapuram Second Street</span><span lang="ta">மேல சண்முகபுரம் இரண்டாவது தெரு</span></p>
+                        </li>
+                    </ul>
+                </section>
+                <section class="zone">
+                    <header><h4><span lang="en">St. Devasahayam Pillai Zone</span><span lang="ta">புனித தேவ சகாயம் பிள்ளை மண்டலம்</span></h4><p class="names">
+                        <span class="contact-label"><span lang="en">Zone contacts</span><span lang="ta">மண்டல தொடர்பாளர்கள்</span></span>
+                        <span class="person blue"><span lang="en">Irudayaraj</span><span lang="ta">இருதயராஜ்</span></span>
+                        <span class="person red"><span lang="en">Deepa</span><span lang="ta">தீபா</span></span>
+                    </p></header>
+                    <ul>
+                        <li>
+                            <h5><span lang="en">Narseithi Matha Anbiyam</span><span lang="ta">நற்செய்தி மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Bernadsha</span><span lang="ta">பெர்னாட்ஷா</span></span>
+                                <span class="person red"><span lang="en">Paul Rositta</span><span lang="ta">பவுல் ரொசிட்டா</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Damodara Nagar</span><span lang="ta">தாமோதர நகர்</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Velankanni Matha Anbiyam</span><span lang="ta">வேளாங்கன்னி மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Anton J.P. Rayar</span><span lang="ta">அண்டன் J.P. ராயர்</span></span>
+                                <span class="person red"><span lang="en">Shirani</span><span lang="ta">ஷிராணி</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Sivanthakulam Road South</span><span lang="ta">சிவந்தாகுளம் ரோடு தெற்கு</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Poondi Matha Anbiyam</span><span lang="ta">பூண்டி மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contact</span><span lang="ta">அன்பியத் தொடர்பாளர்</span></span>
+                                <span class="person red"><span lang="en">Sagayamary</span><span lang="ta">சகாயமேரி</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Thangaiya Nadar Road, Sivanthakulam Road North</span><span lang="ta">தங்கையா நாடார் ரோடு, சிவந்தாகுளம் ரோடு வடக்கு</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Jebamalai Matha Anbiyam</span><span lang="ta">செபமாலை மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Arockia Ajis Dilip Kumar</span><span lang="ta">ஆரோக்கிய அஜீஸ் திலிப் குமார்</span></span>
+                                <span class="person red"><span lang="en">Antony Rajam</span><span lang="ta">அந்தோனி ராஜம்</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Shanmugapuram North, Mela Shanmugapuram First Street</span><span lang="ta">சண்முகபுரம் வடக்கு, மேல சண்முகபுரம் முதல் தெரு</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Adaikala Matha Anbiyam</span><span lang="ta">அடைக்கல மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Kaiser Jesuraj</span><span lang="ta">கெய்சர் ஜேசுராஜ்</span></span>
+                                <span class="person red"><span lang="en">Deepa Ponpandi</span><span lang="ta">தீபா பொன்பாண்டி</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Perumal Street, Vannar First Street</span><span lang="ta">பெருமாள் தெரு, வண்ணார் முதல் தெரு</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Paripoorana Matha Anbiyam</span><span lang="ta">பரிபூரண மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Jesu Chandrasekar</span><span lang="ta">ஜேசு சந்திரசேகர்</span></span>
+                                <span class="person red"><span lang="en">Josephine</span><span lang="ta">ஜோஸ்பின்</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Vannar Second and Third Streets</span><span lang="ta">வண்ணார் இரண்டாம், மூன்றாம் தெருக்கள்</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Amalorpava Matha Anbiyam</span><span lang="ta">அமலோற்பவ மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Dileep</span><span lang="ta">திலீப்</span></span>
+                                <span class="person red"><span lang="en">Metilda</span><span lang="ta">மெற்றில்டா</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Keela Shanmugapuram, western part of Prapper Street</span><span lang="ta">கீழசண்முகபுரம் பிராப்பர் தெரு மேற்குப் பகுதி</span></p>
+                        </li>
+                    </ul>
+                </section>
+                <section class="zone">
+                    <header><h4><span lang="en">Servant of God Antony Soosainathar Zone</span><span lang="ta">இறையடியார் அந்தோனி சூசைநாதர் மண்டலம்</span></h4><p class="names">
+                        <span class="contact-label"><span lang="en">Zone contacts</span><span lang="ta">மண்டல தொடர்பாளர்கள்</span></span>
+                        <span class="person blue"><span lang="en">Venancius</span><span lang="ta">வெனான்சியுஸ்</span></span>
+                        <span class="person red"><span lang="en">Kalaiarasi</span><span lang="ta">கலையரசி</span></span>
+                    </p></header>
+                    <ul>
+                        <li>
+                            <h5><span lang="en">Sindhayathirai Matha Anbiyam</span><span lang="ta">சிந்தாயாத்திரை மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Soosai Jesu Raja</span><span lang="ta">சூசை ஜேசு ராஜா</span></span>
+                                <span class="person red"><span lang="en">Valarmathi</span><span lang="ta">வளர்மதி</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">George Road</span><span lang="ta">ஜார்ஜ் ரோடு</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Puthumai Matha Anbiyam</span><span lang="ta">புதுமை மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">M. Venancius</span><span lang="ta">ம. வெனான்சியுஸ்</span></span>
+                                <span class="person red"><span lang="en">Viveka</span><span lang="ta">விவேகா</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Convent Road, houses one to fourteen, Market Road</span><span lang="ta">கான்வென்ட் ரோடு எண் ஒன்று முதல் பதினான்கு வரை, சந்தை ரோடு</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Pompeii Matha Anbiyam</span><span lang="ta">பொம்பை மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Dinesh</span><span lang="ta">தினேஷ்</span></span>
+                                <span class="person red"><span lang="en">Kalaiarasi</span><span lang="ta">கலையரசி</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">S.P.G. Kovil First and Second Streets</span><span lang="ta">S.P.G. கோவில் முதல், இரண்டாம் தெருக்கள்</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Dasnevis Matha Anbiyam</span><span lang="ta">தஸ்நேவிஸ் மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Rajkumar</span><span lang="ta">ராஜ்குமார்</span></span>
+                                <span class="person red"><span lang="en">Janet Mary</span><span lang="ta">ஜெனட்மேரி</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">S.P.G. Kovil Third and Fourth Streets, Shanmugapuram North</span><span lang="ta">S.P.G. கோவில் மூன்றாம், நான்காம் தெருக்கள், சண்முகபுரம் வடக்கு</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Alangara Matha Anbiyam</span><span lang="ta">அலங்கார மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Victor Pushparaj</span><span lang="ta">விக்டர் புஷ்பராஜ்</span></span>
+                                <span class="person red"><span lang="en">Brigit</span><span lang="ta">பிரிஜிட்</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">Convent Road, from house fifteen onward</span><span lang="ta">கான்வென்ட் ரோடு எண் பதினைந்து முதல்</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Kanikkai Matha Anbiyam</span><span lang="ta">காணிக்கை மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Nevis Dhanaraj</span><span lang="ta">நேவிஸ் தனராஜ்</span></span>
+                                <span class="person red"><span lang="en">Lourdes Jeronsi</span><span lang="ta">லூர்து ஜெரோன்ஸி</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">V.E. Road North</span><span lang="ta">V.E. ரோடு வடக்குப் பகுதி</span></p>
+                        </li>
+                        <li>
+                            <h5><span lang="en">Fathima Matha Anbiyam</span><span lang="ta">பாத்திமா மாதா அன்பியம்</span></h5>
+                            <p class="names">
+                                <span class="contact-label"><span lang="en">Anbiyam contacts</span><span lang="ta">அன்பியத் தொடர்பாளர்கள்</span></span>
+                                <span class="person blue"><span lang="en">Francis Amal George</span><span lang="ta">பிரான்சிஸ் அமல் ஜார்ஜ்</span></span>
+                                <span class="person red"><span lang="en">Irudaya Baby</span><span lang="ta">இருதய பேபி</span></span>
+                            </p>
+                            <p class="areas"><span lang="en">V.E. Road South</span><span lang="ta">V.E. ரோடு தெற்குப் பகுதி</span></p>
+                        </li>
+                    </ul>
+                </section>
+                <!-- /areas --><p class="no-match" role="status" hidden><span lang="en">No matches. Try another name or street.</span><span lang="ta">பொருத்தம் இல்லை. வேறு பெயர் அல்லது தெருவைத் தேடுங்கள்.</span></p>
             </div>
         </details>
 
@@ -345,7 +640,7 @@
                 <p>
                     Discover your gifts, meet your parish
                     family and become part of the life
-                    of St. Antony's Church.
+                    of St. Antony's Shrine.
                 </p>
 
             </div>
@@ -357,8 +652,8 @@
       <!-- FOOTER -->
 <footer id="contact">
     <div>
-        <h2>✝ <span>St. Antony's Church</span></h2>
-        <p>Faith • Hope • Love</p>
+        <h2>✝ <span>St. Antony's Shrine</span></h2>
+        <p>hope • Pray • good happens</p>
     </div>
     <div>
         <h3>Quick Links</h3>
@@ -369,11 +664,17 @@
     </div>
     <div>
         <h3>Contact</h3>
-        <p>📞 +91 XXXXX XXXXX</p>
-        <p>✉️ church@email.com</p>
+        <a href="https://maps.app.goo.gl/a7RG4zzcchNQ1pmG9" target="_blank" rel="noopener">📍 St. Antony's Shrine</a>
+        <a href="tel:+914612320108">📞 0461-2320108</a>
+        <a href="mailto:anthonyschurch1195@gmail.com">✉️ anthonyschurch1195@gmail.com</a>
+        <a class="youtube-channel" href="https://www.youtube.com/@stantonysshrinetuty" target="_blank" rel="noopener noreferrer">
+            <img src="../shared/youtube.svg" alt="" width="36" height="26">
+            <span lang="en">Our YouTube Channel</span>
+            <span lang="ta">எங்கள் யூடியூப் சேனல்</span>
+        </a>
     </div>
 </footer>
-<div class="copyright">© 2026 St. Antony's Church. All Rights Reserved.</div>
+<div class="copyright">© 2026 St. Antony's Shrine. All Rights Reserved.</div>
 
 </div>
 

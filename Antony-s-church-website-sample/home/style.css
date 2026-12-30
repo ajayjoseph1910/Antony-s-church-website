@@ -1,6 +1,6 @@
 
 /* =========================================
-   ST. ANTONY'S CHURCH
+   ST. ANTONY'S SHRINE
    COMPLETE PREMIUM STYLESHEET
 ========================================= */
 
@@ -355,7 +355,7 @@ body::before {
     flex: 1;
 }
 
-.about-text h2,
+.about-text h1,
 .mass h2,
 .events h2,
 .ministries h2,
@@ -897,7 +897,7 @@ footer a:hover {
     letter-spacing: 4px;
 }
 
-.about-text h2,
+.about-text h1,
 .mass h2,
 .events h2,
 .ministries h2,
@@ -1329,7 +1329,7 @@ button:focus-visible {
         padding: 40px 18px;
     }
 
-    .about-text h2,
+    .about-text h1,
     .mass h2,
     .events h2,
     .ministries h2,

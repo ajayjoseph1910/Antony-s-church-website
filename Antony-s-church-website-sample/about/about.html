@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | St. Antony's Shrine</title>
+    <title>Shrine History | Market Anthoniyar, Thoothukudi</title>
+    <meta name="description" content="Read the history of St. Antony's Shrine in Thoothukudi, from the first thatched chapel around 1788 to the founding of the parish in 1962.">
+    <link rel="canonical" href="https://stantonysshrinetuty.com/about/about.html">
     <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="../shared/youtube.css">
+    <link rel="stylesheet" href="../shared/navigation.css">
+    <script defer src="../shared/navigation.js"></script>
 </head>
 <body>
 
@@ -16,8 +21,8 @@
 <header class="top-header">
     <div class="logo">✝ <span>St. Antony's Shrine</span></div>
     <div class="header-contact">
-        <a href="tel:+91XXXXXXXXXX">☎ +91 XXXXX XXXXX</a>
-        <a href="mailto:church@email.com">✉ church@email.com</a>
+        <a href="tel:+914612320108">☎ 0461-2320108</a>
+        <a href="mailto:anthonyschurch1195@gmail.com">✉ anthonyschurch1195@gmail.com</a>
     </div>
 </header>
 
@@ -48,79 +53,36 @@
     <!-- WIDE DESCRIPTION -->
     <section class="about-intro">
         <p class="small-title" data-key="aboutLabel">ABOUT US</p>
-        <h2 data-key="aboutHeading">Welcome to St. Antony's Church</h2>
+        <h2 data-key="aboutHeading">Welcome to St. Antony's Shrine</h2>
         <div class="gold-line"></div>
-        <p class="wide-text" data-key="aboutP1">
-            St. Antony's Church is a place of worship, prayer and community.
-            For generations, our parish family has gathered here to celebrate
-            the Eucharist, to pray together and to support one another in
-            joy and in sorrow.
-        </p>
-        <p class="wide-text" data-key="aboutP2">
-            Guided by the example of St. Antony, we strive to live the Gospel
-            in our daily lives through humility, charity and service to those
-            in need. Our doors are open to every person and every family who
-            wishes to grow in faith, hope and love.
-        </p>
-        <p class="wide-text" data-key="aboutP3">
-            Through our liturgies, ministries, youth groups and parish events,
-            we continue to build a community where everyone is welcome and
-            where faith is passed from one generation to the next.
-        </p>
+        <p class="wide-text" data-key="aboutP1">The story of St. Antony’s Shrine in Thoothukudi begins around 1788. Ayyakannu, a retired soldier, built a small thatched chapel and brought a statue of St. Antony of Padua from Palayamkottai to place inside it.</p>
+        <p class="wide-text" data-key="aboutP2">On 13 June each year, Hindu, Catholic and Church of South India families celebrated St. Antony’s feast together. The parish history remembers neighbours sharing the cost of the feast and visitors coming from other towns to see the procession and fireworks.</p>
+        <p class="wide-text" data-key="aboutP3">On 17 January 1962, Bishop Thomas Fernando blessed the foundation stone for a larger Shrine. On 3 September that year, St. Antony’s became a separate parish with Fr. M. G. Prakash as its first parish priest.</p>
     </section>
 
     <!-- HISTORY -->
     <section class="history">
         <div class="section-heading">
             <p class="small-title" data-key="historyLabel">OUR HISTORY</p>
-            <h2 data-key="historyHeading">Our Church Through the Years</h2>
+            <h2 id="book-heading" data-key="historyHeading">Our Shrine Through the Years</h2>
         </div>
 
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-year">19XX</div>
-                <div class="timeline-card">
-                    <h3 data-key="history1Title">The Beginning</h3>
-                    <p data-key="history1Text">
-                        A few faithful families began gathering for prayer
-                        and the celebration of Mass in this village.
-                    </p>
-                </div>
+        <div class="reader" tabindex="0" role="group" aria-labelledby="book-heading" hidden>
+            <p data-key="guide">Read the original Tamil booklet. Use the arrows or swipe to turn pages.</p>
+            <div class="chapters">
+                <button type="button" data-page="3" data-key="historyLink">Shrine history</button>
+                <button type="button" data-page="42" data-key="photos">Early photographs</button>
             </div>
-
-            <div class="timeline-item">
-                <div class="timeline-year">19XX</div>
-                <div class="timeline-card">
-                    <h3 data-key="history2Title">The First Church</h3>
-                    <p data-key="history2Text">
-                        With the generosity of the parishioners, the first
-                        church was built and dedicated to St. Antony.
-                    </p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-year">20XX</div>
-                <div class="timeline-card">
-                    <h3 data-key="history3Title">Growing Together</h3>
-                    <p data-key="history3Text">
-                        The parish grew, new ministries and associations
-                        were formed, and the church was renovated.
-                    </p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-year">2026</div>
-                <div class="timeline-card">
-                    <h3 data-key="history4Title">Today</h3>
-                    <p data-key="history4Text">
-                        Today St. Antony's Shrine continues to be a home
-                        for prayer and a family in Christ.
-                    </p>
-                </div>
+            <div class="book"></div>
+            <div class="book-controls">
+                <button type="button" id="prev">← <span data-key="prev">Previous</span></button>
+                <label><span class="page-label" data-key="jump">Go to page</span>
+                    <select id="page"></select>
+                </label>
+                <button type="button" id="next"><span data-key="next">Next</span> →</button>
             </div>
         </div>
+        <a class="mass-btn" href="history/st-antony-history.pdf" target="_blank" rel="noopener" data-key="pdf">Open original PDF (Tamil) ↗</a>
     </section>
 
     <!-- BIBLE VERSE -->
@@ -133,25 +95,22 @@
     <section class="address-section">
         <div class="section-heading">
             <p class="small-title" data-key="addressLabel">VISIT US</p>
-            <h2 data-key="addressHeading">Our Church Address</h2>
+            <h2 data-key="addressHeading">Our Shrine Address</h2>
         </div>
 
         <div class="address-layout">
             <div class="address-card">
-                <h3 data-key="addressChurch">St. Antony's Church</h3>
-                <p>Street Name / Village Name</p>
-                <p>Town, District</p>
-                <p>Tamil Nadu – PIN CODE</p>
-                <p>📞 +91 XXXXX XXXXX</p>
-                <p>✉ church@email.com</p>
+                <h3 data-key="addressChurch">St. Antony's Shrine</h3>
+                <p data-key="address">R522+W89, Anthoniyar Kovil Lane, Shanmugapuram, Thoothukudi, Tamil Nadu 628001</p>
+                <p>📞 0461-2320108</p>
+                <p>✉ anthonyschurch1195@gmail.com</p>
                 <a href="https://maps.app.goo.gl/a7RG4zzcchNQ1pmG9"
                    target="_blank" rel="noopener" class="mass-btn"
                    data-key="getDirections">Get Directions →</a>
             </div>
 
             <div class="map-box">
-                <!-- Paste your Google Maps "Embed a map" iframe here -->
-               <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4060.9068433015223!2d78.1508703!3d8.8022829!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b03ef9f5582b1fd%3A0xc34651413d4be625!2sSt.%20Antony's%20Shrine!5e1!3m2!1sen!2sin!4v1798030531623!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <iframe title="St. Antony’s Shrine, Thoothukudi" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4060.9068433015223!2d78.1508703!3d8.8022829!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b03ef9f5582b1fd%3A0xc34651413d4be625!2sSt.%20Antony's%20Shrine!5e1!3m2!1sen!2sin!4v1798030531623!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
         </div>
     </section>
@@ -161,8 +120,8 @@
 <!-- FOOTER -->
 <footer id="contact">
     <div>
-        <h2>✝ <span data-key="footerChurch">St. Antony's Church</span></h2>
-        <p data-key="footerTag">Faith • Hope • Love</p>
+        <h2>✝ <span data-key="footerChurch">St. Antony's Shrine</span></h2>
+        <p data-key="footerTag">hope • Pray • good happens</p>
     </div>
     <div>
         <h3 data-key="quickLinks">Quick Links</h3>
@@ -173,8 +132,13 @@
     </div>
     <div>
         <h3 data-key="footerContact">Contact</h3>
-        <p>📞 +91 XXXXX XXXXX</p>
-        <p>✉️ church@email.com</p>
+        <p>📞 0461-2320108</p>
+        <p>✉️ anthonyschurch1195@gmail.com</p>
+        <a class="youtube-channel" href="https://www.youtube.com/@stantonysshrinetuty" target="_blank" rel="noopener noreferrer">
+            <img src="../shared/youtube.svg" alt="" width="36" height="26">
+            <span lang="en">Our YouTube Channel</span>
+            <span lang="ta">எங்கள் யூடியூப் சேனல்</span>
+        </a>
     </div>
 </footer>
 <div class="copyright">© 2026 St. Antony's Shrine. All Rights Reserved.</div>

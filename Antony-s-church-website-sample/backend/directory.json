@@ -1,0 +1,600 @@
+{
+  "council": [
+    {
+      "en": "Fr. A. Babiston",
+      "ta": "அருள்தந்தை அ. பபிஸ்டன்",
+      "role": "President · Parish Priest",
+      "roleTa": "தலைவர் · பங்குத்தந்தை"
+    },
+    {
+      "en": "Mr. S. Xavier Immanuel",
+      "ta": "திரு. S. சேவியர் இம்மானுவேல்",
+      "role": "Vice President",
+      "roleTa": "துணைத் தலைவர்"
+    },
+    {
+      "en": "Mr. S. Kaiser Jesuraj",
+      "ta": "திரு. S. கெய்சர் ஜேசுராஜ்",
+      "role": "Secretary",
+      "roleTa": "செயலர்"
+    },
+    {
+      "en": "Mrs. P. Shirani",
+      "ta": "திருமதி. P. ஷிராணி",
+      "role": "Joint Secretary",
+      "roleTa": "இணைச் செயலர்"
+    },
+    {
+      "en": "Mr. P. Francis Amal George",
+      "ta": "திரு. P. பிரான்சிஸ் அமல்ஜார்ஜ்",
+      "role": "Treasurer",
+      "roleTa": "பொருளர்"
+    },
+    {
+      "en": "Sr. Malar",
+      "ta": "அருட்சகோதரி மலர்",
+      "role": "Ex officio",
+      "roleTa": "பணிவழி"
+    },
+    {
+      "en": "Mr. Sanjay",
+      "ta": "திரு. சஞ்சய்",
+      "role": "Executive Committee",
+      "roleTa": "செயற்குழு உறுப்பினர்"
+    },
+    {
+      "en": "Mr. Nirmal Vinoth Amalanathan",
+      "ta": "திரு. நிர்மல் வினோத் அமலநாதன்",
+      "role": "Executive Committee",
+      "roleTa": "செயற்குழு உறுப்பினர்"
+    },
+    {
+      "en": "Mr. Vayola Johnson",
+      "ta": "திரு. வயோலா ஜான்சன்",
+      "role": "Executive Committee",
+      "roleTa": "செயற்குழு உறுப்பினர்"
+    },
+    {
+      "en": "Ponselvi",
+      "ta": "திரு. பொன்செல்வி",
+      "role": "Executive Committee",
+      "roleTa": "செயற்குழு உறுப்பினர்"
+    },
+    {
+      "en": "Mr. Rajkumar",
+      "ta": "திரு. ராஜ்குமார்",
+      "role": "Finance Committee",
+      "roleTa": "நிதிக் குழு உறுப்பினர்"
+    },
+    {
+      "en": "Mrs. Lisy Gladwin",
+      "ta": "திருமதி. லிசி கிளாட்வின்",
+      "role": "Finance Committee",
+      "roleTa": "நிதிக் குழு உறுப்பினர்"
+    },
+    {
+      "en": "Mrs. Anthoni Rajam",
+      "ta": "திருமதி. அந்தோனி ராஜம்",
+      "role": "Finance Committee",
+      "roleTa": "நிதிக் குழு உறுப்பினர்"
+    },
+    {
+      "en": "Anthony Yogaraj",
+      "ta": "அந்தோனி யோகராஜ்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Thomas",
+      "ta": "தாமஸ்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Leena",
+      "ta": "லீனா",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Serodas",
+      "ta": "செரோடஸ்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Margaret",
+      "ta": "மார்க்ரெட்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "James",
+      "ta": "ஜேம்ஸ்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Jothi",
+      "ta": "ஜோதி",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Anto Fernando",
+      "ta": "அண்டோ பர்ணாண்டோ",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Medona",
+      "ta": "மெடோனா",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "A. Jhansi Mary",
+      "ta": "A. ஜான்சி மேரி",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "P. Irudhayaraj",
+      "ta": "P. இருதயராஜ்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Mary Sheela",
+      "ta": "மேரி ஷீலா",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Bernatsha",
+      "ta": "பெர்னாட்ஷா",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Paul Rositta",
+      "ta": "பவுல் ரொசிட்டா",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Anton J.P. Rayar",
+      "ta": "அண்டன் J.P. ராயர்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Sagaya Mary",
+      "ta": "சகாயமேரி",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Aarogya Ajeesh Dileep Kumar",
+      "ta": "ஆரோக்கிய அஜீஸ் திலிப் குமார்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Dheepa Ponpaandi",
+      "ta": "தீபா பொன்பாண்டி",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Jesu Chandrasekar",
+      "ta": "ஜேசு சந்திரசேகர்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Jospin",
+      "ta": "ஜோஸ்பின்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Dileep",
+      "ta": "திலீப்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Metrilda",
+      "ta": "மெற்றில்டா",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Soosai Jesu Raja",
+      "ta": "சூசை ஜேசு ராஜா",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Valarmathi",
+      "ta": "வளர்மதி",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Venansius",
+      "ta": "வெனான்சியுஸ்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Viveka",
+      "ta": "விவேகா",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Dinesh",
+      "ta": "தினேஷ்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Kalaiarasi",
+      "ta": "கலையரசி",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Jenat Mary",
+      "ta": "ஜெனட்மேரி",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Victor Pushparaj",
+      "ta": "விக்டர் புஷ்பராஜ்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Brijit",
+      "ta": "பிரிஜிட்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Navis Dhanaraj",
+      "ta": "நேவிஸ் தனராஜ்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Lourdh Jeronsi",
+      "ta": "லூர்து ஜெரோன்ஸி",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Irudhaya Baby",
+      "ta": "இருதய பேபி",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "A. Jhansi Rani",
+      "ta": "A. ஜான்சி ராணி",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "G. Regan",
+      "ta": "G. ரீகன்",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "A. Shini Divya",
+      "ta": "A. சினி திவ்யா",
+      "role": "",
+      "roleTa": ""
+    },
+    {
+      "en": "Edwin",
+      "ta": "எட்வின்",
+      "role": "",
+      "roleTa": ""
+    }
+  ],
+  "groups": [
+    {
+      "number": "1",
+      "en": "Legion of Mary Curia",
+      "ta": "மரியாயின் சேனை கியூரியா",
+      "members": "",
+      "membersTa": ""
+    },
+    {
+      "number": "1அ",
+      "en": "Our Lady of Heaven Praesidium",
+      "ta": "பரலோக மாதா பிரசீடியம்",
+      "members": "",
+      "membersTa": ""
+    },
+    {
+      "number": "1ஆ",
+      "en": "Our Lady of Lourdes Praesidium",
+      "ta": "லூர்து மாதா பிரசீடியம்",
+      "members": "",
+      "membersTa": ""
+    },
+    {
+      "number": "1இ",
+      "en": "Mother of Glory Praesidium",
+      "ta": "மாட்சியின் அன்னை பிரசீடியம்",
+      "members": "",
+      "membersTa": ""
+    },
+    {
+      "number": "2",
+      "en": "Holy Family Society",
+      "ta": "திருக்குடும்ப சபை",
+      "members": "",
+      "membersTa": ""
+    },
+    {
+      "number": "3",
+      "en": "Society of St. Vincent de Paul",
+      "ta": "வின்சென்ட் தே பவுல் சபை",
+      "members": "",
+      "membersTa": ""
+    },
+    {
+      "number": "4",
+      "en": "St. Antony’s Youth Movement",
+      "ta": "அந்தோனியார் இளையோர் இயக்கம்",
+      "members": "",
+      "membersTa": ""
+    },
+    {
+      "number": "5",
+      "en": "Immaculate Conception Society",
+      "ta": "அமலோற்பவ மாதா சபை",
+      "members": "",
+      "membersTa": ""
+    },
+    {
+      "number": "6",
+      "en": "Sindhathirai Matha Kolping",
+      "ta": "சிந்தாத்திரை மாதா கோல்ஃபிங்",
+      "members": "",
+      "membersTa": ""
+    },
+    {
+      "number": "7",
+      "en": "St. Antony’s Kolping",
+      "ta": "அந்தோனியார் கோல்ஃபிங்",
+      "members": "",
+      "membersTa": ""
+    },
+    {
+      "number": "8",
+      "en": "Catechism",
+      "ta": "மறைக்கல்வி",
+      "members": "",
+      "membersTa": ""
+    }
+  ],
+  "zones": [
+    {
+      "en": "St. Alphonsa Zone",
+      "ta": "புனித அல்போன்சா மண்டலம்",
+      "members": "Anto\nLeena",
+      "membersTa": "அண்டோ\nலீனா"
+    },
+    {
+      "en": "St. Devasahayam Pillai Zone",
+      "ta": "புனித தேவ சகாயம் பிள்ளை மண்டலம்",
+      "members": "Irudayaraj\nDeepa",
+      "membersTa": "இருதயராஜ்\nதீபா"
+    },
+    {
+      "en": "Servant of God Antony Soosainathar Zone",
+      "ta": "இறையடியார் அந்தோனி சூசைநாதர் மண்டலம்",
+      "members": "Venancius\nKalaiarasi",
+      "membersTa": "வெனான்சியுஸ்\nகலையரசி"
+    }
+  ],
+  "areas": [
+    {
+      "zone": "1",
+      "en": "Paraloga Matha Anbiyam",
+      "ta": "பரலோக மாதா அன்பியம்",
+      "members": "Antony Yogaraj\nMary Gerald Viola",
+      "membersTa": "அந்தோனி யோகராஜ்\nமேரி ஜெரால்டு வயோலா",
+      "area": "St. Antony’s Church Street, first section",
+      "areaTa": "புனித அந்தோனியார் கோவில் தெரு முற்பகுதி"
+    },
+    {
+      "zone": "1",
+      "en": "Sagaya Matha Anbiyam",
+      "ta": "சகாய மாதா அன்பியம்",
+      "members": "Thomas\nLeena",
+      "membersTa": "தாமஸ்\nலீனா",
+      "area": "St. Antony’s Church Street, latter section",
+      "areaTa": "புனித அந்தோனியார் கோவில் தெரு பிற்பகுதி"
+    },
+    {
+      "zone": "1",
+      "en": "Sengol Matha Anbiyam",
+      "ta": "செங்கோல் மாதா அன்பியம்",
+      "members": "Serodas\nMargaret",
+      "membersTa": "செரோடஸ்\nமார்க்ரெட்",
+      "area": "Jeyalani Street, South New Street, Mee. Ka. Street, South Sambantha Moorthy Street",
+      "areaTa": "ஜெயலானி தெரு, தெற்கு புதுத் தெரு, மீ.கா. தெரு, தெற்கு சம்பந்த மூர்த்தி தெரு"
+    },
+    {
+      "zone": "1",
+      "en": "Thirukkalyana Matha Anbiyam",
+      "ta": "திருக்கல்யாண மாதா அன்பியம்",
+      "members": "James\nJothi",
+      "membersTa": "ஜேம்ஸ்\nஜோதி",
+      "area": "Kumarar Street, Andal Street, Avudaiyarpuram, Balavinayagar Kovil Street, North Car Street, West Car Street, Mela Ranganathapuram, Nammalvar Street, V.O.C. Road",
+      "areaTa": "குமாரர் தெரு, ஆண்டாள் தெரு, ஆவுடையார்புரம், பாலவிநாயகர் கோவில் தெரு, வடக்கு ரதவீதி, மேற்கு ரதவீதி, மேல ரங்கநாதபுரம், நம்மாள்வார் தெரு, வ.உ.சி. சாலை"
+    },
+    {
+      "zone": "1",
+      "en": "Lourdes Matha Anbiyam",
+      "ta": "லூர்து மாதா அன்பியம்",
+      "members": "Anto Fernando\nMedona",
+      "membersTa": "அண்டோ பர்னாண்டோ\nமெடோனா",
+      "area": "Rice Mill Street, Rathna Colony, V.E. Road, Panangattu Street",
+      "areaTa": "ரைஸ்மில் தெரு, ரத்னா காலனி, V.E. ரோடு, பனங்காட்டு தெரு"
+    },
+    {
+      "zone": "1",
+      "en": "Malai Matha Anbiyam",
+      "ta": "மலை மாதா அன்பியம்",
+      "members": "Sanjay\nA. Jhansi Mary",
+      "membersTa": "சஞ்சய்\nA. ஜான்சி மேரி",
+      "area": "Devarpuram Road, Pagam Piriyal Street, Puthukiramam, Sankarapuram, Gin Factory Road",
+      "areaTa": "தேவர்புரம் ரோடு, பாகம் பிரியாள் தெரு, புதுக்கிராமம், சங்கராபுரம், ஜின் பேக்டரி ரோடு"
+    },
+    {
+      "zone": "1",
+      "en": "Vyagula Matha Anbiyam",
+      "ta": "வியாகுல மாதா அன்பியம்",
+      "members": "P. Irudayaraj\nMary Sheela",
+      "membersTa": "P. இருதயராஜ்\nமேரி ஷீலா",
+      "area": "Mela Shanmugapuram Second Street",
+      "areaTa": "மேல சண்முகபுரம் இரண்டாவது தெரு"
+    },
+    {
+      "zone": "2",
+      "en": "Narseithi Matha Anbiyam",
+      "ta": "நற்செய்தி மாதா அன்பியம்",
+      "members": "Bernadsha\nPaul Rositta",
+      "membersTa": "பெர்னாட்ஷா\nபவுல் ரொசிட்டா",
+      "area": "Damodara Nagar",
+      "areaTa": "தாமோதர நகர்"
+    },
+    {
+      "zone": "2",
+      "en": "Velankanni Matha Anbiyam",
+      "ta": "வேளாங்கன்னி மாதா அன்பியம்",
+      "members": "Anton J.P. Rayar\nShirani",
+      "membersTa": "அண்டன் J.P. ராயர்\nஷிராணி",
+      "area": "Sivanthakulam Road South",
+      "areaTa": "சிவந்தாகுளம் ரோடு தெற்கு"
+    },
+    {
+      "zone": "2",
+      "en": "Poondi Matha Anbiyam",
+      "ta": "பூண்டி மாதா அன்பியம்",
+      "members": "Sagayamary",
+      "membersTa": "சகாயமேரி",
+      "area": "Thangaiya Nadar Road, Sivanthakulam Road North",
+      "areaTa": "தங்கையா நாடார் ரோடு, சிவந்தாகுளம் ரோடு வடக்கு"
+    },
+    {
+      "zone": "2",
+      "en": "Jebamalai Matha Anbiyam",
+      "ta": "செபமாலை மாதா அன்பியம்",
+      "members": "Arockia Ajis Dilip Kumar\nAntony Rajam",
+      "membersTa": "ஆரோக்கிய அஜீஸ் திலிப் குமார்\nஅந்தோனி ராஜம்",
+      "area": "Shanmugapuram North, Mela Shanmugapuram First Street",
+      "areaTa": "சண்முகபுரம் வடக்கு, மேல சண்முகபுரம் முதல் தெரு"
+    },
+    {
+      "zone": "2",
+      "en": "Adaikala Matha Anbiyam",
+      "ta": "அடைக்கல மாதா அன்பியம்",
+      "members": "Kaiser Jesuraj\nDeepa Ponpandi",
+      "membersTa": "கெய்சர் ஜேசுராஜ்\nதீபா பொன்பாண்டி",
+      "area": "Perumal Street, Vannar First Street",
+      "areaTa": "பெருமாள் தெரு, வண்ணார் முதல் தெரு"
+    },
+    {
+      "zone": "2",
+      "en": "Paripoorana Matha Anbiyam",
+      "ta": "பரிபூரண மாதா அன்பியம்",
+      "members": "Jesu Chandrasekar\nJosephine",
+      "membersTa": "ஜேசு சந்திரசேகர்\nஜோஸ்பின்",
+      "area": "Vannar Second and Third Streets",
+      "areaTa": "வண்ணார் இரண்டாம், மூன்றாம் தெருக்கள்"
+    },
+    {
+      "zone": "2",
+      "en": "Amalorpava Matha Anbiyam",
+      "ta": "அமலோற்பவ மாதா அன்பியம்",
+      "members": "Dileep\nMetilda",
+      "membersTa": "திலீப்\nமெற்றில்டா",
+      "area": "Keela Shanmugapuram, western part of Prapper Street",
+      "areaTa": "கீழசண்முகபுரம் பிராப்பர் தெரு மேற்குப் பகுதி"
+    },
+    {
+      "zone": "3",
+      "en": "Sindhayathirai Matha Anbiyam",
+      "ta": "சிந்தாயாத்திரை மாதா அன்பியம்",
+      "members": "Soosai Jesu Raja\nValarmathi",
+      "membersTa": "சூசை ஜேசு ராஜா\nவளர்மதி",
+      "area": "George Road",
+      "areaTa": "ஜார்ஜ் ரோடு"
+    },
+    {
+      "zone": "3",
+      "en": "Puthumai Matha Anbiyam",
+      "ta": "புதுமை மாதா அன்பியம்",
+      "members": "M. Venancius\nViveka",
+      "membersTa": "ம. வெனான்சியுஸ்\nவிவேகா",
+      "area": "Convent Road, houses one to fourteen, Market Road",
+      "areaTa": "கான்வென்ட் ரோடு எண் ஒன்று முதல் பதினான்கு வரை, சந்தை ரோடு"
+    },
+    {
+      "zone": "3",
+      "en": "Pompeii Matha Anbiyam",
+      "ta": "பொம்பை மாதா அன்பியம்",
+      "members": "Dinesh\nKalaiarasi",
+      "membersTa": "தினேஷ்\nகலையரசி",
+      "area": "S.P.G. Kovil First and Second Streets",
+      "areaTa": "S.P.G. கோவில் முதல், இரண்டாம் தெருக்கள்"
+    },
+    {
+      "zone": "3",
+      "en": "Dasnevis Matha Anbiyam",
+      "ta": "தஸ்நேவிஸ் மாதா அன்பியம்",
+      "members": "Rajkumar\nJanet Mary",
+      "membersTa": "ராஜ்குமார்\nஜெனட்மேரி",
+      "area": "S.P.G. Kovil Third and Fourth Streets, Shanmugapuram North",
+      "areaTa": "S.P.G. கோவில் மூன்றாம், நான்காம் தெருக்கள், சண்முகபுரம் வடக்கு"
+    },
+    {
+      "zone": "3",
+      "en": "Alangara Matha Anbiyam",
+      "ta": "அலங்கார மாதா அன்பியம்",
+      "members": "Victor Pushparaj\nBrigit",
+      "membersTa": "விக்டர் புஷ்பராஜ்\nபிரிஜிட்",
+      "area": "Convent Road, from house fifteen onward",
+      "areaTa": "கான்வென்ட் ரோடு எண் பதினைந்து முதல்"
+    },
+    {
+      "zone": "3",
+      "en": "Kanikkai Matha Anbiyam",
+      "ta": "காணிக்கை மாதா அன்பியம்",
+      "members": "Nevis Dhanaraj\nLourdes Jeronsi",
+      "membersTa": "நேவிஸ் தனராஜ்\nலூர்து ஜெரோன்ஸி",
+      "area": "V.E. Road North",
+      "areaTa": "V.E. ரோடு வடக்குப் பகுதி"
+    },
+    {
+      "zone": "3",
+      "en": "Fathima Matha Anbiyam",
+      "ta": "பாத்திமா மாதா அன்பியம்",
+      "members": "Francis Amal George\nIrudaya Baby",
+      "membersTa": "பிரான்சிஸ் அமல் ஜார்ஜ்\nஇருதய பேபி",
+      "area": "V.E. Road South",
+      "areaTa": "V.E. ரோடு தெற்குப் பகுதி"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 
 const ministryTranslations = {
-    "St. Antony's Church": "புனித அந்தோணியார் ஆலயம்",
+    "St. Antony's Shrine": "புனித அந்தோணியார் திருத்தலம்",
+    "📍 St. Antony's Shrine": "📍 புனித அந்தோணியார் திருத்தலம்",
     "Home": "முகப்பு",
     "About": "எங்களைப் பற்றி",
     "Mass Timings": "திருப்பலி நேரங்கள்",
@@ -12,8 +13,8 @@ const ministryTranslations = {
     "OUR MINISTRIES": "எங்கள் பணிக்குழுக்கள்",
     "Serving Together": "ஒன்றிணைந்து சேவை செய்வோம்",
     "Many gifts, one community": "பல திறன்கள், ஒரே சமூகம்",
-    "Our ministries give everyone an opportunity to use their gifts in the service of God, the Church and one another.":
-        "இறைவனுக்கும், திருச்சபைக்கும், ஒருவருக்கொருவரும் சேவை செய்வதற்காகத் தங்கள் திறமைகளைப் பயன்படுத்த எங்கள் பணிக்குழுக்கள் அனைவருக்கும் வாய்ப்பளிக்கின்றன.",
+    "Our ministries give everyone an opportunity to use their gifts in the service of God, the Shrine and one another.":
+        "இறைவனுக்கும், திருத்தலத்திற்கும், ஒருவருக்கொருவரும் சேவை செய்வதற்காகத் தங்கள் திறமைகளைப் பயன்படுத்த எங்கள் பணிக்குழுக்கள் அனைவருக்கும் வாய்ப்பளிக்கின்றன.",
 
     "SERVING OUR PARISH": "நமது பங்கில் சேவை செய்வோம்",
     "Growing Together in Faith": "விசுவாசத்தில் ஒன்றாக வளர்வோம்",
@@ -26,9 +27,12 @@ const ministryTranslations = {
     "MEMBERS": "உறுப்பினர்கள்",
 
     "Parish Priest": "பங்குத்தந்தை",
-    "Our shepherd, who leads the parish in worship, the sacraments and pastoral care.":
-        "வழிபாடு, அருளடையாளங்கள் மற்றும் மேய்ப்புப் பணியில் பங்கை வழிநடத்தும் நமது மேய்ப்பர்.",
-    "OUR PRIESTS": "குருக்கள்",
+    "Fr. Babiston": "அருள்தந்தை பபிஸ்டன்",
+    "Assistant Parish Priest": "உதவிப் பங்குத்தந்தை",
+    "Fr. Anthony Chandra Vivek J.": "அருள்தந்தை அந்தோணி சந்திர விவேக் ஜே.",
+    "Our Parish Priests": "நம் பங்கின் அருள்தந்தையர்கள்",
+    "Our priests celebrate Holy Mass, proclaim the Gospel, hear confessions and bring Holy Communion to the sick.":
+        "நம் அருள்தந்தையர்கள் திருப்பலி நிறைவேற்றுகிறார்கள், நற்செய்தியைப் பறைசாற்றுகிறார்கள், ஒப்புரவு அருள்சாதனத்தை வழங்குகிறார்கள், நோயுற்றோரைச் சந்தித்து அவர்களுக்குத் திருநற்கருணை வழங்குகிறார்கள்.",
 
     "Anbiyangal": "அன்பியங்கள்",
     "Small Christian communities formed by neighbouring families, who meet to pray, share and support one another.":
@@ -74,13 +78,11 @@ const ministryTranslations = {
     "YOU ARE WELCOME HERE": "உங்களுக்கு அன்பான வரவேற்பு",
     "Come and serve": "வாருங்கள், சேவை செய்வோம்",
     "with us.": "எங்களுடன்.",
-    "Discover your gifts, meet your parish family and become part of the life of St. Antony's Church.":
-        "உங்கள் திறமைகளைக் கண்டறிந்து, பங்கு குடும்பத்தினரைச் சந்தித்து, புனித அந்தோணியார் ஆலயத்தின் வாழ்க்கையில் பங்கேற்க வாருங்கள்.",
+    "Discover your gifts, meet your parish family and become part of the life of St. Antony's Shrine.":
+        "உங்கள் திறமைகளைக் கண்டறிந்து, பங்குக் குடும்பத்தினரைச் சந்தித்து, புனித அந்தோணியார் திருத்தலப் பணிகளில் பங்கேற்க வாருங்கள்.",
 
        "Quick Links": "விரைவு இணைப்புகள்",
-    "Faith • Hope • Love": "விசுவாசம் • நம்பிக்கை • அன்பு",
-    "© 2026 St. Antony's Church. All Rights Reserved.":
-        "© 2026 புனித அந்தோணியார் ஆலயம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+    "hope • Pray • good happens": "நம்புங்கள் • ஜெபியுங்கள் • நல்லது நடக்கும்"
 };
 
 const englishBtn = document.getElementById("englishBtn");
@@ -103,7 +105,7 @@ function translatePage(language) {
     let node;
 
     while ((node = walker.nextNode())) {
-        if (node.parentElement.closest(".language-switch")) continue;
+        if (node.parentElement.closest(".language-switch, .directory-content, .published")) continue;
         if (!normalizeText(node.nodeValue)) continue;
         textNodes.push(node);
     }
@@ -128,6 +130,10 @@ function translatePage(language) {
     });
 
     document.documentElement.lang = language;
+    const year = new Date().getFullYear();
+    document.querySelector(".copyright").textContent = language === "ta"
+        ? `© ${year} புனித அந்தோணியார் திருத்தலம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.`
+        : `© ${year} St. Antony's Shrine. All Rights Reserved.`;
 
     englishBtn.classList.toggle("active", language === "en");
     tamilBtn.classList.toggle("active", language === "ta");
@@ -151,3 +157,38 @@ try {
 }
 
 translatePage(savedLanguage === "ta" ? "ta" : "en");
+
+// Index both languages so the same search works after switching languages.
+const searchable = text => text.normalize("NFC").toLowerCase().replace(/[.·,’']/g, "").replace(/\s+/g, " ").trim();
+const searchText = element => searchable(Array.from(element.querySelectorAll("span[lang]"),
+    span => span.textContent).join(" "));
+
+document.querySelectorAll(".directory-content").forEach(directory => {
+    const input = directory.querySelector('input[type="search"]');
+    const emptyMessage = directory.querySelector(".no-match");
+    const groups = Array.from(directory.querySelectorAll(".zone"), zone => ({
+        zone,
+        heading: zone.matches(".society-list") ? "" : searchText(zone.querySelector("header")),
+        entries: Array.from(zone.querySelectorAll("li"), row => ({
+            row,
+            number: row.querySelector(".society-number")?.textContent,
+            text: searchText(row)
+        }))
+    }));
+
+    function filterDirectory() {
+        const terms = searchable(input.value).split(" ");
+        for (const { zone, heading, entries } of groups) {
+            for (const { row, number, text } of entries) {
+                row.hidden = !terms.every(term =>
+                    number === term || heading.includes(term) || text.includes(term)
+                );
+            }
+            zone.hidden = entries.every(entry => entry.row.hidden);
+        }
+        emptyMessage.hidden = groups.some(group => !group.zone.hidden);
+    }
+
+    input.addEventListener("input", filterDirectory);
+    filterDirectory();
+});

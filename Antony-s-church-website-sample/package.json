@@ -1,0 +1,15 @@
+{
+  "name": "stantonysshrinetuty",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node backend/server.cjs",
+    "test": "node --test backend/test.cjs backend/production.test.cjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}

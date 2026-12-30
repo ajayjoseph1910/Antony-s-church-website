@@ -285,7 +285,7 @@ html[lang="ta"] .main-navigation nav a { font-size: 13px; }
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.ministry-card:hover {
+.ministry-card:not(.directory):hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 30px rgba(6, 25, 35, 0.13);
 }
@@ -603,7 +603,7 @@ footer h3 {
     margin-bottom: 15px;
 }
 
-footer p {
+footer p, footer a {
     line-height: 1.8;
     overflow-wrap: anywhere;
 }
@@ -884,4 +884,150 @@ footer a:hover {
     footer {
         padding: 35px 18px;
     }
+}
+
+/* Parish priests */
+.priest-profile {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+    padding: 26px 4%;
+    overflow-wrap: anywhere;
+}
+.priest-heading {
+    border-left: 3px solid #d0a438;
+    padding-left: 16px;
+    color: #805e14;
+    align-self: center;
+}
+.priest-with-photo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    padding-left: 0;
+    border-left: 0;
+}
+.priest-with-photo img {
+    width: min(138px, 100%);
+    height: auto;
+    border: 2px solid #d0a438;
+    border-radius: 12px;
+    padding: 3px;
+}
+.priest-with-photo > div { flex: 1 1 160px; }
+.priest-heading p { font-size: 14px; font-weight: bold; }
+html[lang="en"] .priest-heading p { text-transform: uppercase; letter-spacing: 2px; font-size: 12px; }
+.priest-heading h4 { color: #092632; font: normal 26px/1.4 Georgia, serif; margin-top: 4px; }
+html[lang="ta"] .priest-heading h4 { font-size: 21px; line-height: 1.6; }
+
+/* Parish Council */
+.council-body { padding: 26px 4%; }
+.council-body .list-title { margin: 0 0 20px; color: #805e14; }
+html[lang="ta"] .council-body .list-title { letter-spacing: normal; font-size: 15px; }
+.council-members {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 18px 24px;
+    list-style: none;
+}
+.council-members li {
+    border-left: 3px solid #d0a438;
+    padding: 4px 0 4px 14px;
+    color: #092632;
+    font: 19px/1.5 Georgia, serif;
+    overflow-wrap: anywhere;
+}
+.council-members strong { display:block; color:#815911; font:600 14px/1.6 system-ui,sans-serif; }
+html[lang="ta"] .council-members [lang="en"],
+html:not([lang="ta"]) .council-members [lang="ta"] { display:none; }
+html[lang="ta"] .council-members li { font-size: 16px; line-height: 1.7; }
+
+/* Parish directory */
+.ministry-container > .ministry-card { grid-column: 1 / -1; }
+.societies .society-list header, .societies .society-list li:not([hidden]) {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 12px;
+    padding: 15px 4%;
+}
+.societies .society-list header { padding-left: calc(4% - 4px); }
+.society-number { text-align: center; font-weight: bold; color: #805e14; }
+.ministries-section { padding: clamp(42px, 6vw, 84px) 5%; }
+.ministry-container { max-width: 1200px; gap: 18px; }
+.ministry-card summary { padding: 24px 20px; gap: 14px; }
+.ministry-head { overflow-wrap: anywhere; }
+.ministry-icon { flex-basis: 44px; width: 44px; height: 44px; font-size: 20px; }
+.ministry-head h3 { font-size: 22px; }
+.directory {
+    grid-column: 1 / -1;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.directory summary { background: #092632; align-items: center; padding: 26px 4%; }
+.directory .ministry-icon { background: #173b47; color: #f2c75c; }
+.directory h3 { color: #fff; font-size: clamp(24px, 3vw, 32px); margin: 0; }
+.directory .ministry-head p { color: #dbe6e8; }
+.directory-content { padding: 0 4% 30px; color: #10232c; overflow-wrap: anywhere; }
+html[lang="ta"] .directory-content [lang="en"],
+html:not([lang="ta"]) .directory-content [lang="ta"],
+.directory-content [hidden] { display: none; }
+.directory-tools { display: grid; grid-template-columns: 1fr minmax(260px, 40%); gap: 6px 20px; padding: 26px 0; }
+.directory-tools h4 { grid-row: span 2; align-self: center; font: normal 24px/1.55 Georgia, serif; }
+.directory-tools label { color: #435960; font-size: 14px; line-height: 1.6; }
+.directory-tools input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 14px;
+    font-size: 16px;
+    border: 1px solid #92a5aa;
+    border-radius: 6px;
+    background: #fbfcfc;
+}
+.directory-tools input:focus { outline: 2px solid #946915; outline-offset: 2px; }
+.zone + .zone { margin-top: 24px; }
+.zone header {
+    background: #f7f3e9;
+    border-left: 4px solid #c99a34;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+.zone h4 { font: bold 20px/1.6 Georgia, serif; }
+.zone header p { font-weight: bold; color: #765215; }
+.zone ul { list-style: none; }
+.zone li {
+    display: grid;
+    grid-template-columns: 29fr 29fr 42fr;
+    align-items: baseline;
+    gap: 18px;
+    padding: 18px;
+    border-bottom: 1px solid #e4e9e9;
+}
+.zone h5 { font: bold 17px/1.65 Georgia, serif; }
+.zone p, .no-match { font-size: 15px; line-height: 1.8; }
+.zone .names { display: grid; gap: 4px; font-weight: 600; }
+.zone .contact-label { color: #485761; font-size: 13px; }
+.zone .person { border-inline-start: 3px solid currentColor; padding-inline-start: 9px; }
+.zone .blue { color: #174c95; }
+.zone .red { color: #a12737; }
+.zone .areas { color: #44565d; }
+@media (max-width: 1100px) {
+    .ministry-container { grid-template-columns: 1fr; }
+    .zone li { grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+    .zone .areas { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+    .directory-tools, .zone li { grid-template-columns: 1fr; }
+    .directory-tools h4 { font-size: 20px; margin-bottom: 8px; }
+    .ministry-card summary { padding: 18px 14px; gap: 10px; }
+    .ministry-icon { display: none; }
+    .zone li { padding: 16px 6px; }
+    .zone header { padding: 12px; }
+    .zone h4 { font-size: 18px; }
 }

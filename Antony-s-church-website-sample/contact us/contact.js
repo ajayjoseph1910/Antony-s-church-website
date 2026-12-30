@@ -1,3 +1,6 @@
+const addressEn = "R522+W89, Anthoniyar Kovil Lane, Shanmugapuram, Thoothukudi, Tamil Nadu 628001";
+const addressTa = "R522+W89, அந்தோணியார் கோவில் சந்து, சண்முகபுரம், தூத்துக்குடி, தமிழ்நாடு 628001";
+
 /* ==============================
    TRANSLATIONS (English / Tamil)
 ============================== */
@@ -22,23 +25,22 @@ const translations = {
         infoTagline: "GET IN TOUCH",
         infoTitle: "Ways to Reach Us",
         infoDescription:
-            "Use any of the details below to contact the parish office. Replace these placeholders with your church's confirmed details.",
+            "Use any of the details below to contact the parish office.",
         visitTitle: "Visit Us",
-        visitLabel: "Church Address",
-        visitValue: "Add church address",
+        visitLabel: "Shrine Address",
+        visitValue: addressEn,
         callTitle: "Call Us",
         callLabel: "Parish Office",
         emailTitle: "Email Us",
         emailLabel: "General Enquiries",
         hoursTitle: "Office Hours",
         hoursLabel: "Parish Office",
-        hoursValue: "Add confirmed timing",
+        hoursValue: "Please call to confirm office hours.",
 
 
 
         mapTagline: "FIND US",
         mapTitle: "Our Location",
-        mapPlaceholder: "Add your Google Maps embed here",
         mapNote: "Parking and directions can be confirmed with the parish office.",
 
         prayerTitle: "We Are Praying for You",
@@ -46,16 +48,15 @@ const translations = {
             "Share your prayer intentions with us and let us pray together as one family in Christ.",
         backHome: "Back to Home",
 
-        footerTagline: "Faith • Hope • Love",
+        footerTagline: "hope • Pray • good happens",
         quickLinks: "Quick Links",
         footerContact: "Contact",
-        location: "📍 St. Antony's Church",
-                copyright: "All Rights Reserved.",
-        copyrightFull: "© 2026 St. Antony's Church. All Rights Reserved."
+        location: "📍 " + addressEn,
+        copyrightFull: "© " + new Date().getFullYear() + " St. Antony's Shrine. All Rights Reserved."
     },
 
     ta: {
-        churchName: "புனித அந்தோணியார் ஆலயம்",
+        churchName: "புனித அந்தோணியார் திருத்தலம்",
         navHome: "முகப்பு",
         navAbout: "எங்களைப் பற்றி",
         navMass: "திருப்பலி நேரங்கள்",
@@ -73,23 +74,22 @@ const translations = {
         infoTagline: "தொடர்பு கொள்ள",
         infoTitle: "எங்களை அணுகும் வழிகள்",
         infoDescription:
-            "பங்கு அலுவலகத்தைத் தொடர்பு கொள்ள கீழே உள்ள விவரங்களைப் பயன்படுத்தலாம். உங்கள் ஆலயத்தின் உறுதிப்படுத்தப்பட்ட விவரங்களை இங்கே சேர்க்கவும்.",
+            "பங்கு அலுவலகத்தைத் தொடர்பு கொள்ள கீழே உள்ள விவரங்களைப் பயன்படுத்தலாம்.",
         visitTitle: "நேரில் வாருங்கள்",
-        visitLabel: "ஆலய முகவரி",
-        visitValue: "ஆலய முகவரியைச் சேர்க்கவும்",
+        visitLabel: "திருத்தல முகவரி",
+        visitValue: addressTa,
         callTitle: "அழையுங்கள்",
         callLabel: "பங்கு அலுவலகம்",
         emailTitle: "மின்னஞ்சல் அனுப்புங்கள்",
         emailLabel: "பொது விசாரணைகள்",
         hoursTitle: "அலுவலக நேரம்",
         hoursLabel: "பங்கு அலுவலகம்",
-        hoursValue: "உறுதிப்படுத்தப்பட்ட நேரத்தைச் சேர்க்கவும்",
+        hoursValue: "அலுவலக நேரத்தை அறியத் தொலைபேசியில் தொடர்புகொள்ளுங்கள்.",
 
 
 
         mapTagline: "எங்களைக் கண்டறிய",
         mapTitle: "எங்கள் இருப்பிடம்",
-        mapPlaceholder: "உங்கள் கூகுள் வரைபடத்தை இங்கே சேர்க்கவும்",
         mapNote:
             "வாகன நிறுத்துமிடம் மற்றும் வழிகாட்டுதலைப் பங்கு அலுவலகத்தில் உறுதிப்படுத்திக்கொள்ளலாம்.",
 
@@ -98,12 +98,11 @@ const translations = {
             "உங்கள் ஜெப நோக்கங்களை எங்களுடன் பகிர்ந்துகொள்ளுங்கள்; கிறிஸ்துவில் ஒரே குடும்பமாக இணைந்து ஜெபிப்போம்.",
         backHome: "முகப்புப் பக்கத்திற்குத் திரும்பு",
 
-        footerTagline: "விசுவாசம் • நம்பிக்கை • அன்பு",
+        footerTagline: "நம்புங்கள் • ஜெபியுங்கள் • நல்லது நடக்கும்",
         quickLinks: "விரைவு இணைப்புகள்",
         footerContact: "தொடர்புக்கு",
-        location: "📍 புனித அந்தோணியார் ஆலயம்",
-                copyright: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
-        copyrightFull: "© 2026 புனித அந்தோணியார் ஆலயம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+        location: "📍 " + addressTa,
+        copyrightFull: "© " + new Date().getFullYear() + " புனித அந்தோணியார் திருத்தலம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
     }
 };
 
@@ -114,14 +113,18 @@ const translations = {
 const englishBtn = document.getElementById("englishBtn");
 const tamilBtn = document.getElementById("tamilBtn");
 
-let currentLanguage = "en";
+
 
 function setLanguage(language) {
     const words = translations[language];
 
     if (!words) return;
 
-    currentLanguage = language;
+    document.title = language === "ta"
+        ? "தொடர்பு மற்றும் வழிகாட்டி | தூத்துக்குடி மார்க்கெட் அந்தோணியார் திருத்தலம்"
+        : "Contact & Directions | St. Antony's Shrine, Thoothukudi";
+    englishBtn.setAttribute("aria-pressed", language === "en");
+    tamilBtn.setAttribute("aria-pressed", language === "ta");
     document.documentElement.lang = language;
 
     document.querySelectorAll("[data-key]").forEach((element) => {
@@ -157,4 +160,4 @@ try {
     savedLanguage = "en";
 }
 
-setLanguage(translations[savedLanguage] ? savedLanguage : "en");
+setLanguage(savedLanguage === "ta" ? "ta" : "en");

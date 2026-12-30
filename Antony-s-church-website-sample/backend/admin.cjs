@@ -1,0 +1,65 @@
+const {labels,escape:e}=require('./content.cjs')
+const fields = {
+  announcements:['en','ta','body','bodyTa'],
+  mass:['en','ta','body','bodyTa'],
+  photos:['en'],
+  council:['en','ta','role','roleTa'],
+  groups:['number','en','ta','members','membersTa'],
+  areas:['zone','en','ta','area','areaTa','members','membersTa'],
+  zones:['en','ta','members','membersTa']
+}
+const titles={ta:'Tamil',bodyTa:'Tamil details',number:'Group number',members:'Names, one per line',membersTa:'Tamil names, in the same order',area:'Streets / area',areaTa:'Tamil streets / area'}
+
+titles.role='Position or committee'
+titles.roleTa='Tamil position or committee'
+function page(title,content){
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow"><title>${e(title)} | St. Antony’s Shrine</title>
+    <link rel="stylesheet" href="/admin/style.css"><script defer src="/admin/controls.js"></script></head>
+    <body><header><a href="/">✝ &nbsp; St. Antony’s Shrine</a><span>Parish office</span></header><main>${content}</main></body></html>`
+}
+function account(setup,created){
+  const title=setup?'Create the priest’s account':'Log in'
+  return page(title,`<form class="account" method="post" action="/admin/${setup?'signup':'login'}">
+    <h1>${title}</h1>
+    ${created?'<p role="status">Account created. Please log in.</p>':''}
+    ${setup?'<p>Registration closes once this account is created.</p><label>Private setup code<input type="password" name="code" required autocomplete="off"></label>':''}
+    <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+    <label>Password<input id="password" name="password" type="password" autocomplete="${setup?'new':'current'}-password" minlength="12" maxlength="128" required></label>
+    <button type="button" id="peek" aria-controls="password" aria-pressed="false">Show password</button>
+    ${setup?'<p>Use at least 12 characters.</p>':''}
+    <button class="primary">${setup?'Create account':'Log in'}</button></form>`)
+}
+function dashboard(key,data,revision,saved){
+  const photos=key==='photos'
+  function form(row,i){
+    const add=i===-1
+    const name=photos?'Image description':['announcements','mass'].includes(key)?'Heading':'Name'
+    const controls=fields[key].map(f=>{
+      const value=e(row[f])
+      if(f==='zone')return `<label>Zone<select name="zone">${data.zones.map((z,j)=>`<option value="${j+1}" ${Number(row.zone)===j+1?'selected':''}>${e(z.en)}</option>`).join('')}</select></label>`
+      const label=f==='en'?name:f==='body'?(key==='mass'?'Schedule, one line per time':'Message'):titles[f]
+      const attr=`name="${f}" ${['en','number','body'].includes(f)?'required':''}`
+      return `<label>${label}${/^(body|members)/.test(f)?`<textarea ${attr} maxlength="4000" rows="4">${value}</textarea>`:`<input ${attr} maxlength="250" value="${value}">`}</label>`
+    }).join('')
+    const fixed=key==='zones'||(photos&&row.src&&!row.src.startsWith('/media/'))
+    return `<details><summary>${photos&&!add?`<img src="${e(row.src)}" alt="">`:''}${add?'+ Add new entry':e(row.en)}</summary>
+      <form method="post" action="/admin/save/${key}" enctype="multipart/form-data">
+      <input type="hidden" name="revision" value="${revision}"><input type="hidden" name="index" value="${i}">
+      <div class="fields">${controls}</div>
+      ${photos?`<label>${add?'Upload':'Replace'} image (JPEG, PNG or WebP, max 5 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" ${add?'required':''}></label>
+        <label><input type="checkbox" name="gallery" ${add||row.gallery?'checked':''}> Gallery</label>
+        <label><input type="checkbox" name="home" ${row.home?'checked':''}> Homepage gallery</label>`:''}
+      <button class="primary" name="action" value="save">Publish</button>
+      ${!add&&!fixed?'<button class="danger" name="action" value="delete" formnovalidate>Delete</button>':''}
+      ${!add&&photos&&fixed?'<button name="action" value="restore" formnovalidate>Restore original</button>':''}
+      </form></details>`
+  }
+  return page(labels[key],`<form method="post" action="/admin/logout"><button class="logout">Log out</button></form>
+    <h1>${labels[key]}</h1>
+    <nav>${Object.entries(labels).map(([id,label])=>`<a href="/admin/?section=${id}" ${id===key?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
+    ${saved?'<p role="status">Published successfully.</p>':''}
+    <p>${photos?'Replacing an image updates every page that uses it.':'Tamil fields are optional. Empty translations use the English text.'} Changes are public when you publish.</p>
+    ${key==='zones'?'':form({},-1)}${data[key].map(form).join('')}`)
+}
+module.exports={fields,account,page,dashboard}

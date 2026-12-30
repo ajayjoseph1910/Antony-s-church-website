@@ -1,129 +1,231 @@
+document.addEventListener("DOMContentLoaded", function () {
 
-const translations = {
-    en: {
-        churchName: "St. Antony's Church",
-        navHome: "Home",
-        navAbout: "About",
-        navMass: "Mass Timings",
-        navMinistries: "Ministries",
-        navEvents: "Events",
-        navGallery: "Gallery",
-        navContact: "Contact",
+    const englishBtn = document.getElementById("englishBtn");
+    const tamilBtn = document.getElementById("tamilBtn");
 
-        heroTagline: "WORSHIP • PRAYER • FAITH",
-        heroTitle: "Mass Timings",
-        heroDescription:
-            "Join us in prayer and worship. Come together as a community to celebrate the Holy Mass and strengthen your faith.",
-        viewTimings: "View Mass Timings",
+    /* =========================================
+       TAMIL TRANSLATIONS
+    ========================================= */
 
-        sectionTagline: "JOIN US IN PRAYER",
-        weeklyTitle: "Weekly Mass Schedule",
-        sectionDescription:
-            "Please check the timings below before attending. Replace these example timings with your church's confirmed schedule.",
+    const translations = {
 
-        sundayMass: "Sunday Mass",
-        weekdayMass: "Weekday Mass",
-        holyMass: "Holy Mass",
-        specialServices: "Special Services",
-        prayerDevotion: "Prayer and Devotion",
-        confirmTiming: "Add confirmed timing",
-        checkChurch: "Check with the church",
-        timingNote:
-            "Note: Mass timings may change on feast days and special occasions.",
+        // Shrine Name
+        "St. Antony's Shrine":
+            "புனித அந்தோணியார் திருத்தலம்",
 
-        prayerTitle: "Come and Pray With Us",
-        prayerDescription:
-            "Let us gather in faith, share in prayer, and grow together in God's love.",
-        backHome: "Back to Home",
+        // Navigation
+        "Home": "முகப்பு",
+        "About": "எங்களைப் பற்றி",
+        "Mass Timings": "திருப்பலி நேரங்கள்",
+        "Ministries": "பங்குப் பணிகள்",
+        "Events": "நிகழ்வுகள்",
+        "Gallery": "புகைப்படத் தொகுப்பு",
+        "Contact": "தொடர்பு",
 
-        footerTagline: "Faith • Hope • Love",
-        quickLinks: "Quick Links",
-        footerContact: "Contact",
-        location: "📍 St. Antony's Church",
-        copyright: "All Rights Reserved."
-    },
+        // Section Heading
+        "JOIN US IN PRAYER":
+            "எங்களுடன் இணைந்து ஜெபியுங்கள்",
 
-    ta: {
-        churchName: "புனித அந்தோணியார் ஆலயம்",
-        navHome: "முகப்பு",
-        navAbout: "எங்களைப் பற்றி",
-        navMass: "திருப்பலி நேரங்கள்",
-        navMinistries: "பணிக்குழுக்கள்",
-        navEvents: "நிகழ்வுகள்",
-        navGallery: "புகைப்படத் தொகுப்பு",
-        navContact: "தொடர்புக்கு",
+        "Weekly Mass Schedule":
+            "வாராந்திர திருப்பலி நேரங்கள்",
 
-        heroTagline: "வழிபாடு • ஜெபம் • நம்பிக்கை",
-        heroTitle: "திருப்பலி நேரங்கள்",
-        heroDescription:
-            "எங்களுடன் இணைந்து ஜெபத்திலும் வழிபாட்டிலும் பங்கேற்க வாருங்கள். ஒன்றிணைந்து திருப்பலியைக் கொண்டாடி உங்கள் விசுவாசத்தை வளர்த்துக்கொள்ளுங்கள்.",
-        viewTimings: "திருப்பலி நேரங்களைக் காண்க",
+        "Please check the timings below before attending.":
+            "திருப்பலியில் பங்கேற்பதற்கு முன் கீழே உள்ள நேரங்களைச் சரிபார்க்கவும்.",
 
-        sectionTagline: "ஜெபத்தில் எங்களுடன் இணையுங்கள்",
-        weeklyTitle: "வாராந்திர திருப்பலி அட்டவணை",
-        sectionDescription:
-            "பங்கேற்பதற்கு முன் கீழே உள்ள நேரங்களைச் சரிபார்க்கவும். உங்கள் ஆலயத்தின் உறுதிப்படுத்தப்பட்ட நேரங்களை இங்கே குறிப்பிடவும்.",
+        // Sunday Mass
+        "Sunday Mass":
+            "ஞாயிற்றுக்கிழமை திருப்பலி",
 
-        sundayMass: "ஞாயிற்றுக்கிழமை திருப்பலி",
-        weekdayMass: "வாரநாள் திருப்பலி",
-        holyMass: "திருப்பலி",
-        specialServices: "சிறப்பு வழிபாடுகள்",
-        prayerDevotion: "ஜெபம் மற்றும் பக்தி வழிபாடு",
-        confirmTiming: "உறுதிப்படுத்தப்பட்ட நேரத்தைச் சேர்க்கவும்",
-        checkChurch: "ஆலயத்தில் விசாரிக்கவும்",
-        timingNote:
+        "Holy Mass":
+            "திருப்பலி",
+
+        // Weekday Mass
+        "Weekday Mass":
+            "வாரநாள் திருப்பலி",
+
+        "first thursday":
+            "முதல் வியாழக்கிழமை",
+
+        "Fridays":
+            "வெள்ளிக்கிழமைகள்",
+
+        // Tuesday Mass
+        "TUESDAY MASS":
+            "செவ்வாய்க்கிழமை திருப்பலி",
+
+        // Timing Note
+        "Note: Mass timings may change on feast days and special occasions.":
             "குறிப்பு: திருவிழா நாட்களிலும் சிறப்பு நிகழ்வுகளின்போதும் திருப்பலி நேரங்கள் மாறக்கூடும்.",
 
-        prayerTitle: "எங்களுடன் இணைந்து ஜெபியுங்கள்",
-        prayerDescription:
-            "நம்பிக்கையுடன் ஒன்றுகூடி, ஜெபத்தில் இணைந்து, இறைவனின் அன்பில் ஒன்றாக வளர்வோம்.",
-        backHome: "முகப்புப் பக்கத்திற்குத் திரும்பு",
+        // Prayer Section
+        "Come and Pray With Us":
+            "எங்களுடன் இணைந்து ஜெபிக்க வாருங்கள்",
 
-        footerTagline: "விசுவாசம் • நம்பிக்கை • அன்பு",
-        quickLinks: "விரைவு இணைப்புகள்",
-        footerContact: "தொடர்புக்கு",
-        location: "📍 புனித அந்தோணியார் ஆலயம்",
-        copyright: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+        "Let us gather in faith, share in prayer, and grow together in God's love.":
+            "நம்பிக்கையில் ஒன்றுகூடி, ஜெபத்தில் இணைந்து, இறைவனின் அன்பில் ஒன்றாக வளர்வோம்.",
+
+        "Back to Home":
+            "முகப்புப் பக்கத்திற்குத் திரும்புக",
+
+        // Footer
+        "hope • Pray • good happens":
+            "நம்புங்கள் • ஜெபியுங்கள் • நல்லது நடக்கும்",
+
+        "Quick Links":
+            "விரைவு இணைப்புகள்",
+
+        "📍 St. Antony's Shrine":
+            "📍 புனித அந்தோணியார் திருத்தலம்"
+    };
+
+
+    /* =========================================
+       STORE ORIGINAL ENGLISH CONTENT
+    ========================================= */
+
+    // Read the schedule from the HTML so both languages use the same times.
+    function translateTiming(text) {
+        return text
+            .replace(/\s*,\s*/g, ", ")
+            .replace(/\b(1[0-2]|0?[1-9]):([0-5]\d)\s*(AM|PM)\b/gi,
+                (_, hour, minutes, period) => {
+                    const h = Number(hour) % 12 + (period.toUpperCase() === "PM" ? 12 : 0);
+                    let label;
+                    if (h === 0 && minutes === "00") label = "நள்ளிரவு";
+                    else if (h < 4) label = "இரவு";
+                    else if (h < 6) label = "அதிகாலை";
+                    else if (h < 12) label = "காலை";
+                    else if (h === 12 && minutes === "00") label = "நண்பகல்";
+                    else if (h < 16) label = "பிற்பகல்";
+                    else if (h < 19) label = "மாலை";
+                    else label = "இரவு";
+                    return `${label} ${hour}:${minutes} மணி`;
+                })
+            .replace(/\s*aaradhanai\b/i, " – நற்கருணை ஆராதனை");
     }
-};
 
-const englishBtn = document.getElementById("englishBtn");
-const tamilBtn = document.getElementById("tamilBtn");
+    const originalTexts = new Map();
 
-function setLanguage(language) {
-    const words = translations[language];
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
 
-    if (!words) return;
+    let node;
 
-    document.documentElement.lang = language;
+    while ((node = walker.nextNode())) {
 
-    document.querySelectorAll("[data-key]").forEach((element) => {
-        const key = element.dataset.key;
+        const parent = node.parentElement;
 
-        if (words[key] !== undefined) {
-            element.textContent = words[key];
+        if (!parent) continue;
+
+        if (parent.closest(
+            "script, style, .language-switch, .copyright, .published"
+        )) {
+            continue;
         }
+
+        const text = node.nodeValue
+            .replace(/\s+/g, " ")
+            .trim();
+
+        const tamil = parent.closest(".timing-value")
+            ? translateTiming(text)
+            : translations[text];
+
+        if (typeof tamil === "string" && tamil !== text) {
+
+            originalTexts.set(node, {
+                original: node.nodeValue,
+                tamil
+            });
+
+        }
+    }
+
+
+    /* =========================================
+       CHANGE LANGUAGE
+    ========================================= */
+
+    function changeLanguage(language) {
+
+        const isTamil = language === "ta";
+
+        document.documentElement.lang = language;
+
+        // Translate page content
+        originalTexts.forEach((data, textNode) => {
+
+            textNode.nodeValue = isTamil
+                ? data.tamil
+                : data.original;
+
+        });
+
+        // Update language buttons
+        englishBtn.classList.toggle("active", !isTamil);
+        tamilBtn.classList.toggle("active", isTamil);
+
+        englishBtn.setAttribute("aria-pressed", !isTamil);
+        tamilBtn.setAttribute("aria-pressed", isTamil);
+        document.querySelector(".main-navigation nav").setAttribute(
+            "aria-label", isTamil ? "முதன்மை வழிசெலுத்தல்" : "Main navigation"
+        );
+
+        // Update browser tab title
+        document.title = isTamil
+            ? "திருப்பலி நேரங்கள் | தூத்துக்குடி மார்க்கெட் அந்தோணியார் திருத்தலம்"
+            : "Mass Timings | St. Antony's Shrine, Thoothukudi";
+
+        // Update copyright
+        const copyright = document.querySelector(".copyright");
+        const year = new Date().getFullYear();
+
+        if (copyright) {
+
+            copyright.textContent = isTamil
+                ? `© ${year} புனித அந்தோணியார் திருத்தலம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.`
+                : `© ${year} St. Antony's Shrine. All Rights Reserved.`;
+
+        }
+
+        // Save language across all pages
+        try {
+            localStorage.setItem("churchLanguage", language);
+        } catch (error) {
+            console.warn("Language preference could not be saved.");
+        }
+
+    }
+
+
+    /* =========================================
+       LANGUAGE BUTTON EVENTS
+    ========================================= */
+
+    englishBtn.addEventListener("click", function () {
+        changeLanguage("en");
     });
 
-    englishBtn.classList.toggle("active", language === "en");
-    tamilBtn.classList.toggle("active", language === "ta");
+    tamilBtn.addEventListener("click", function () {
+        changeLanguage("ta");
+    });
+
+
+    /* =========================================
+       RESTORE PREVIOUS LANGUAGE
+    ========================================= */
+
+    let savedLanguage = "en";
 
     try {
-        localStorage.setItem("churchLanguage", language);
+        savedLanguage =
+            localStorage.getItem("churchLanguage") || "en";
     } catch (error) {
-        // The language switch still works if storage is unavailable.
+        savedLanguage = "en";
     }
-}
 
-englishBtn.addEventListener("click", () => setLanguage("en"));
-tamilBtn.addEventListener("click", () => setLanguage("ta"));
+    changeLanguage(savedLanguage === "ta" ? "ta" : "en");
 
-let savedLanguage = "en";
-
-try {
-    savedLanguage = localStorage.getItem("churchLanguage") || "en";
-} catch (error) {
-    savedLanguage = "en";
-}
-
-setLanguage(translations[savedLanguage] ? savedLanguage : "en");
+});

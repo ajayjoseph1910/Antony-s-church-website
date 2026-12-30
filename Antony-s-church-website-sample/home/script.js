@@ -4,161 +4,156 @@ document.addEventListener("DOMContentLoaded", function () {
     const englishBtn = document.getElementById("englishBtn");
     const tamilBtn = document.getElementById("tamilBtn");
 
-    // ENGLISH CONTENT
-    const english = {
-        navHome: "Home",
-        navAbout: "About",
-        navMass: "Mass Timings",
-        navMinistries: "Ministries",
-        navEvents: "Events",
-        navGallery: "Gallery",
-        navContact: "Contact",
+   
+// ENGLISH CONTENT
+const english = {
+    navHome: "Home",
+    navAbout: "About",
+    navMass: "Mass Timings",
+    navMinistries: "Ministries",
+    navEvents: "Events",
+    navGallery: "Gallery",
+    navContact: "Contact",
 
-        logo: "St. Antony's Shrine",
-        welcome: "WELCOME TO",
-        heroTitle: "St. Antony's Church",
-        heroSubtitle: "A Home for Prayer, A Family in Christ",
-        heroText: "United in faith, hope and love, following the example of St. Antony and serving God and one another.",
-        joinMass: "Join Us for Mass",
-        learnMore: "Learn More",
+    logo: "St. Antony's Shrine",
 
-        quickMass: "Mass Timings",
-        quickMassText: "Sunday & Weekday Masses",
-        confession: "Confession",
-        confessionText: "Every Saturday",
-        prayer: "Prayer Requests",
-        prayerText: "Let us pray for you",
-        community: "Our Community",
-        communityText: "A family in Christ",
+    // Announcements
+    announcementHeading: "Sunday Announcements",
+    announcementEmpty: "There are no announcements at the moment.",
+    announcementSubtitle: "Important updates, events and messages from our parish family.",
 
-        aboutLabel: "ABOUT US",
-        aboutHeading: "St. Antony's Shrine",
-        aboutText: "St. Antony's Church is a place of worship, prayer and community. We come together as one family to grow in faith and live the Gospel in our daily lives.",
-        ourStory: "Our Story →",
+    // About
+    aboutLabel: "ABOUT US",
+    aboutHeading: "St. Antony's Shrine, Thoothukudi",
+    aboutText: "Our Catholic parish in Shanmugapuram, Thoothukudi (Tuticorin), is known locally as Market Anthoniyar. Join us for Holy Mass on Anthoniyar Kovil Lane or celebrate the feast of St. Antony of Padua with us on 13 June.",
+    ourStory: "Our Story →",
 
-        joinUs: "JOIN US",
-        massHeading: "Mass Timings",
-        massText: "Come together with our parish family for prayer and celebration.",
-        sundayMass: "Sunday Mass",
-        weekdayMass: "Weekday Mass",
-        weekdays: "Monday – Saturday",
-        viewMass: "View Full Mass Timings →",
+    // Mass Timings
+    joinUs: "JOIN US",
+    massHeading: "Mass Timings",
+    massText: "Come together with our parish family for prayer and celebration.",
+    sundayMass: "Sunday Mass",
+    weekdayMass: "Weekday Mass",
+    weekdays: "Monday – Saturday",
+    tuesday: "Tuesday",
+    TUESDAYS: "Tuesday Mass",
+    viewMass: "View Full Mass Timings →",
+    firstthursday:"First Thursday: 6:30 PM-aaradhanai",
+    // Events
+    eventsLabel: "UPCOMING EVENTS",
+    eventsHeading: "Be Part of Our Journey",
+    event1: "Holy Flag Hoisting",
+    event2: "Novena Mass",
+    event3: "St. Antony's Feast",
+    event4: "Flag Lowering",
+    eventPlace1: "Shrine Premises",
+    eventPlace2: "Shrine Premises",
+    eventPlace3: "Shrine Premises",
+    eventPlace4: "Shrine Premises",
+    viewEvents: "View All Events →",
 
-        eventsLabel: "UPCOMING EVENTS",
-        eventsHeading: "Be Part of Our Journey",
-        event1: "St. Antony Feast",
-        event2: "Youth Fellowship",
-        event3: "Bible Study",
-        event4: "Bible Study",
-        eventPlace1: "Church Premises",
-        eventPlace2: "Parish Hall",
-        eventPlace3: "Church Hall",
-        eventPlace4: "Church Hall",
-        viewEvents: "View all events →",
+    // Ministries
+    ministriesLabel: "OUR MINISTRIES",
+    ministriesHeading: "Serving Together",
+    ministry1: "Parish Council",
+    ministry2: "Parish Priest",
+    ministry3: "Anbiyangal",
+    ministry4: "Groups of Devotees",
+    viewAllMinistries: "View All Ministries →",
 
-        ministriesLabel: "OUR MINISTRIES",
-        ministriesHeading: "Serving Together",
-        ministry1: "parish council",
-        ministry2: "Parish priest",
-        ministry3: "anbiyangal",
-        ministry4: "Groups of Devotees",
-        viewAllMinistries: "View All Ministries →",
+    // Bible Verse
+    verse: "Ask, and it shall be given to you. Seek, and you shall find. Knock, and it shall be opened to you.",
+    verseRef: "— Matthew 7:7",
 
-        verse: "“For I know the plans I have for you,”",
-        verseRef: "— Jeremiah 29:11",
+    // Gallery
+    galleryLabel: "OUR GALLERY",
+    galleryHeading: "Moments of Faith",
+    viewGallery: "View All →",
 
-        galleryLabel: "OUR GALLERY",
-        galleryHeading: "Moments of Faith",
-        viewGallery: "View all →",
-
-        footerChurch: "St. Antony's Church",
-        footerTag: "Faith • Hope • Love",
-        quickLinks: "Quick Links",
-        footerContact: "Contact",
-        location: "📍 St. Antony's Church",
-        copyright: "All Rights Reserved.",
-        announcementHeading: "Sunday Announcements",
-announcementSubtitle: "Important updates, events and messages from our parish family.",
-    };
+    // Footer
+    footerChurch: "St. Antony's Shrine",
+    footerTag: "hope • Pray • good happens",
+    quickLinks: "Quick Links",
+    footerContact: "Contact",
+    location: "📍 St. Antony's Shrine",
+    copyright: "All Rights Reserved."
+};
 
 
-    // TAMIL CONTENT
-    const tamil = {
-        navHome: "முகப்பு",
-        navAbout: "எங்களைப் பற்றி",
-        navMass: "திருப்பலி நேரங்கள்",
-        navMinistries: "திருச்சபை பணிகள்",
-        navEvents: "நிகழ்வுகள்",
-        navGallery: "புகைப்படங்கள்",
-        navContact: "தொடர்பு",
+// TAMIL CONTENT
+const tamil = {
+    navHome: "முகப்பு",
+    navAbout: "எங்களைப் பற்றி",
+    navMass: "திருப்பலி நேரங்கள்",
+    navMinistries: "பங்குப் பணிகள்",
+    navEvents: "நிகழ்வுகள்",
+    navGallery: "புகைப்படத் தொகுப்பு",
+    navContact: "தொடர்பு",
 
-        logo: "புனித அந்தோணியார் திருச்சபை",
-        welcome: "அன்புடன் வரவேற்கிறோம்",
-        heroTitle: "புனித அந்தோணியார் திருச்சபை",
-        heroSubtitle: "ஜெபத்திற்கான இல்லம், கிறிஸ்துவில் ஒரு குடும்பம்",
-        heroText: "விசுவாசம், நம்பிக்கை மற்றும் அன்பில் ஒன்றிணைந்து, புனித அந்தோணியாரின் முன்மாதிரியைப் பின்பற்றி இறைவனுக்கும் ஒருவருக்கொருவர் சேவை செய்வோம்.",
-        joinMass: "திருப்பலியில் கலந்து கொள்ளுங்கள்",
-        learnMore: "மேலும் அறிய",
+    logo: "புனித அந்தோணியார் திருத்தலம்",
 
-        quickMass: "திருப்பலி நேரங்கள்",
-        quickMassText: "ஞாயிறு மற்றும் வார நாட்களில் திருப்பலி",
-        confession: "பாவ அறிக்கை",
-        confessionText: "ஒவ்வொரு சனிக்கிழமையும்",
-        prayer: "ஜெப வேண்டுதல்கள்",
-        prayerText: "உங்களுக்காக ஜெபிப்போம்",
-        community: "நமது சமூகம்",
-        communityText: "கிறிஸ்துவில் ஒரு குடும்பம்",
+    // Announcements
+    announcementHeading: "ஞாயிறு அறிவிப்புகள்",
+    announcementEmpty: "தற்போது அறிவிப்புகள் எதுவும் இல்லை.",
+    announcementSubtitle: "நமது பங்கின் முக்கிய அறிவிப்புகள், நிகழ்வுகள் மற்றும் செய்திகள்.",
 
-        aboutLabel: "எங்களைப் பற்றி",
-        aboutHeading: "புனித அந்தோணியார் திருச்சபை",
-        aboutText: "புனித அந்தோணியார் திருச்சபை வழிபாடு, ஜெபம் மற்றும் சமூக ஒற்றுமைக்கான இடமாகும். ஒரே குடும்பமாக ஒன்றிணைந்து விசுவாசத்தில் வளர்ந்து, நமது அன்றாட வாழ்க்கையில் நற்செய்தியை வாழ்கிறோம்.",
-        ourStory: "எங்கள் வரலாறு →",
+    // About
+    aboutLabel: "எங்களைப் பற்றி",
+    aboutHeading: "தூத்துக்குடி புனித அந்தோணியார் திருத்தலம்",
+    aboutText: "தூத்துக்குடி சண்முகபுரத்தில் உள்ள நமது புனித அந்தோணியார் ஆலயம், மார்க்கெட் அந்தோணியார் திருத்தலம் என்று அழைக்கப்படுகிறது. தினமும் திருப்பலியிலும், ஆண்டுதோறும் ஜூன் 13 அன்று பதுவை புனித அந்தோணியாரின் திருவிழாவிலும் பங்கேற்க உங்களை அன்புடன் அழைக்கிறோம்.",
+    ourStory: "எங்கள் வரலாறு →",
 
-        joinUs: "எங்களுடன் இணையுங்கள்",
-        massHeading: "திருப்பலி நேரங்கள்",
-        massText: "ஜெபத்திலும் இறைவழிபாட்டிலும் நமது பங்குக் குடும்பத்துடன் ஒன்றிணைவோம்.",
-        sundayMass: "ஞாயிறு திருப்பலி",
-        weekdayMass: "வாரநாள் திருப்பலி",
-        weekdays: "திங்கள் – சனிக்கிழமை",
-        viewMass: "முழு திருப்பலி நேரங்களைக் காண →",
+    // Mass Timings
+    joinUs: "எங்களுடன் இணையுங்கள்",
+    massHeading: "திருப்பலி நேரங்கள்",
+    massText: "ஜெபத்திலும் இறைவழிபாட்டிலும் பங்கேற்க நமது பங்குக் குடும்பத்துடன் இணையுங்கள்.",
+    sundayMass: "ஞாயிற்றுக்கிழமை திருப்பலி",
+    weekdayMass: "வாரநாள் திருப்பலி",
+    weekdays: "திங்கள் முதல் சனிக்கிழமை வரை",
+    tuesday: "செவ்வாய்க்கிழமை",
+    TUESDAYS: "செவ்வாய்க்கிழமை திருப்பலி",
+    viewMass: "முழுமையான திருப்பலி நேரங்களைக் காண →",
+    firstthursday:"முதல் வியாழக்கிழமை: 6:30 PM-ஆராதனை",
 
-        eventsLabel: "வரவிருக்கும் நிகழ்வுகள்",
-        eventsHeading: "எங்கள் பயணத்தில் இணைந்திடுங்கள்",
-        event1: "புனித அந்தோணியார் திருவிழா",
-        event2: "இளைஞர் சந்திப்பு",
-        event3: "விவிலியப் படிப்பு",
-        event4: "விவிலியப் படிப்பு",
-        eventPlace1: "திருச்சபை வளாகம்",
-        eventPlace2: "பங்குக் கூடம்",
-        eventPlace3: "திருச்சபை மண்டபம்",
-        eventPlace4: "திருச்சபை மண்டபம்",
-        viewEvents: "அனைத்து நிகழ்வுகளையும் காண →",
+    // Events
+    eventsLabel: "வரவிருக்கும் நிகழ்வுகள்",
+    eventsHeading: "நமது ஆன்மிகப் பயணத்தில் இணைந்திடுங்கள்",
+    event1: "திருக்கொடியேற்றம்",
+    event2: "நவநாள் திருப்பலி",
+    event3: "புனித அந்தோணியார் பெருவிழா",
+    event4: "திருக்கொடியிறக்கம்",
+    eventPlace1: "திருத்தல வளாகம்",
+    eventPlace2: "திருத்தல வளாகம்",
+    eventPlace3: "திருத்தல வளாகம்",
+    eventPlace4: "திருத்தல வளாகம்",
+    viewEvents: "அனைத்து நிகழ்வுகளையும் காண →",
 
-        ministriesLabel: "எங்கள் திருச்சபை பணிகள்",
-        ministriesHeading: "ஒன்றிணைந்து சேவை செய்வோம்",
-        ministry1: "பங்குப் பேரவை",
-        ministry2: "பங்குத்தந்தை",
-        ministry3: "அன்பியங்கள்",
-        ministry4: "பக்த சபைகள்",
-        viewAllMinistries: "அனைத்து பணிகளையும் காண்க →",
+    // Ministries
+    ministriesLabel: "எங்கள் பங்குப் பணிகள்",
+    ministriesHeading: "ஒன்றிணைந்து சேவை செய்வோம்",
+    ministry1: "பங்குப் பேரவை",
+    ministry2: "பங்குத்தந்தை",
+    ministry3: "அன்பியங்கள்",
+    ministry4: "பக்தர் குழுக்கள்",
+    viewAllMinistries: "அனைத்து பங்குப் பணிகளையும் காண →",
 
-        verse: "“நான் உங்களுக்காக வைத்திருக்கும் திட்டங்களை அறிவேன்,”",
-        verseRef: "— எரேமியா 29:11",
+    // Bible Verse
+    verse: "கேளுங்கள், உங்களுக்குக் கொடுக்கப்படும்; தேடுங்கள், கண்டடைவீர்கள்; தட்டுங்கள், உங்களுக்குத் திறக்கப்படும்.",
+    verseRef: "— மத்தேயு 7:7",
 
-        galleryLabel: "எங்கள் புகைப்படங்கள்",
-        galleryHeading: "விசுவாசத்தின் தருணங்கள்",
-        viewGallery: "அனைத்தையும் காண →",
+    // Gallery
+    galleryLabel: "எங்கள் புகைப்படத் தொகுப்பு",
+    galleryHeading: "இறைநம்பிக்கையின் இனிய தருணங்கள்",
+    viewGallery: "அனைத்தையும் காண →",
 
-        footerChurch: "St. Antony's Church",
-        footerTag: "விசுவாசம் • நம்பிக்கை • அன்பு",
-        quickLinks: "விரைவு இணைப்புகள்",
-        footerContact: "தொடர்பு",
-        location: "📍 புனித அந்தோணியார் திருச்சபை",
-        copyright: "All Rights Reserved.",
-        announcementHeading: "ஞாயிறு அறிவிப்புகள்",
-announcementSubtitle: "நமது பங்கின் முக்கிய அறிவிப்புகள், நிகழ்வுகள் மற்றும் செய்திகள்.",
-    };
-
+    // Footer
+    footerChurch: "புனித அந்தோணியார் திருத்தலம்",
+    footerTag: "நம்புங்கள் • ஜெபியுங்கள் • நல்லது நடக்கும்",
+    quickLinks: "விரைவு இணைப்புகள்",  
+    footerContact: "தொடர்பு",
+    location: "📍 புனித அந்தோணியார் திருத்தலம்",
+    copyright: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+};
 
     // CHANGE LANGUAGE
     function changeLanguage(language) {
@@ -176,7 +171,7 @@ announcementSubtitle: "நமது பங்கின் முக்கிய 
             }
         });
 
-        // Update church logo
+        // Update Shrine logo
         document.querySelector(".logo span").textContent = content.logo;
 
         // Update language button colours
@@ -201,8 +196,8 @@ announcementSubtitle: "நமது பங்கின் முக்கிய 
 
         // Update browser tab title
         document.title = language === "ta"
-            ? "புனித அந்தோணியார் திருச்சபை"
-            : "St. Antony's Church";
+            ? "தூத்துக்குடி மார்க்கெட் அந்தோணியார் திருத்தலம்"
+            : "St. Antony's Shrine, Thoothukudi | Market Anthoniyar";
     }
 
 
@@ -337,192 +332,4 @@ overlay.appendChild(backButton);
 
 });
 
-});
-
-
-/* =========================================
-   SUNDAY ANNOUNCEMENTS
-========================================= */
-
-/*
-    FUTURE STRUCTURE:
-
-    Admin Panel
-        ↓
-    Backend API
-        ↓
-    Database
-        ↓
-    Church Homepage
-
-    For now, sample data is used.
-    Later, loadAnnouncements() will fetch
-    announcements from the backend API.
-*/
-
-const sampleAnnouncements = [
-
-    {
-        id: 1,
-
-        title: {
-            en: "Parish Feast Celebration",
-            ta: "பங்கு திருவிழா"
-        },
-
-        description: {
-            en: "All parishioners are invited to participate in our upcoming parish feast celebrations.",
-            ta: "வரவிருக்கும் பங்கு திருவிழாவில் அனைத்து பங்கு மக்களும் கலந்து கொள்ள அன்புடன் அழைக்கப்படுகிறார்கள்."
-        },
-
-        order: 1
-    },
-
-    {
-        id: 2,
-
-        title: {
-            en: "Youth Fellowship Meeting",
-            ta: "இளைஞர் இயக்கக் கூட்டம்"
-        },
-
-        description: {
-            en: "All youth members are requested to attend the upcoming fellowship meeting.",
-            ta: "அனைத்து இளைஞர்களும் வரவிருக்கும் கூட்டத்தில் கலந்து கொள்ளுமாறு கேட்டுக்கொள்ளப்படுகிறார்கள்."
-        },
-
-        order: 2
-    },
-
-    {
-        id: 3,
-
-        title: {
-            en: "Special Prayer Gathering",
-            ta: "சிறப்பு ஜெபக் கூட்டம்"
-        },
-
-        description: {
-            en: "Join our parish community for a special time of prayer and spiritual reflection.",
-            ta: "சிறப்பு ஜெபத்திலும் ஆன்மீகச் சிந்தனையிலும் பங்கேற்க எங்கள் பங்குச் சமூகத்துடன் இணையுங்கள்."
-        },
-
-        order: 3
-    }
-
-];
-
-
-/* Render announcements */
-
-function renderAnnouncements(announcements) {
-
-    const list = document.getElementById("announcementList");
-
-    if (!list) return;
-
-    const language =
-        document.documentElement.lang === "ta" ? "ta" : "en";
-
-    list.replaceChildren();
-
-    if (!announcements || announcements.length === 0) {
-
-        const emptyMessage = document.createElement("p");
-
-        emptyMessage.className = "announcement-empty";
-
-        emptyMessage.textContent =
-            language === "ta"
-                ? "தற்போது அறிவிப்புகள் எதுவும் இல்லை."
-                : "There are no announcements at the moment.";
-
-        list.appendChild(emptyMessage);
-
-        return;
-    }
-
-    announcements
-        .slice()
-        .sort((a, b) => a.order - b.order)
-        .forEach((announcement, index) => {
-
-            const item = document.createElement("article");
-            item.className = "announcement-item";
-
-            const number = document.createElement("div");
-            number.className = "announcement-number";
-            number.textContent = index + 1;
-
-            const content = document.createElement("div");
-            content.className = "announcement-content";
-
-            const title = document.createElement("h3");
-            title.textContent = announcement.title[language];
-
-            const description = document.createElement("p");
-            description.textContent =
-                announcement.description[language];
-
-            content.appendChild(title);
-            content.appendChild(description);
-
-            item.appendChild(number);
-            item.appendChild(content);
-
-            list.appendChild(item);
-
-        });
-
-}
-
-
-/* Load announcements */
-
-async function loadAnnouncements() {
-
-    let announcements;
-
-    try {
-
-        /*
-          FUTURE:
-          Replace this URL with your actual backend API endpoint.
-        */
-
-        const response = await fetch("/api/announcements");
-
-        if (!response.ok) {
-            throw new Error("Announcement API unavailable");
-        }
-
-        announcements = await response.json();
-
-    } catch (error) {
-
-        // Temporary fallback until backend is developed.
-        announcements = sampleAnnouncements;
-
-    }
-
-    renderAnnouncements(announcements);
-
-}
-
-
-/* Initial load */
-
-document.addEventListener("DOMContentLoaded", () => {
-    loadAnnouncements();
-});
-
-
-/* Re-render when language changes */
-
-document.getElementById("englishBtn")?.addEventListener("click", () => {
-    loadAnnouncements();
-});
-
-document.getElementById("tamilBtn")?.addEventListener("click", () => {
-    loadAnnouncements();
 });

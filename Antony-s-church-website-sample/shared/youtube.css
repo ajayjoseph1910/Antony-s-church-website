@@ -1,0 +1,19 @@
+footer a.youtube-channel,
+footer a.youtube-channel:hover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 100%;
+    min-height: 44px;
+    text-align: left;
+    line-height: 1.5;
+    margin: 4px 0 0;
+    padding: 0;
+    border-radius: 8px;
+}
+footer .youtube-channel img { flex: none; }
+html[lang="ta"] .youtube-channel [lang="en"],
+html:not([lang="ta"]) .youtube-channel [lang="ta"] { display: none; }
+footer a.youtube-channel:hover { background: #ffffff20; }
+footer a.youtube-channel:focus-visible { outline: 2px solid #f5ce71; }
