@@ -57,20 +57,21 @@ Back up the entire MySQL database including binary photo data before updates.
 Keep a separate copy off the hosting account and test restoring into a separate
 database. Code updates alone do not restore lost MySQL records.
 
-## Forgot password
+## Offline password recovery
 
-Verify stantonysshrinetuty.com in Resend using its DNS instructions. Create
-a sending-only API key restricted to that domain. Save it privately in hPanel
-as RESEND_API_KEY and redeploy. The default sender is
-recovery@stantonysshrinetuty.com. Set RESEND_FROM to a plain email address
-if using another verified sending domain. Remove obsolete SMTP variables.
-No mailbox password is needed. Login works without the key, but recovery
-requires it. Test live delivery after deployment.
+Back up MySQL before deploying. On startup the app adds a nullable recovery_hash
+column to shrine_priest if missing. The database user needs ALTER permission.
+Keep DATABASE_URL. No email provider or API key is required.
 
-On /admin/ choose Forgot password?, enter the registered admin email, then
-enter the eight-digit code from that inbox and the new password twice.
-Only the registered address can receive codes. Each code expires in ten
-minutes, after five incorrect guesses, on replacement or on server restart.
-Wait at least one minute between requests. At most five codes are sent each
-hour per running server. Changing the password ends existing login sessions.
-Verify delivery to the registered mailbox after configuring the live site.
+Sign in at /admin/ after deployment. The first successful login shows a
+private recovery code. Write it down and lock it away before continuing.
+Only a hash is stored. Anyone holding the code can change the password.
+To replace a lost or exposed code while you know your password, select
+Replace my recovery code when logging in. Destroy the previous copy.
+
+Choose Forgot password? and enter the saved code and new password twice.
+A successful reset consumes the code and signs out all sessions. Log in
+with the new password and store the new code. Five reset submissions per
+minute are allowed. If both password and code are lost, the website cannot
+recover the account on its own. The signup code cannot reset a password.
+After restoring a database backup, replace the recovery code immediately.

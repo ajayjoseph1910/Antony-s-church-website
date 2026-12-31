@@ -34,9 +34,9 @@ async function readForm(req,limit=64*1024){
     return await new Response(Buffer.concat(chunks),{headers:{'Content-Type':req.headers['content-type']||''}}).formData()
   }catch{check(false)}
 }
-const {mailer,recovery,form:recoveryForm}=require('./recovery.cjs')
-function createServer(db,origin,setupCode,transport=mailer()){
-  const reset=recovery(transport)
+const recovery=require('./recovery.cjs')
+function createServer(db,origin,setupCode){
+  let resetAttempts=[]
   const secure=origin.startsWith('https:')
   const sessions=new Map()
   // One account behind a proxy. Never use untrusted forwarding headers as client IDs.
@@ -103,23 +103,26 @@ function createServer(db,origin,setupCode,transport=mailer()){
         return send(dashboard(key,JSON.parse(data),revision,url.searchParams.has('saved')))
       }
       const recoveryRoute=user&&(file==='/admin/forgot'||file==='/admin/reset')
-      if(recoveryRoute&&!reset.enabled)return send(page('Password recovery','<div class="account"><h1>Password recovery</h1><p>Email recovery is unavailable. Please contact the site administrator.</p><a href="/admin/">Back to login</a></div>'),503)
-      if(get&&recoveryRoute)return send(recoveryForm(file==='/admin/reset'))
+      if(get&&recoveryRoute)return send(recovery.form())
       check(req.method==='POST','Page not found.',404)
       check(req.headers.origin===origin,'Open the editor using its configured address.',403)
       if(recoveryRoute){
+        resetAttempts=resetAttempts.filter(t=>now-t<60000)
+        check(resetAttempts.length<5,'Please wait a minute before trying again.',429)
+        resetAttempts.push(now)
         const form=await readForm(req,8192)
-        if(file==='/admin/forgot'){
-          reset.request(String(form.get('email')||'').trim().toLowerCase(),user)
-          return redirect('/admin/reset')
-        }
         const password=form.get('password')
         if(typeof password!=='string'||password.length<12||password.length>128||password!==form.get('confirm'))
-          return send(recoveryForm(true,'Enter the same 12–128 character password twice.'),400)
-        if(!reset.consume(String(form.get('code')||'').trim(),user))
-          return send(recoveryForm(true,'Invalid or expired code. Try again or request another code.'),400)
+          return send(recovery.form('Enter the same 12 to 128 character password twice.'),400)
+        if(!recovery.matches(form.get('code'),user.recovery_hash))
+          return send(recovery.form('Invalid or already used recovery code.'),400)
         const salt=token()
-        check(await db.resetPassword(user.salt,salt,await hash(password,salt)),'Request another code.',409)
+        check(active<2,'Please try again shortly.',429)
+        active++
+        try{
+          check(await db.resetPassword(user,salt,await hash(password,salt)),'Code already used or replaced.',409)
+        }finally{active--}
+        resetAttempts=[]
         sessions.clear()
         attempts=[]
         res.setHeader('Set-Cookie',cookieValue(''))
@@ -149,12 +152,18 @@ function createServer(db,origin,setupCode,transport=mailer()){
           return redirect('/admin/?created')
         }
         check(timingSafeEqual(user.hash,digest)&&user.email===email,'Incorrect email or password.',401)
+        let issued
+        if(!user.recovery_hash||form.get('replaceCode')==='yes'){
+          issued=recovery.issue()
+          check(await db.setRecovery(user,issued.hash),'Account changed. Sign in again.',409)
+        }
         attempts=[]
         sessions.delete(sid)
         if(sessions.size>=8)sessions.delete(sessions.keys().next().value)
         const id=token()
         sessions.set(id,{end:Date.now()+lifetime*1000,salt:user.salt})
         res.setHeader('Set-Cookie',cookieValue(id))
+        if(issued)return send(recovery.show(issued.code))
         return redirect('/admin/')
       }
       check(sessions.has(sid),'Log in to continue.',401)
@@ -168,6 +177,9 @@ function createServer(db,origin,setupCode,transport=mailer()){
       const form=await readForm(req,key==='photos'?6*1024*1024:64*1024)
       check(sessions.get(sid)?.end>Date.now(),'Log in again.',401)
       await update(db,key,form)
+      if(key==='photos'&&form.has('bulk')){
+        return send(JSON.stringify({revision:Number(form.get('revision'))+1}),200,'application/json')
+      }
       return redirect('/admin/?section='+key+'&saved')
     }catch(err){
       if(!err.status)console.error('Request failed',err.code||err.name)

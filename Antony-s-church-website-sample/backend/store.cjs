@@ -2,7 +2,7 @@ const {open}=require('./mysql.cjs')
 const sharp=require('sharp')
 sharp.cache(false)
 sharp.concurrency(1)
-const {randomUUID}=require('node:crypto')
+const {randomUUID,createHash}=require('node:crypto')
 const {initial,labels,albums}=require('./content.cjs')
 const {fields}=require('./admin.cjs')
 
@@ -70,7 +70,14 @@ async function update(db,key,form) {
         if(add)row.src='/media/'+randomUUID()
         row.gallery=form.has('gallery')
         row.home=form.has('home')
-        if(bytes)await images.replace(row.src,mime,bytes)
+        if(bytes){
+          const fingerprint=createHash('sha256').update(bytes).digest('hex')
+          if(add&&form.has('bulk')){
+            check(!rows.some(photo=>photo.album===album&&photo.fingerprint===fingerprint),'Already in this album.',422)
+          }
+          row.fingerprint=fingerprint
+          await images.replace(row.src,mime,bytes)
+        }
       }
       if(add){
         if(['announcements','photos'].includes(key))rows.unshift(row)

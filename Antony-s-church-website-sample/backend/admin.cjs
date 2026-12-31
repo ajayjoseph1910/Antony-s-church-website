@@ -28,9 +28,40 @@ function account(setup,created,changed=false){
     <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
     <label>Password<input id="password" name="password" type="password" autocomplete="${setup?'new':'current'}-password" minlength="12" maxlength="128" required></label>
     <button type="button" id="peek" aria-controls="password" aria-pressed="false">Show password</button>
-    ${setup?'<p>Use at least 12 characters.</p>':''}
+    ${setup?'<p>Use at least 12 characters.</p>':'<label><input type="checkbox" name="replaceCode" value="yes"> Replace my recovery code on login (invalidates the old code)</label>'}
     <button class="primary">${setup?'Create account':'Log in'}</button>
     ${setup?'':'<p><a href="/admin/forgot">Forgot password?</a></p>'}</form>`)
+}
+function bulkUpload(revision){
+  return `<details id="bulk">
+    <summary>Upload multiple photos</summary>
+    <form id="bulk-form" data-revision="${revision}">
+      <fieldset>
+        <legend>Publish to the gallery</legend>
+        <label>Choose how to upload
+          <select id="bulk-mode">
+            <option value="files">Photos for one album</option>
+            <option value="folder">Folder containing albums</option>
+          </select>
+        </label>
+        <div id="bulk-single">
+          <label>Gallery album<select id="bulk-album">${albums.map(a=>`<option value="${a.id}">${a.en}</option>`).join('')}</select></label>
+          <label>Select photos<input id="bulk-files" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+        <div id="bulk-directory" hidden>
+          <p>Choose the parent folder. Each photo’s folder name determines its album.</p>
+          <label>Select folder<input id="bulk-folder" type="file" webkitdirectory multiple></label>
+        </div>
+        <p>JPEG, PNG or WebP · Up to 5 MB and 25 megapixels per photo. You can edit descriptions after publishing.</p>
+        <p id="bulk-count"></p>
+        <button class="primary" disabled>Publish photos</button>
+      </fieldset>
+      <progress hidden></progress>
+      <p role="status" hidden></p>
+      <ul hidden></ul>
+      <a hidden href="/admin/?section=photos">Refresh image list</a>
+    </form>
+  </details>`
 }
 function dashboard(key,data,revision,saved){
   const photos=key==='photos'
@@ -63,6 +94,7 @@ function dashboard(key,data,revision,saved){
     <nav>${Object.entries(labels).map(([id,label])=>`<a href="/admin/?section=${id}" ${id===key?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
     ${saved?'<p role="status">Published successfully.</p>':''}
     <p>${photos?'Replacing an image updates every page that uses it.':'Tamil fields are optional. Empty translations use the English text.'} Changes are public when you publish.</p>
+    ${photos?bulkUpload(revision):''}
     ${key==='zones'?'':form({},-1)}${data[key].map(form).join('')}`)
 }
 module.exports={fields,account,page,dashboard}

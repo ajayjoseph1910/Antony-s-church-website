@@ -24,3 +24,11 @@ summary img{width:64px;height:54px;object-fit:cover;vertical-align:middle;margin
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 20px}
 [role=status]{color:#166445;background:#e0f6ea;padding:12px}
 @media(max-width:520px){header span{display:none}nav a{font-size:14px;padding:8px}h1{max-width:70%}}
+
+.recovery-code { display:block; overflow-wrap:anywhere; font-size:1.1rem; padding:12px 0; }
+
+#bulk fieldset { border:0; min-width:0; margin:16px 0; padding:0 }
+#bulk legend { font-weight:600 }
+#bulk progress { width:100%; accent-color:#10334b }
+#bulk ul { overflow-wrap:anywhere; color:#89302b; max-height:14rem; overflow:auto }
+#bulk button:disabled { opacity:.6; cursor:default }

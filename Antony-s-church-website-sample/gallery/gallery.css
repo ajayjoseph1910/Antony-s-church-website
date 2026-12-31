@@ -617,7 +617,7 @@ footer a:hover {
     .background-image {
         background:
             linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)),
-            url("../home/hero1.png") left -150vw top 50px / 260vw auto no-repeat,
+            url("../home/hero1.png") left -100vw top max(0px, calc(max(65vh, 480px) - 112.56vw)) / 200vw auto no-repeat,
             #000;
     }
 

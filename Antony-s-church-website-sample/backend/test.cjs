@@ -15,12 +15,7 @@ test('one-time account and publishing through the HTTP server',async t=>{
   assert.ok(!process.env.DATABASE_URL)
   const db=await open()
   const origin='http://localhost:3000'
-  const outbox=[]
-  const transport=require('./recovery.cjs').mailer({RESEND_API_KEY:'test-only'},async(url,options)=>{
-    outbox.push({url,auth:options.headers.Authorization,...JSON.parse(options.body)})
-    return new Response('{}')
-  })
-  const server=createServer(db,origin,'setup',transport)
+  const server=createServer(db,origin,'setup')
   server.listen(0,'127.0.0.1')
   await once(server,'listening')
   t.after(async()=>{server.close();await db.close()})
@@ -30,7 +25,7 @@ test('one-time account and publishing through the HTTP server',async t=>{
   const post=async(path,body,status=303,from=origin)=>{
     const res=await fetch(base+'/admin/'+path,{method:'POST',headers:{cookie,origin:from},redirect:'manual',
       body:body instanceof FormData?body:new URLSearchParams(body)})
-    assert.equal(res.status,status,await res.text())
+    if(res.status!==status)assert.fail("Unexpected HTTP status "+res.status+" for "+path)
     return res
   }
   const credentials={email:'office@example.org',password:'example-password',code:'setup'}
@@ -41,7 +36,9 @@ test('one-time account and publishing through the HTTP server',async t=>{
   await post('signup',credentials,409)
   assert.doesNotMatch(await get('/admin/'),/Setup code/)
   await post('login',{...credentials,password:'wrong-password'},401)
-  cookie=(await post('login',credentials)).headers.get('set-cookie').split(';')[0]
+  const first=await post('login',credentials,200)
+  cookie=first.headers.get('set-cookie').split(';')[0]
+  const code=(await first.text()).match(/<code class="recovery-code">([a-f0-9-]+)<\/code>/)[1]
   await post('save/mass',{},403,'https://example.org')
   const home='/home/index.html'
   const ministries='/ministries/ministries.html'
@@ -110,17 +107,8 @@ test('one-time account and publishing through the HTTP server',async t=>{
   }
   await publish('mass',{index:0,action:'delete'})
   for(const path of [home,'/mass-timings/mass-timings.html','/home/tamil.html'])assert.doesNotMatch(await get(path),/காலை 8.45/)
-  assert.match(await get('/admin/forgot'),/Registered email/)
-  await post('forgot',{email:'wrong@example.org'})
-  assert.equal(outbox.length,0)
-  await post('forgot',{email:credentials.email},403,'https://example.org')
-  await post('forgot',{email:credentials.email})
-  await post('forgot',{email:credentials.email})
-  assert.equal(outbox.length,1)
-  assert.equal(outbox[0].url,'https://api.resend.com/emails')
-  assert.equal(outbox[0].auth,'Bearer test-only')
-  assert.deepEqual(outbox[0].to,[credentials.email])
-  const code=outbox[0].text.match(/\b\d{8}\b/)[0]
+  assert.match(await get('/admin/forgot'),/Recovery code/)
+  await post('reset',{},403,'https://example.org')
   const password='new example password'
   const change={code,password,confirm:password}
   await post('reset',{...change,confirm:'mismatch'},400)
@@ -129,21 +117,17 @@ test('one-time account and publishing through the HTTP server',async t=>{
   await post('reset',change,400)
   await post('save/council',{},401)
   await post('login',credentials,401)
-  cookie=(await post('login',{email:credentials.email,password})).headers.get('set-cookie').split(';')[0]
+  cookie=(await post('login',{email:credentials.email,password},200)).headers.get('set-cookie').split(';')[0]
   assert.match(await get('/admin/'),/Log out/)
   await post('logout',{})
   await post('save/council',{},401)
   assert.equal((await fetch(base+'/backend/server.cjs')).status,404)
 })
 
-test('reset expires and rejects further attempts after five mistakes',()=>{
-  let now=0,code
-  const user={email:'office@example.org',salt:'test'}
-  const recovery=require('./recovery.cjs').recovery({async sendMail(m){code=m.text.match(/\b\d{8}\b/)[0]}},()=>now)
-  recovery.request(user.email,user)
-  now+=600000
-  assert.equal(recovery.consume(code,user),false)
-  recovery.request(user.email,user)
-  for(let i=0;i<5;i++)assert.equal(recovery.consume('invalid',user),false)
-  assert.equal(recovery.consume(code,user),false)
+test('replacing a recovery code invalidates its previous value',()=>{
+  const recovery=require('./recovery.cjs')
+  const first=recovery.issue()
+  const next=recovery.issue()
+  assert.equal(recovery.matches(first.code,next.hash),false)
+  assert.equal(recovery.matches(next.code,next.hash),true)
 })

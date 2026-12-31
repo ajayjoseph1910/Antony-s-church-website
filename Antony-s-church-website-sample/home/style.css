@@ -1437,8 +1437,8 @@ html[lang="ta"] .small-title {
         background-size: cover;
         background-position: 50% center;
         background-repeat: no-repeat;
-        background-size: 100% 100%, 260vw auto;
-        background-position: 0 0, left -150vw top 50px;
+        background-size: 100% 100%, 200vw auto;
+        background-position: 0 0, left -100vw top max(0px, calc(max(65vh, 480px) - 112.56vw));
     }
 
 }

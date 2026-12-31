@@ -21,19 +21,28 @@ function config(env){
 async function open(env=process.env){
   const pool=mysql.createPool(config(env))
   try{
-    await pool.query('CREATE TABLE IF NOT EXISTS shrine_priest (id TINYINT PRIMARY KEY,email VARCHAR(254) NOT NULL,salt VARCHAR(96) NOT NULL,hash BINARY(64) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
+    await pool.query('CREATE TABLE IF NOT EXISTS shrine_priest (id TINYINT PRIMARY KEY,email VARCHAR(254) NOT NULL,salt VARCHAR(96) NOT NULL,hash BINARY(64) NOT NULL,recovery_hash BINARY(32) NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
+    const [columns]=await pool.query("SHOW COLUMNS FROM shrine_priest LIKE 'recovery_hash'")
+    if(!columns.length){
+      try{await pool.query('ALTER TABLE shrine_priest ADD COLUMN recovery_hash BINARY(32) NULL')}
+      catch(error){if(error.code!=='ER_DUP_FIELDNAME')throw error}
+    }
     await pool.query('CREATE TABLE IF NOT EXISTS shrine_content (id TINYINT PRIMARY KEY,revision INT UNSIGNED NOT NULL,data LONGTEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4')
     await pool.query('CREATE TABLE IF NOT EXISTS shrine_images (src VARCHAR(191) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,mime VARCHAR(64) NOT NULL,bytes MEDIUMBLOB NOT NULL) ENGINE=InnoDB')
     await pool.execute('INSERT INTO shrine_content(id,revision,data) VALUES(1,0,?) ON DUPLICATE KEY UPDATE id=1',[JSON.stringify(initial)])
     return {
       async priest(){return (await pool.query('SELECT * FROM shrine_priest WHERE id=1'))[0][0]},
-      async resetPassword(previousSalt,salt,digest){
-        const [result]=await pool.execute('UPDATE shrine_priest SET salt=?,hash=? WHERE id=1 AND salt=?',[salt,digest,previousSalt])
+      async setRecovery(user,hash){
+        const [result]=await pool.execute('UPDATE shrine_priest SET recovery_hash=? WHERE id=1 AND salt=? AND recovery_hash <=> ?',[hash,user.salt,user.recovery_hash])
+        return result.affectedRows===1
+      },
+      async resetPassword(user,salt,digest){
+        const [result]=await pool.execute('UPDATE shrine_priest SET salt=?,hash=?,recovery_hash=NULL WHERE id=1 AND salt=? AND recovery_hash=?',[salt,digest,user.salt,user.recovery_hash])
         return result.affectedRows===1
       },
       async signup(email,salt,digest){
         try{
-          await pool.execute('INSERT INTO shrine_priest VALUES(1,?,?,?)',[email,salt,digest])
+          await pool.execute('INSERT INTO shrine_priest (id,email,salt,hash) VALUES(1,?,?,?)',[email,salt,digest])
           return true
         }catch(err){if(err.code==='ER_DUP_ENTRY')return false;throw err}
       },
