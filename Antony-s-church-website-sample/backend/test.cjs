@@ -5,6 +5,23 @@ const {open}=require('./store.cjs')
 const {createServer}=require('./server.cjs')
 const {albumFor}=require('./content.cjs')
 
+test('legacy directory defaults follow files while edited records survive',()=>{
+  const {resolveContent,initial}=require('./content.cjs')
+  const old={...structuredClone(initial),...structuredClone(require('./directory.json'))}
+  delete old.published
+  delete old.address
+  delete old.hours
+  old.council[0].en='Saved president'
+  const data=resolveContent(old)
+  assert.equal(data.council[0].en,'Saved president')
+  assert.equal(data.council[9].en,'Mrs.Ponselvi')
+  assert.equal(data.published.zones,false)
+  assert.match(data.zones[0].members,/Mrs\.Leena/)
+  assert.match(data.address[0].en,/VE Road/)
+  assert.equal(data.published.hours,false)
+  assert.equal(data.hours[0].en,'9:30 AM–12:30 PM')
+})
+
 test('existing ministry photo appears in its album',()=>{
   assert.equal(albumFor({src:'/home/church2.jpg'}),'ministries')
   assert.equal(albumFor({src:'/home/church2.jpg',album:'church'}),'church')
@@ -55,6 +72,18 @@ test('one-time account and publishing through the HTTP server',async t=>{
   }
   await publish('announcements',{en:'Sunday <test>',ta:'',body:'Welcome',bodyTa:''})
   assert.match(await get(home),/Sunday &lt;test&gt;/)
+  assert.match(await get(home),/data-key="firstthursday"/)
+  assert.match(await get(ministries),/Mrs\.Ponselvi/)
+  assert.match(await get('/contact%20us/contact.html'),/VE Road/)
+  const contact='/contact%20us/contact.html'
+  assert.match(await get(contact),/9:30 AM–12:30 PM/)
+  assert.match(await get(contact),/3:30 PM–6:00 PM/)
+  await publish('hours',{index:0,en:'10:00 AM–noon',ta:''})
+  assert.match(await get(contact),/10:00 AM–noon/)
+  assert.match(await get(contact),/3:30 PM–6:00 PM/)
+  assert.match(await get(home),/data-key="firstthursday"/)
+  await publish('hours',{action:'defaults',confirm:'yes'})
+  assert.match(await get(contact),/9:30 AM–12:30 PM/)
   await post('save/announcements',{revision:0,index:0,action:'delete'},409)
   await publish('mass',{index:0,en:'Sunday',ta:'ஞாயிறு',body:'8:45 AM',bodyTa:'காலை 8.45'})
   for(const path of [home,'/mass-timings/mass-timings.html','/home/tamil.html'])assert.match(await get(path),/காலை 8.45/)
@@ -87,7 +116,7 @@ test('one-time account and publishing through the HTTP server',async t=>{
   await post('save/photos',bad,400)
   await publish('photos',{index:0,action:'delete'})
   assert.equal((await fetch(base+src)).status,404)
-  for(const [index,path,page] of [[0,'/home/church.jpg',home],[6,'/home/hero1.png',null],[7,'/ministries/fr-babiston.png',ministries]]){
+  for(const [index,path,page] of [[0,'/home/church.jpg',home],[6,'/home/hero1.webp',null],[7,'/ministries/fr-babiston.png',ministries]]){
     const original=await (await fetch(base+path)).arrayBuffer()
     await publish('photos',{index,photo,en:'Replacement description'})
     assert.equal((await fetch(base+path)).headers.get('content-type'),'image/webp')
@@ -106,6 +135,17 @@ test('one-time account and publishing through the HTTP server',async t=>{
     assert.ok(!(await get(ministries)).includes('Updated '+key))
   }
   await publish('mass',{index:0,action:'delete'})
+  await publish('address',{index:0,en:'Test Street & Lane',ta:'சோதனை சாலை'})
+  for(const path of [home,'/about/about.html','/contact%20us/contact.html']){
+    const page=await get(path)
+    assert.match(page,/Test Street &amp; Lane/)
+    assert.doesNotMatch(page,/VE Road/)
+  }
+  assert.match(await get('/home/tamil.html'),/<p>சோதனை சாலை\.<\/p>/)
+  await post('save/address',{revision,action:'defaults'},400)
+  await publish('address',{action:'defaults',confirm:'yes'})
+  assert.match(await get('/contact%20us/contact.html'),/VE Road/)
+  assert.match(await get(ministries),/Updated zones/)
   for(const path of [home,'/mass-timings/mass-timings.html','/home/tamil.html'])assert.doesNotMatch(await get(path),/காலை 8.45/)
   assert.match(await get('/admin/forgot'),/Recovery code/)
   await post('reset',{},403,'https://example.org')

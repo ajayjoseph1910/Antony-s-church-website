@@ -1,5 +1,7 @@
 const {labels,albums,albumFor,escape:e}=require('./content.cjs')
 const fields = {
+  address:['en','ta'],
+  hours:['en','ta'],
   announcements:['en','ta','body','bodyTa'],
   mass:['en','ta','body','bodyTa'],
   photos:['en'],
@@ -67,15 +69,15 @@ function dashboard(key,data,revision,saved){
   const photos=key==='photos'
   function form(row,i){
     const add=i===-1
-    const name=photos?'Image description':['announcements','mass'].includes(key)?'Heading':'Name'
+    const name=key==='hours'?'Office hours in English':photos?'Image description':['announcements','mass'].includes(key)?'Heading':'Name'
     const controls=fields[key].map(f=>{
       const value=e(row[f])
       if(f==='zone')return `<label>Zone<select name="zone">${data.zones.map((z,j)=>`<option value="${j+1}" ${Number(row.zone)===j+1?'selected':''}>${e(z.en)}</option>`).join('')}</select></label>`
-      const label=f==='en'?name:f==='body'?(key==='mass'?'Schedule, one line per time':'Message'):titles[f]
+      const label=key==='address'?(f==='en'?'Full address in English':'Full address in Tamil'):f==='en'?name:f==='body'?(key==='mass'?'Schedule, one line per time':'Message'):titles[f]
       const attr=`name="${f}" ${['en','number','body'].includes(f)?'required':''}`
       return `<label>${label}${/^(body|members)/.test(f)?`<textarea ${attr} maxlength="4000" rows="4">${value}</textarea>`:`<input ${attr} maxlength="250" value="${value}">`}</label>`
     }).join('')
-    const fixed=key==='zones'||(photos&&row.src&&!row.src.startsWith('/media/'))
+    const fixed=key==='zones'||key==='address'||(photos&&row.src&&!row.src.startsWith('/media/'))
     return `<details><summary>${photos&&!add?`<img src="${e(row.src)}" alt="">`:''}${add?'+ Add new entry':e(row.en)}</summary>
       <form method="post" action="/admin/save/${key}" enctype="multipart/form-data">
       <input type="hidden" name="revision" value="${revision}"><input type="hidden" name="index" value="${i}">
@@ -93,8 +95,16 @@ function dashboard(key,data,revision,saved){
     <h1>${labels[key]}</h1>
     <nav>${Object.entries(labels).map(([id,label])=>`<a href="/admin/?section=${id}" ${id===key?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
     ${saved?'<p role="status">Published successfully.</p>':''}
+    ${data.published[key]===false?'<p>This section uses the website files. Publishing an edit switches this section to the admin panel.</p>':''}
+    ${data.published[key]?`<p>This section uses admin edits.</p>
+      <details><summary>Use website files again</summary>
+      <form method="post" action="/admin/save/${key}" enctype="multipart/form-data">
+        <input type="hidden" name="revision" value="${revision}">
+        <label><input type="checkbox" name="confirm" value="yes" required> Discard all admin edits in ${labels[key]} and show the website files.</label>
+        <button class="danger" name="action" value="defaults">Use website files</button>
+      </form></details>`:''}
     <p>${photos?'Replacing an image updates every page that uses it.':'Tamil fields are optional. Empty translations use the English text.'} Changes are public when you publish.</p>
     ${photos?bulkUpload(revision):''}
-    ${key==='zones'?'':form({},-1)}${data[key].map(form).join('')}`)
+    ${key==='zones'||key==='address'?'':form({},-1)}${data[key].map(form).join('')}`)
 }
 module.exports={fields,account,page,dashboard}

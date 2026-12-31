@@ -1,3 +1,4 @@
+const originalCopyright = document.querySelector(".copyright").textContent;
 const translations = {
     "Quick Links": "விரைவு இணைப்புகள்",
     "hope • Pray • good happens": "நம்புங்கள் • ஜெபியுங்கள் • நல்லது நடக்கும்",
@@ -133,9 +134,9 @@ function setLanguage(language) {
     }
 
     const year = new Date().getFullYear();
-    document.querySelector(".copyright").textContent = "© " + year + " " + (isTamil
-        ? "புனித அந்தோணியார் திருத்தலம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
-        : "St. Antony's Shrine. All Rights Reserved.");
+    document.querySelector(".copyright").textContent = isTamil
+        ? "© " + year + " புனித அந்தோணியார் திருத்தலம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+        : originalCopyright;
 }
 
 for (const [code, button] of Object.entries(buttons)) {

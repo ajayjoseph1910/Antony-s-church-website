@@ -40,26 +40,14 @@ const translations = {
         "© 2026 புனித அந்தோனியார் திருத்தலம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
 };
 
-const originalTexts = new Map();
-
-document.querySelectorAll("[data-translate]").forEach((element) => {
-    originalTexts.set(element, element.textContent.trim());
-});
+const translatePage = pageText("[data-translate]");
 
 function setLanguage(language) {
     const isTamil = language === "ta";
 
     document.documentElement.lang = isTamil ? "ta" : "en";
 
-    document.querySelectorAll("[data-translate]").forEach((element) => {
-        const key = element.dataset.translate;
-
-        if (isTamil && translations[key]) {
-            element.textContent = translations[key];
-        } else {
-            element.textContent = originalTexts.get(element) || "";
-        }
-    });
+    translatePage(language, translations);
 
     document.getElementById("englishBtn").classList.toggle(
         "selected",

@@ -39,7 +39,7 @@ a {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: #000 url("../home/hero1.png") right top / auto 60vh no-repeat;
+    background: #000 url("../home/hero1.webp") right top / auto 60vh no-repeat;
 }
 
 .page-content {
@@ -617,7 +617,7 @@ footer a:hover {
     .background-image {
         background:
             linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)),
-            url("../home/hero1.png") left -100vw top max(0px, calc(max(65vh, 480px) - 112.56vw)) / 200vw auto no-repeat,
+            url("../home/hero1.webp") left -100vw top max(0px, calc(max(65vh, 480px) - 112.56vw)) / 200vw auto no-repeat,
             #000;
     }
 

@@ -1,62 +1,11 @@
-const addressEn = "St. Antony's Shrine,\nR522+W89, Anthoniyar Kovil Lane, Shanmugapuram,\nThoothukudi, Tamil Nadu 628001";
-const addressTa = "புனித அந்தோணியார் திருத்தலம்,\nR522+W89, அந்தோணியார் கோவில் தெரு, சண்முகபுரம்,\nதூத்துக்குடி, தமிழ்நாடு 628001";
+const addressTa = "புனித அந்தோணியார் திருத்தலம்,\n" + (document.documentElement.dataset.addressTa || "வி.இ. சாலை, அந்தோணியார் கோவில், சண்முகபுரம்,\nதூத்துக்குடி, தமிழ்நாடு 628001");
 
 /* ==============================
    TRANSLATIONS (English / Tamil)
 ============================== */
 
-const translations = {
-    en: {
-        churchName: "St. Antony's Shrine",
-        navHome: "Home",
-        navAbout: "About",
-        navMass: "Mass Timings",
-        navMinistries: "Ministries",
-        navEvents: "Events",
-        navGallery: "Gallery",
-        navContact: "Contact",
-
-        heroTagline: "WE ARE HERE FOR YOU",
-        heroTitle: "Contact Us",
-        heroDescription:
-            "Reach out to us for prayer requests, Mass intentions, events or any question about our parish. We would love to hear from you.",
-        heroButton: "View Location",
-
-        infoTagline: "GET IN TOUCH",
-        infoTitle: "Ways to Reach Us",
-        infoDescription:
-            "Use any of the details below to contact the parish office.",
-        visitTitle: "Visit Us",
-        visitLabel: "Shrine Address",
-        visitValue: addressEn,
-        callTitle: "Call Us",
-        callLabel: "Parish Office",
-        emailTitle: "Email Us",
-        emailLabel: "General Enquiries",
-        hoursTitle: "Office Hours",
-        hoursLabel: "Parish Office",
-        hoursValue: "9:00 AM- 12:00 PM",
-         hoursValue2:"3:30 PM- 6:00 PM",
-
-
-
-        mapTagline: "FIND US",
-        mapTitle: "Our Location",
-        mapNote: "Parking and directions can be confirmed with the parish office.",
-
-        prayerTitle: "We Are Praying for You",
-        prayerDescription:
-            "Share your prayer intentions with us and let us pray together as one family in Christ.",
-        backHome: "Back to Home",
-
-        footerTagline: "hope • Pray • good happens",
-        quickLinks: "Quick Links",
-        footerContact: "Contact",
-        location: "📍 " + addressEn,
-        copyrightFull: "© " + new Date().getFullYear() + " St. Antony's Shrine. All Rights Reserved."
-    },
-
-    ta: {
+const translatePage = pageText("[data-key]");
+const tamil = {
         churchName: "புனித அந்தோணியார் திருத்தலம்",
         navHome: "முகப்பு",
         navAbout: "எங்களைப் பற்றி",
@@ -85,11 +34,6 @@ const translations = {
         emailLabel: "பொது விசாரணைகள்",
         hoursTitle: "அலுவலக நேரம்",
         hoursLabel: "பங்கு அலுவலகம்",
-        hoursValue: "காலை 9:00 மணி - நண்பகல் 12:00 மணி",
-        hoursValue2: " மாலை 3:30 மணி -  மாலை 6:00 மணி",
-
-
-
         mapTagline: "எங்களைக் கண்டறிய",
         mapTitle: "எங்கள் இருப்பிடம்",
         mapNote:
@@ -105,7 +49,6 @@ const translations = {
         footerContact: "தொடர்புக்கு",
         location: "📍 " + addressTa,
         copyrightFull: "© " + new Date().getFullYear() + " புனித அந்தோணியார் திருத்தலம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
-    }
 };
 
 /* ==============================
@@ -118,24 +61,10 @@ const tamilBtn = document.getElementById("tamilBtn");
 
 
 function setLanguage(language) {
-    const words = translations[language];
-
-    if (!words) return;
-
-    document.title = language === "ta"
-        ? "தொடர்பு மற்றும் வழிகாட்டி | தூத்துக்குடி மார்க்கெட் அந்தோணியார் திருத்தலம்"
-        : "Contact & Directions | St. Antony's Shrine, Thoothukudi";
+    translatePage(language, tamil, "தொடர்பு மற்றும் வழிகாட்டி | தூத்துக்குடி மார்க்கெட் அந்தோணியார் திருத்தலம்");
     englishBtn.setAttribute("aria-pressed", language === "en");
     tamilBtn.setAttribute("aria-pressed", language === "ta");
     document.documentElement.lang = language;
-
-    document.querySelectorAll("[data-key]").forEach((element) => {
-        const key = element.dataset.key;
-
-        if (words[key] !== undefined) {
-            element.textContent = words[key];
-        }
-    });
 
     englishBtn.classList.toggle("active", language === "en");
     tamilBtn.classList.toggle("active", language === "ta");

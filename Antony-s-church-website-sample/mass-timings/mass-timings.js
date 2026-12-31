@@ -1,3 +1,5 @@
+const originalPageTitle = document.title;
+const originalCopyright = document.querySelector(".copyright").textContent;
 document.addEventListener("DOMContentLoaded", function () {
 
     const englishBtn = document.getElementById("englishBtn");
@@ -176,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Update browser tab title
         document.title = isTamil
             ? "திருப்பலி நேரங்கள் | தூத்துக்குடி மார்க்கெட் அந்தோணியார் திருத்தலம்"
-            : "Mass Timings | St. Antony's Shrine, Thoothukudi";
+            : originalPageTitle;
 
         // Update copyright
         const copyright = document.querySelector(".copyright");
@@ -186,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             copyright.textContent = isTamil
                 ? `© ${year} புனித அந்தோணியார் திருத்தலம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.`
-                : `© ${year} St. Antony's Shrine. All Rights Reserved.`;
+                : originalCopyright;
 
         }
 

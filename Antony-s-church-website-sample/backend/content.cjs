@@ -8,10 +8,12 @@ const albums = [
   {id:'devotees', en:'Devotees', ta:'பக்தர்கள்'}
 ]
 const labels = {
+  address:'Shrine address',
+  hours:'Office hours',
   announcements: 'Announcements', mass: 'Mass timings', photos: 'Images',
   council: 'Parish Council', groups: 'Groups of Devotees', areas: 'Anbiyangal', zones: 'Zone contacts'
 }
-const initial = {
+const legacy = {
   ...directory,
   announcements: [],
   mass: [
@@ -23,7 +25,7 @@ const initial = {
     ...['church.jpg','church1.jpg','church2.jpg','church3.jpg','church4.jpg','hero.jpg'].map((name,i)=>({
       src:'/home/'+name, en:i?'Shrine photograph '+(i+1):"St. Antony's Shrine", gallery:true, album:name==='church2.jpg'?'ministries':'church', home:i>0 && i<5
     })),
-    {src:'/home/hero1.png',en:'Main banner'},
+    {src:'/home/hero1.webp',en:'Main banner'},
     {src:'/ministries/fr-babiston.png',en:'Fr. Babiston'},
     {src:'/ministries/fr-anthony-chandra-vivek.jpg',en:'Fr. Anthony Chandra Vivek J.'}
   ]
@@ -64,19 +66,32 @@ function councilSections(rows) {
   })
 }
 function render(file,html,data) {
+  data=resolveContent(data)
+  if(data.published.address){
+    const {en,ta}=data.address[0]
+    html=html.replace('<html ',()=>`<html data-address-en="${escape(en)}" data-address-ta="${escape(ta||en)}" `)
+      .replace(/("address": )\{\s*"@type": "PostalAddress",[^}]+\}/,(_,prefix)=>prefix+JSON.stringify(en).replaceAll('<','\\u003c'))
+      .replace('on VE Road, Anthoniyar Kovil, Shanmugapuram, Thoothukudi 628001',()=> 'at '+escape(en))
+      .replace('on VE Road, Anthoniyar Kovil or celebrate',()=> 'at '+escape(en)+' or celebrate')
+  }
   const home=file==='/home/index.html'
   const image=r=>`<img src="${escape(r.src)}" alt="${escape(r.en)}" loading="lazy">`
   const gallery=data.photos.filter(r=>r.gallery)
   const albumPhotos=a=>gallery.filter(r=>albumFor(r)===a.id)
   const albumTitle=a=>both(a.en,a.ta)
   const parts={
+    hours:()=>list(data.hours,r=>`<p class="info-value">${heading(r)}</p>`),
+    address:()=>data.published.address?escape(data.address[0].en):null,
+    addressTa:()=>data.published.address?escape(data.address[0].ta||data.address[0].en):null,
     office:()=>`<a href="/admin/" rel="nofollow">${both('Parish Office','பங்கு அலுவலகம்')}</a>`,
     announcements:()=>data.announcements.length ? list(data.announcements,(r,i)=>
       `<article class="announcement-item"><span class="announcement-number">${i+1}</span><div class="announcement-content"><h3>${heading(r)}</h3><p>${body(r)}</p></div></article>`) : null,
     mass:()=>home ? list(data.mass,r=>`<div class="timing-card"><h3>${heading(r)}</h3><p>${body(r)}</p></div>`) :
       `<div class="timings-grid">${list(data.mass,r=>`<article class="timing-card"><div class="card-icon" aria-hidden="true">✝</div><h3>${heading(r)}</h3><p class="timing-value">${body(r)}</p></article>`)}</div>`,
     guide:()=>`<dl>${list(data.mass,r=>`<dt>${escape(r.ta||r.en)}</dt><dd>${escape(r.bodyTa||r.body).replaceAll('\n','<br>')}</dd>`)}</dl><p>திருவிழா மற்றும் சிறப்பு நாட்களில் திருப்பலி நேரங்கள் மாறலாம்.</p>`,
-    photos:()=>home ? list(data.photos.filter(r=>r.home),image) :
+    photos:()=>isDeepStrictEqual(gallery,initial.photos.filter(r=>r.gallery)) &&
+      isDeepStrictEqual(data.photos.filter(r=>r.home),initial.photos.filter(r=>r.home)) ? null :
+      home ? list(data.photos.filter(r=>r.home),image) :
       `<div class="album-cards">${list(albums,a=>{
         const rows=albumPhotos(a)
         return `<a class="album-card" href="#album-${a.id}">${rows.length?image(rows[0]):'<span class="album-empty-art" aria-hidden="true">✝</span>'}<span class="album-card-label">${albumTitle(a)}<small>${rows.length}</small></span></a>`
@@ -98,8 +113,69 @@ function render(file,html,data) {
   const folder=file.slice(0,file.lastIndexOf('/')+1)
   return html.replace(/<img src="(church\.jpg|fr-babiston\.png|fr-anthony-chandra-vivek\.jpg)" alt="[^"]*"/g,(tag,src)=>{
     const photo=data.photos.find(r=>r.src===folder+src)
-    return photo ? `<img src="${src}" alt="${escape(photo.en)}"` : tag
-  }).replace(/<!-- (\w+) -->([\s\S]*?)<!-- \/\1 -->/g,(_,key,fallback)=>parts[key]?.()??fallback)
+    return photo && photo.en!==initial.photos.find(r=>r.src===photo.src)?.en ? `<img src="${src}" alt="${escape(photo.en)}"` : tag
+  }).replace(/<!-- (\w+) -->([\s\S]*?)<!-- \/\1 -->/g,(_,key,fallback)=>useFile(key,data.published) ? fallback : parts[key]?.()??fallback)
     .replace('</head>','<style>html[lang="ta"] .published[lang="en"],html:not([lang="ta"]) .published[lang="ta"]{display:none!important}.published{white-space:pre-line;overflow-wrap:anywhere}</style></head>')
 }
-module.exports={initial,labels,albums,albumFor,escape,render}
+// Keep the original seed above for detecting pre-upgrade databases.
+// The editor must start with the same names and times visitors see.
+const {isDeepStrictEqual}=require('node:util')
+const readPage=name=>require('node:fs').readFileSync(require('node:path').join(__dirname,'..',name),'utf8')
+const initial=structuredClone(legacy)
+initial.published={address:false,hours:false,mass:false,council:false,groups:false,areas:false,zones:false}
+initial.address=[{en:'VE Road, Anthoniyar Kovil, Shanmugapuram, Thoothukudi, Tamil Nadu 628001',
+  ta:'வி.இ. சாலை, அந்தோணியார் கோவில், சண்முகபுரம், தூத்துக்குடி, தமிழ்நாடு 628001'}]
+const ministries=readPage('ministries/ministries.html')
+const section=key=>ministries.split('<!-- '+key+' -->')[1].split('<!-- /'+key+' -->')[0]
+const spans=(html,lang)=>Array.from(html.matchAll(new RegExp('lang="'+lang+'">([^<]*)</span>','g')),m=>m[1].trim().replaceAll('&amp;','&'))
+const hours=readPage('contact us/contact.html').split('<!-- hours -->')[1].split('<!-- /hours -->')[0]
+const tamilHours=spans(hours,'ta')
+initial.hours=spans(hours,'en').map((en,i)=>({en,ta:tamilHours[i]||''}))
+for(const key of ['council','groups','areas','zones']){
+  const html=section(key==='zones'?'areas':key)
+  const rows=[...html.matchAll(key==='zones'?/<header>([\s\S]*?)<\/header>/g:/<li>([\s\S]*?)<\/li>/g)]
+  for(const [i,row] of initial[key].entries()){
+    if(!rows[i])continue
+    const block=rows[i][1]
+    for(const lang of ['en','ta']){
+      const values=spans(block,lang)
+      if(values[0])row[lang]=values[0]
+      if(key==='areas'||key==='zones'){
+        const names=[...block.matchAll(/<span class="person [^"]+">([\s\S]*?)<\/span>\s*<\/span>/g)]
+        row[lang==='en'?'members':'membersTa']=names.map(m=>spans(m[0],lang)[0]).join('\n')
+        if(key==='areas')row[lang==='en'?'area':'areaTa']=values.at(-1)
+      }
+    }
+  }
+}
+const schedule=readPage('mass-timings/mass-timings.html').split('<!-- mass -->')[1].split('<!-- /mass -->')[0]
+for(const [i,card] of [...schedule.matchAll(/<article[^>]*>([\s\S]*?)<\/article>/g)].entries()){
+  const lines=[...card[1].matchAll(/<(?:h3|p class="timing-value")>([^<]+)</g)].map(m=>m[1].trim())
+  if(initial.mass[i]&&lines.length>1){
+    initial.mass[i].en=lines.shift()
+    initial.mass[i].body=lines.join('\n')
+  }
+}
+function resolveContent(data){
+  const published={...initial.published}
+  const result={...data,published}
+  for(const key of Object.keys(published)){
+    published[key]=Array.isArray(data[key]) && (data.published?.[key] ??
+      (!isDeepStrictEqual(data[key],legacy[key]) && !isDeepStrictEqual(data[key],initial[key])))
+    if(!published[key])result[key]=structuredClone(initial[key])
+    else if(!data.published && Object.hasOwn(directory,key)){
+      // Bring untouched records forward without replacing admin edits or deletions.
+      result[key]=data[key].map(row=>{
+        const i=legacy[key].findIndex(old=>isDeepStrictEqual(row,old))
+        return i<0?row:structuredClone(initial[key][i])
+      })
+    }
+  }
+  return result
+}
+function useFile(key,published){
+  if(key==='guide')return !published.mass
+  if(key==='areas')return !published.areas&&!published.zones
+  return published[key]===false
+}
+module.exports={resolveContent,initial,labels,albums,albumFor,escape,render}

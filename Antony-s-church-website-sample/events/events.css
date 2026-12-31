@@ -11,7 +11,7 @@ a, button { transition: all .3s ease; }
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: #000 url("../home/hero1.png") right top / auto 60vh no-repeat;
+    background: #000 url("../home/hero1.webp") right top / auto 60vh no-repeat;
 }
 .page-content { position: relative; z-index: 1; }
 
@@ -178,7 +178,7 @@ a, button { transition: all .3s ease; }
     text-align: center;
     color: white;
     background: linear-gradient(rgba(6,25,35,.55), rgba(6,25,35,.55)),
-                url("../home/hero1.png") center / cover;
+                url("../home/hero1.webp") center / cover;
 }
 .community-text { padding: 80px 10%; align-self: center; }
 
@@ -214,7 +214,7 @@ footer a { display: block; color: white; text-decoration: none; margin: 8px 0; }
     .background-image {
         background:
             linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15)),
-            url("../home/hero1.png") left -100vw top max(0px, calc(max(65vh, 480px) - 112.56vw)) / 200vw auto no-repeat,
+            url("../home/hero1.webp") left -100vw top max(0px, calc(max(65vh, 480px) - 112.56vw)) / 200vw auto no-repeat,
             #000;
     }
     .top-header {

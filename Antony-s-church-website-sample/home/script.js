@@ -5,83 +5,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const tamilBtn = document.getElementById("tamilBtn");
 
    
-// ENGLISH CONTENT
-const english = {
-    navHome: "Home",
-    navAbout: "About",
-    navMass: "Mass Timings",
-    navMinistries: "Ministries",
-    navEvents: "Events",
-    navGallery: "Gallery",
-    navContact: "Contact",
-
-    logo: "St. Antony's Shrine",
-
-    // Announcements
-    announcementHeading: "Sunday Announcements",
-    announcementEmpty: "There are no announcements at the moment.",
-    announcementSubtitle: "Important updates, events and messages from our parish family.",
-
-    // About
-    aboutLabel: "ABOUT US",
-    aboutHeading: "St. Antony's Shrine, Thoothukudi",
-    aboutText: "Our Catholic parish in Shanmugapuram, Thoothukudi (Tuticorin), is known locally as Market Anthoniyar. Join us for Holy Mass on Anthoniyar Kovil Lane or celebrate the feast of St. Antony of Padua with us on 13 June.",
-    ourStory: "Our Story →",
-
-    // Mass Timings
-    joinUs: "JOIN US",
-    massHeading: "Mass Timings",
-    massText: "Come together with our parish family for prayer and celebration.",
-    sundayMass: "Sunday Mass",
-    weekdayMass: "Weekday Mass",
-    weekdays: "Monday – Saturday",
-    tuesday: "Tuesday",
-    TUESDAYS: "Tuesday Mass",
-    viewMass: "View Full Mass Timings →",
-    firstthursday:"First Thursday: 6:30 PM-aaradhanai",
-    // Events
-    eventsLabel: "UPCOMING EVENTS",
-    eventsHeading: "Be Part of Our Journey",
-    event1: "Holy Flag Hoisting",
-    event2: "Novena Mass",
-    event3: "St. Antony's Feast",
-    event4: "Flag Lowering",
-    eventPlace1: "Shrine Premises",
-    eventPlace2: "Shrine Premises",
-    eventPlace3: "Shrine Premises",
-    eventPlace4: "Shrine Premises",
-    viewEvents: "View All Events →",
-
-    // Ministries
-    ministriesLabel: "OUR MINISTRIES",
-    ministriesHeading: "Serving Together",
-    ministry1: "Parish Council",
-    ministry2: "Parish Priest",
-    ministry3: "Anbiyangal",
-    ministry4: "Groups of Devotees",
-    viewAllMinistries: "View All Ministries →",
-
-    // Bible Verse
-    verse: "Ask, and it shall be given to you. Seek, and you shall find. Knock, and it shall be opened to you.",
-    verseRef: "— Matthew 7:7",
-
-    // Gallery
-    galleryLabel: "OUR GALLERY",
-    galleryHeading: "Moments of Faith",
-    viewGallery: "View All →",
-
-    // Footer
-    footerChurch: "St. Antony's Shrine",
-    footerTag: "hope • Pray • good happens",
-    quickLinks: "Quick Links",
-    footerContact: "Contact",
-    location: "📍 St. Antony's Shrine",
-    copyright: "All Rights Reserved."
-};
-
-
-// TAMIL CONTENT
-const tamil = {
+    const translatePage = pageText("[data-key]");
+    const tamil = {
     navHome: "முகப்பு",
     navAbout: "எங்களைப் பற்றி",
     navMass: "திருப்பலி நேரங்கள்",
@@ -152,52 +77,22 @@ const tamil = {
     quickLinks: "விரைவு இணைப்புகள்",  
     footerContact: "தொடர்பு",
     location: "📍 புனித அந்தோணியார் திருத்தலம்",
-    copyright: "அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+    copyrightFull: "© " + new Date().getFullYear() + " புனித அந்தோணியார் திருத்தலம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
 };
 
     // CHANGE LANGUAGE
     function changeLanguage(language) {
 
-        const content = language === "ta" ? tamil : english;
-
         document.documentElement.lang = language;
+        translatePage(language, tamil, "தூத்துக்குடி மார்க்கெட் அந்தோணியார் திருத்தலம்");
 
-        // Update all translated text
-        document.querySelectorAll("[data-key]").forEach(function (element) {
-            const key = element.getAttribute("data-key");
-
-            if (content[key] !== undefined) {
-                element.textContent = content[key];
-            }
-        });
-
-        // Update Shrine logo
-        document.querySelector(".logo span").textContent = content.logo;
-
-        // Update language button colours
         englishBtn.classList.toggle("active", language === "en");
         tamilBtn.classList.toggle("active", language === "ta");
 
         englishBtn.setAttribute("aria-pressed", language === "en");
         tamilBtn.setAttribute("aria-pressed", language === "ta");
 
-        // Update copyright
-        const copyright = document.querySelector(".copyright");
-
-        if (copyright) {
-            copyright.textContent =
-                "© " + new Date().getFullYear() +
-                " " + content.footerChurch + ". " +
-                content.copyright;
-        }
-
-        // Save language choice across pages
-        localStorage.setItem("churchLanguage", language);
-
-        // Update browser tab title
-        document.title = language === "ta"
-            ? "தூத்துக்குடி மார்க்கெட் அந்தோணியார் திருத்தலம்"
-            : "St. Antony's Shrine, Thoothukudi | Market Anthoniyar";
+        try { localStorage.setItem("churchLanguage", language); } catch { /* Storage disabled */ }
     }
 
 
@@ -211,8 +106,9 @@ const tamil = {
 
 
     // RESTORE PREVIOUSLY SELECTED LANGUAGE
-    const savedLanguage = localStorage.getItem("churchLanguage") || "en";
-    changeLanguage(savedLanguage);
+    let savedLanguage;
+    try { savedLanguage = localStorage.getItem("churchLanguage"); } catch { /* Storage disabled */ }
+    changeLanguage(savedLanguage === "ta" ? "ta" : "en");
 
 
     // ACTIVE NAVIGATION LINK

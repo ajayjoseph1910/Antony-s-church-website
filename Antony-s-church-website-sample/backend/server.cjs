@@ -5,7 +5,7 @@ const path=require('node:path')
 const {randomBytes,scrypt,timingSafeEqual}=require('node:crypto')
 const derive=require('node:util').promisify(scrypt)
 const {open,check,update}=require('./store.cjs')
-const {labels,render,escape}=require('./content.cjs')
+const {labels,render,escape,resolveContent}=require('./content.cjs')
 const {page,account,dashboard}=require('./admin.cjs')
 
 const root=path.resolve(__dirname,'..')
@@ -100,7 +100,7 @@ function createServer(db,origin,setupCode){
         const key=url.searchParams.get('section')||'announcements'
         check(Object.hasOwn(labels,key))
         const {data,revision}=await db.state()
-        return send(dashboard(key,JSON.parse(data),revision,url.searchParams.has('saved')))
+        return send(dashboard(key,resolveContent(JSON.parse(data)),revision,url.searchParams.has('saved')))
       }
       const recoveryRoute=user&&(file==='/admin/forgot'||file==='/admin/reset')
       if(get&&recoveryRoute)return send(recovery.form())

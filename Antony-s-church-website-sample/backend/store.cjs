@@ -3,7 +3,7 @@ const sharp=require('sharp')
 sharp.cache(false)
 sharp.concurrency(1)
 const {randomUUID,createHash}=require('node:crypto')
-const {initial,labels,albums}=require('./content.cjs')
+const {initial,labels,albums,resolveContent}=require('./content.cjs')
 const {fields}=require('./admin.cjs')
 
 function check(ok,message='Invalid request.',status=400){
@@ -35,15 +35,24 @@ async function update(db,key,form) {
   }
   await db.edit(async (state,images)=>{
     check(String(state.revision)===form.get('revision'),'Another change was published. Reload the editor before saving.',409)
-    const data=JSON.parse(state.data)
+    const data=resolveContent(JSON.parse(state.data))
+    if(action==='defaults'){
+      check(Object.hasOwn(data.published,key) && data.published[key] && form.get('confirm')==='yes')
+      data.published[key]=false
+      data[key]=structuredClone(initial[key])
+      return data
+    }
+    if(Object.hasOwn(data.published,key))data.published[key]=true
     const rows=data[key]
     const add=i===-1
+    if(key==='address')check(i===0 && action==='save')
     check(form.has('index')&&Number.isInteger(i)&&(add||rows[i]))
     check(!add||key!=='zones')
     const row=add?{}:rows[i]
     if(action==='delete'){
       check(!add && key!=='zones' && (key!=='photos'||row.src.startsWith('/media/')))
       check(key!=='mass'||rows.length>1,'Keep at least one Mass schedule.')
+      check(key!=='hours'||rows.length>1,'Keep at least one office hours entry.')
       if(key==='photos')await images.remove(row.src)
       rows.splice(i,1)
     }else if(action==='restore'){

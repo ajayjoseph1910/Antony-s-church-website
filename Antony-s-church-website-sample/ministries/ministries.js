@@ -1,3 +1,4 @@
+const originalCopyright = document.querySelector(".copyright").textContent;
 
 const ministryTranslations = {
     "St. Antony's Shrine": "புனித அந்தோணியார் திருத்தலம்",
@@ -133,7 +134,7 @@ function translatePage(language) {
     const year = new Date().getFullYear();
     document.querySelector(".copyright").textContent = language === "ta"
         ? `© ${year} புனித அந்தோணியார் திருத்தலம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.`
-        : `© ${year} St. Antony's Shrine. All Rights Reserved.`;
+        : originalCopyright;
 
     englishBtn.classList.toggle("active", language === "en");
     tamilBtn.classList.toggle("active", language === "ta");
