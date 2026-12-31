@@ -103,6 +103,18 @@ html .top-header .logo {
 }
 html .top-header .logo .cross { font-size: inherit; }
 html .top-header .logo span { text-wrap: balance; }
+.top-header .logo > span:not(.cross)::after {
+    content: "Thoothukudi";
+    display: block;
+    text-align: center;
+    font: 600 16px/1.4 Georgia, serif;
+    letter-spacing: 2px;
+}
+html[lang="ta"] .top-header .logo > span:not(.cross)::after {
+    content: "தூத்துக்குடி";
+    letter-spacing: normal;
+    line-height: 1.6;
+}
 
 @media (min-width: 801px) {
     .top-header .header-contact {

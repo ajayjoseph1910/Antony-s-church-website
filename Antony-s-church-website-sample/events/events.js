@@ -62,11 +62,11 @@ const services = {
     "first mass": "முதல் திருப்பலி",
     "holy mass & flag hoisting": "திருப்பலியும் திருக்கொடியேற்றமும்",
     "holy mass": "திருப்பலி",
-    "aaradhanai": "நற்கருணை ஆராதனை",
+    "vespers": "திருவிழா மாலை செபம்",
     "feast mass": "திருவிழாத் திருப்பலி",
     "feast special mass": "திருவிழா சிறப்புத் திருப்பலி",
     "rosary": "செபமாலை",
-    "benediction": "மறையுரை",
+    "benediction": "ஆசீர்வாதம்",
     "prayer": "செபம்",
     "eucharistic blessing": "நற்கருணை ஆசீர்"
 };

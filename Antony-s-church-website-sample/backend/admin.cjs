@@ -1,4 +1,4 @@
-const {labels,escape:e}=require('./content.cjs')
+const {labels,albums,albumFor,escape:e}=require('./content.cjs')
 const fields = {
   announcements:['en','ta','body','bodyTa'],
   mass:['en','ta','body','bodyTa'],
@@ -51,6 +51,7 @@ function dashboard(key,data,revision,saved){
       <div class="fields">${controls}</div>
       ${photos?`<label>${add?'Upload':'Replace'} image (JPEG, PNG or WebP, max 5 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" ${add?'required':''}></label>
         <label><input type="checkbox" name="gallery" ${add||row.gallery?'checked':''}> Gallery</label>
+        <label>Gallery album<select name="album">${albums.map(a=>`<option value="${a.id}" ${albumFor(row)===a.id?'selected':''}>${e(a.en)}</option>`).join('')}</select></label>
         <label><input type="checkbox" name="home" ${row.home?'checked':''}> Homepage gallery</label>`:''}
       <button class="primary" name="action" value="save">Publish</button>
       ${!add&&!fixed?'<button class="danger" name="action" value="delete" formnovalidate>Delete</button>':''}

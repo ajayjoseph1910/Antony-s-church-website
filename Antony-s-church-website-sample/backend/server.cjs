@@ -58,7 +58,7 @@ function createServer(db,origin,setupCode,transport=mailer()){
     res.setHeader('X-Frame-Options','DENY')
     res.setHeader('Referrer-Policy','strict-origin-when-cross-origin')
     res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()')
-    res.setHeader('Content-Security-Policy',"default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.google.com")
+    res.setHeader('Content-Security-Policy',"default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com")
     if(secure)res.setHeader('Strict-Transport-Security','max-age=31536000')
     res.setHeader('Cache-Control','no-store')
     try{

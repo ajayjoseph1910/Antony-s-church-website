@@ -3,6 +3,12 @@ const assert=require('node:assert/strict')
 const {once}=require('node:events')
 const {open}=require('./store.cjs')
 const {createServer}=require('./server.cjs')
+const {albumFor}=require('./content.cjs')
+
+test('existing ministry photo appears in its album',()=>{
+  assert.equal(albumFor({src:'/home/church2.jpg'}),'ministries')
+  assert.equal(albumFor({src:'/home/church2.jpg',album:'church'}),'church')
+})
 
 test('one-time account and publishing through the HTTP server',async t=>{
   assert.equal(process.env.DB_NAME,'shrine_test')
@@ -39,6 +45,7 @@ test('one-time account and publishing through the HTTP server',async t=>{
   await post('save/mass',{},403,'https://example.org')
   const home='/home/index.html'
   const ministries='/ministries/ministries.html'
+  assert.match((await fetch(base+'/contact%20us/contact.html')).headers.get('content-security-policy'),/frame-src https:\/\/www\.google\.com https:\/\/maps\.google\.com/)
   assert.equal((await get(ministries)).match(/class="person /g).length,47)
   let revision=0
   async function publish(key,values){
@@ -59,8 +66,17 @@ test('one-time account and publishing through the HTTP server',async t=>{
     assert.ok((await get(ministries)).includes('Updated '+key))
   }
   const photo=await (await fetch(base+'/ministries/fr-anthony-chandra-vivek.jpg')).blob()
-  await publish('photos',{en:'New photo',photo,gallery:'on',home:'on'})
-  const src=(await get('/gallery/gallery.html')).match(/src="(\/media\/[^"]+)"/)[1]
+  assert.match(await get('/admin/?section=photos'),/Gallery album/)
+  await publish('photos',{en:'New photo',photo,gallery:'on',home:'on',album:'festivals'})
+  const galleryPage=await get('/gallery/gallery.html')
+  assert.match(galleryPage,/id="album-festivals"/)
+  assert.match(galleryPage,/id="album-devotees"/)
+  const festival=galleryPage.match(/<section class="album-panel" id="album-festivals">([\s\S]*?)<\/section>/)[1]
+  const church=galleryPage.match(/<section class="album-panel" id="album-church">([\s\S]*?)<\/section>/)[1]
+  const src=galleryPage.match(/src="(\/media\/[^"]+)"/)[1]
+  assert.ok(festival.includes(src))
+  assert.ok(!church.includes(src))
+  await post('save/photos',{revision,index:0,action:'save',en:'New photo',album:'other',gallery:'on'},400)
   assert.ok((await get(home)).includes(src))
   const uploaded=await (await fetch(base+src)).blob()
   assert.equal(uploaded.type,'image/webp')

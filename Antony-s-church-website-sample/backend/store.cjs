@@ -3,7 +3,7 @@ const sharp=require('sharp')
 sharp.cache(false)
 sharp.concurrency(1)
 const {randomUUID}=require('node:crypto')
-const {initial,labels}=require('./content.cjs')
+const {initial,labels,albums}=require('./content.cjs')
 const {fields}=require('./admin.cjs')
 
 function check(ok,message='Invalid request.',status=400){
@@ -64,6 +64,9 @@ async function update(db,key,form) {
       if(row.membersTa)check(row.members && row.members.split('\n').length===row.membersTa.split('\n').length,'Use one matching Tamil name per line.')
       if(key==='photos'){
         check(!add||bytes,'Choose an image.')
+        const album=form.get('album')??'church'
+        check(albums.some(a=>a.id===album),'Choose a valid gallery album.')
+        row.album=album
         if(add)row.src='/media/'+randomUUID()
         row.gallery=form.has('gallery')
         row.home=form.has('home')

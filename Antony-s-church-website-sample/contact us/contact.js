@@ -1,5 +1,5 @@
-const addressEn = "R522+W89, Anthoniyar Kovil Lane, Shanmugapuram, Thoothukudi, Tamil Nadu 628001";
-const addressTa = "R522+W89, அந்தோணியார் கோவில் சந்து, சண்முகபுரம், தூத்துக்குடி, தமிழ்நாடு 628001";
+const addressEn = "St. Antony's Shrine,\nR522+W89, Anthoniyar Kovil Lane, Shanmugapuram,\nThoothukudi, Tamil Nadu 628001";
+const addressTa = "புனித அந்தோணியார் திருத்தலம்,\nR522+W89, அந்தோணியார் கோவில் தெரு, சண்முகபுரம்,\nதூத்துக்குடி, தமிழ்நாடு 628001";
 
 /* ==============================
    TRANSLATIONS (English / Tamil)
@@ -85,7 +85,7 @@ const translations = {
         emailLabel: "பொது விசாரணைகள்",
         hoursTitle: "அலுவலக நேரம்",
         hoursLabel: "பங்கு அலுவலகம்",
-        hoursValue: "காலை 9:00 மணி - மாலை 12:00 மணி",
+        hoursValue: "காலை 9:00 மணி - நண்பகல் 12:00 மணி",
         hoursValue2: " மாலை 3:30 மணி -  மாலை 6:00 மணி",
 
 

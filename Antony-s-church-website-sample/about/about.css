@@ -11,7 +11,7 @@ a, button { transition: all .3s ease; }
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: url("../home/hero1.png") center / cover no-repeat;
+    background: #000 url("../home/hero1.png") right top / auto 60vh no-repeat;
 }
 .page-content { position: relative; z-index: 1; }
 
@@ -49,8 +49,8 @@ a, button { transition: all .3s ease; }
 /* HERO */
 .about-hero {
     width: 100%;
-    height: 80vh;
-    min-height: 550px;
+    height: 60vh;
+    min-height: 400px;
     background: transparent;
 }
 
@@ -283,7 +283,7 @@ footer a:hover { color: #e5b84b; padding-left: 5px; }
     .logo { width: 100%; justify-content: center; font-size: 21px; white-space: normal; }
     .header-contact { flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
     .header-contact a { font-size: 12px; }
-    .about-hero { height: 75vh; min-height: 520px; }
+    .about-hero { height: 65vh; min-height: 480px; }
     .main-navigation { flex-direction: column; align-items: stretch; gap: 4px; padding: 8px 0; }
     .main-navigation nav {
         width: 100%;
@@ -313,7 +313,7 @@ footer a:hover { color: #e5b84b; padding-left: 5px; }
 @media (max-width: 480px) {
     .top-header { padding: 18px 16px; }
     .logo { font-size: 19px; }
-    .about-hero { height: 65vh; min-height: 400px; }
+    .about-hero { height: 60vh; min-height: 400px; }
     .main-navigation nav { gap: 20px; }
     .main-navigation nav a { font-size: 13px; }
 }
