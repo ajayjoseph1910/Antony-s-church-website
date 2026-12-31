@@ -35,7 +35,8 @@ const translations = {
         emailLabel: "General Enquiries",
         hoursTitle: "Office Hours",
         hoursLabel: "Parish Office",
-        hoursValue: "Please call to confirm office hours.",
+        hoursValue: "9:00 AM- 12:00 PM",
+         hoursValue2:"3:30 PM- 6:00 PM",
 
 
 
@@ -84,7 +85,8 @@ const translations = {
         emailLabel: "பொது விசாரணைகள்",
         hoursTitle: "அலுவலக நேரம்",
         hoursLabel: "பங்கு அலுவலகம்",
-        hoursValue: "அலுவலக நேரத்தை அறியத் தொலைபேசியில் தொடர்புகொள்ளுங்கள்.",
+        hoursValue: "காலை 9:00 மணி - மாலை 12:00 மணி",
+        hoursValue2: " மாலை 3:30 மணி -  மாலை 6:00 மணி",
 
 
 

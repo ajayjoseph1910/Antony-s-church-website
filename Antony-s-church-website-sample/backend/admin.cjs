@@ -18,17 +18,19 @@ function page(title,content){
     <link rel="stylesheet" href="/admin/style.css"><script defer src="/admin/controls.js"></script></head>
     <body><header><a href="/">✝ &nbsp; St. Antony’s Shrine</a><span>Parish office</span></header><main>${content}</main></body></html>`
 }
-function account(setup,created){
+function account(setup,created,changed=false){
   const title=setup?'Create the priest’s account':'Log in'
   return page(title,`<form class="account" method="post" action="/admin/${setup?'signup':'login'}">
     <h1>${title}</h1>
     ${created?'<p role="status">Account created. Please log in.</p>':''}
+    ${changed?'<p role="status">Password changed. Log in with your new password.</p>':''}
     ${setup?'<p>Registration closes once this account is created.</p><label>Private setup code<input type="password" name="code" required autocomplete="off"></label>':''}
     <label>Email address<input type="email" name="email" autocomplete="username" maxlength="254" required></label>
     <label>Password<input id="password" name="password" type="password" autocomplete="${setup?'new':'current'}-password" minlength="12" maxlength="128" required></label>
     <button type="button" id="peek" aria-controls="password" aria-pressed="false">Show password</button>
     ${setup?'<p>Use at least 12 characters.</p>':''}
-    <button class="primary">${setup?'Create account':'Log in'}</button></form>`)
+    <button class="primary">${setup?'Create account':'Log in'}</button>
+    ${setup?'':'<p><a href="/admin/forgot">Forgot password?</a></p>'}</form>`)
 }
 function dashboard(key,data,revision,saved){
   const photos=key==='photos'

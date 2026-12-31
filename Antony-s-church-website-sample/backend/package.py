@@ -5,8 +5,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 root = Path(__file__).resolve().parents[1]
 files = ['server.js', 'package.json', 'package-lock.json', 'robots.txt', 'sitemap.xml']
 files += ['backend/' + f for f in (
-    'admin.cjs', 'content.cjs', 'server.cjs', 'store.cjs', 'directory.json',
-    'controls.js', 'style.css')]
+    'admin.cjs', 'content.cjs', 'server.cjs', 'store.cjs', 'mysql.cjs', 'directory.json',
+    'controls.js', 'style.css', 'recovery.cjs')]
 for folder in ('home', 'shared', 'about', 'about/history', 'contact us', 'events',
                'gallery', 'mass-timings', 'ministries'):
     for asset in sorted((root / folder).iterdir()):

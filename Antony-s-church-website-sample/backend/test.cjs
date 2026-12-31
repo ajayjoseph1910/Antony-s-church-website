@@ -5,12 +5,19 @@ const {open}=require('./store.cjs')
 const {createServer}=require('./server.cjs')
 
 test('one-time account and publishing through the HTTP server',async t=>{
-  const db=open(':memory:')
+  assert.equal(process.env.DB_NAME,'shrine_test')
+  assert.ok(!process.env.DATABASE_URL)
+  const db=await open()
   const origin='http://localhost:3000'
-  const server=createServer(db,origin,'setup')
+  const outbox=[]
+  const transport=require('./recovery.cjs').mailer({RESEND_API_KEY:'test-only'},async(url,options)=>{
+    outbox.push({url,auth:options.headers.Authorization,...JSON.parse(options.body)})
+    return new Response('{}')
+  })
+  const server=createServer(db,origin,'setup',transport)
   server.listen(0,'127.0.0.1')
   await once(server,'listening')
-  t.after(()=>{server.close();db.close()})
+  t.after(async()=>{server.close();await db.close()})
   const base='http://127.0.0.1:'+server.address().port
   let cookie=''
   const get=async path=>(await fetch(base+path,{headers:{cookie}})).text()
@@ -87,7 +94,40 @@ test('one-time account and publishing through the HTTP server',async t=>{
   }
   await publish('mass',{index:0,action:'delete'})
   for(const path of [home,'/mass-timings/mass-timings.html','/home/tamil.html'])assert.doesNotMatch(await get(path),/காலை 8.45/)
+  assert.match(await get('/admin/forgot'),/Registered email/)
+  await post('forgot',{email:'wrong@example.org'})
+  assert.equal(outbox.length,0)
+  await post('forgot',{email:credentials.email},403,'https://example.org')
+  await post('forgot',{email:credentials.email})
+  await post('forgot',{email:credentials.email})
+  assert.equal(outbox.length,1)
+  assert.equal(outbox[0].url,'https://api.resend.com/emails')
+  assert.equal(outbox[0].auth,'Bearer test-only')
+  assert.deepEqual(outbox[0].to,[credentials.email])
+  const code=outbox[0].text.match(/\b\d{8}\b/)[0]
+  const password='new example password'
+  const change={code,password,confirm:password}
+  await post('reset',{...change,confirm:'mismatch'},400)
+  await post('reset',{...change,code:'wrong'},400)
+  await post('reset',change)
+  await post('reset',change,400)
+  await post('save/council',{},401)
+  await post('login',credentials,401)
+  cookie=(await post('login',{email:credentials.email,password})).headers.get('set-cookie').split(';')[0]
+  assert.match(await get('/admin/'),/Log out/)
   await post('logout',{})
   await post('save/council',{},401)
   assert.equal((await fetch(base+'/backend/server.cjs')).status,404)
+})
+
+test('reset expires and rejects further attempts after five mistakes',()=>{
+  let now=0,code
+  const user={email:'office@example.org',salt:'test'}
+  const recovery=require('./recovery.cjs').recovery({async sendMail(m){code=m.text.match(/\b\d{8}\b/)[0]}},()=>now)
+  recovery.request(user.email,user)
+  now+=600000
+  assert.equal(recovery.consume(code,user),false)
+  recovery.request(user.email,user)
+  for(let i=0;i<5;i++)assert.equal(recovery.consume('invalid',user),false)
+  assert.equal(recovery.consume(code,user),false)
 })

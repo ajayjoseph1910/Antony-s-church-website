@@ -1,7 +1,7 @@
 const http=require('node:http')
 const fs=require('node:fs')
 const path=require('node:path')
-const os=require('node:os')
+
 const {randomBytes,scrypt,timingSafeEqual}=require('node:crypto')
 const derive=require('node:util').promisify(scrypt)
 const {open,check,update}=require('./store.cjs')
@@ -34,7 +34,9 @@ async function readForm(req,limit=64*1024){
     return await new Response(Buffer.concat(chunks),{headers:{'Content-Type':req.headers['content-type']||''}}).formData()
   }catch{check(false)}
 }
-function createServer(db,origin,setupCode){
+const {mailer,recovery,form:recoveryForm}=require('./recovery.cjs')
+function createServer(db,origin,setupCode,transport=mailer()){
+  const reset=recovery(transport)
   const secure=origin.startsWith('https:')
   const sessions=new Map()
   // One account behind a proxy. Never use untrusted forwarding headers as client IDs.
@@ -42,8 +44,6 @@ function createServer(db,origin,setupCode){
   const cookie=secure?'__Host-parish':'parish'
   const lifetime=8*3600
   const cookieValue=id=>`${cookie}=${id}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${id?lifetime:0}${secure?'; Secure':''}`
-  const priest=()=>db.prepare('SELECT * FROM priest').get()
-  const state=()=>db.prepare('SELECT * FROM content').get()
   let active=0
   return http.createServer({headersTimeout:15000,requestTimeout:60000},async(req,res)=>{
     const send=(body,status=200,type=types['.html'])=>{
@@ -71,12 +71,12 @@ function createServer(db,origin,setupCode){
         if(file==='/admin')return redirect('/admin/')
         const asset=assets.get(file)
         if(file.startsWith('/media/')||/\.(jpg|png)$/.test(file)){
-          const picture=db.prepare('SELECT * FROM images WHERE src=?').get(file)
+          const picture=await db.image(file)
           if(picture)return send(picture.bytes,200,picture.mime)
         }
         if(asset){
           const ext=path.extname(asset)
-          if(ext==='.html')return send(render(file,fs.readFileSync(asset,'utf8'),JSON.parse(state().data)))
+          if(ext==='.html')return send(render(file,fs.readFileSync(asset,'utf8'),JSON.parse((await db.state()).data)))
           res.setHeader('Cache-Control','no-cache')
           res.setHeader('Content-Type',types[ext])
           res.setHeader('Content-Length',fs.statSync(asset).size)
@@ -90,18 +90,41 @@ function createServer(db,origin,setupCode){
       res.setHeader('X-Robots-Tag','noindex, nofollow')
       res.setHeader('Content-Security-Policy',"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
       const now=Date.now()
-      for(const [id,end] of sessions)if(end<=now)sessions.delete(id)
+      for(const [id,session] of sessions)if(session.end<=now)sessions.delete(id)
       const sid=(req.headers.cookie||'').split(/;\s*/).find(s=>s.startsWith(cookie+'='))?.split('=')[1]
-      const user=priest()
+      const user=await db.priest()
+      if(sessions.get(sid)?.salt!==user?.salt)sessions.delete(sid)
+      if(!user&&!setupCode)return send(page('Parish office','<h1>Registration is disabled</h1><p>Contact the website administrator for first setup.</p>'),503)
       if(get && file==='/admin/'){
-        if(!sessions.has(sid))return send(account(!user,user&&url.searchParams.has('created')))
+        if(!sessions.has(sid))return send(account(!user,user&&url.searchParams.has('created'),user&&url.searchParams.has('changed')))
         const key=url.searchParams.get('section')||'announcements'
         check(Object.hasOwn(labels,key))
-        const {data,revision}=state()
+        const {data,revision}=await db.state()
         return send(dashboard(key,JSON.parse(data),revision,url.searchParams.has('saved')))
       }
+      const recoveryRoute=user&&(file==='/admin/forgot'||file==='/admin/reset')
+      if(recoveryRoute&&!reset.enabled)return send(page('Password recovery','<div class="account"><h1>Password recovery</h1><p>Email recovery is unavailable. Please contact the site administrator.</p><a href="/admin/">Back to login</a></div>'),503)
+      if(get&&recoveryRoute)return send(recoveryForm(file==='/admin/reset'))
       check(req.method==='POST','Page not found.',404)
       check(req.headers.origin===origin,'Open the editor using its configured address.',403)
+      if(recoveryRoute){
+        const form=await readForm(req,8192)
+        if(file==='/admin/forgot'){
+          reset.request(String(form.get('email')||'').trim().toLowerCase(),user)
+          return redirect('/admin/reset')
+        }
+        const password=form.get('password')
+        if(typeof password!=='string'||password.length<12||password.length>128||password!==form.get('confirm'))
+          return send(recoveryForm(true,'Enter the same 12–128 character password twice.'),400)
+        if(!reset.consume(String(form.get('code')||'').trim(),user))
+          return send(recoveryForm(true,'Invalid or expired code. Try again or request another code.'),400)
+        const salt=token()
+        check(await db.resetPassword(user.salt,salt,await hash(password,salt)),'Request another code.',409)
+        sessions.clear()
+        attempts=[]
+        res.setHeader('Set-Cookie',cookieValue(''))
+        return redirect('/admin/?changed')
+      }
       if(file==='/admin/signup'||file==='/admin/login'){
         const signup=file==='/admin/signup'
         check(!signup||!user,'Registration is closed.',409)
@@ -121,8 +144,7 @@ function createServer(db,origin,setupCode){
         active++
         try{digest=await hash(password,salt)}finally{active--}
         if(signup){
-          const result=db.prepare('INSERT OR IGNORE INTO priest VALUES(1,?,?,?)').run(email,salt,digest)
-          check(result.changes===1,'Registration is closed.',409)
+          check(await db.signup(email,salt,digest),'Registration is closed.',409)
           setupCode=null
           return redirect('/admin/?created')
         }
@@ -131,7 +153,7 @@ function createServer(db,origin,setupCode){
         sessions.delete(sid)
         if(sessions.size>=8)sessions.delete(sessions.keys().next().value)
         const id=token()
-        sessions.set(id,Date.now()+lifetime*1000)
+        sessions.set(id,{end:Date.now()+lifetime*1000,salt:user.salt})
         res.setHeader('Set-Cookie',cookieValue(id))
         return redirect('/admin/')
       }
@@ -144,43 +166,54 @@ function createServer(db,origin,setupCode){
       const key=file.match(/^\/admin\/save\/([a-z]+)$/)?.[1]
       check(key && Object.hasOwn(labels,key))
       const form=await readForm(req,key==='photos'?6*1024*1024:64*1024)
-      check(sessions.get(sid)>Date.now(),'Log in again.',401)
+      check(sessions.get(sid)?.end>Date.now(),'Log in again.',401)
       await update(db,key,form)
       return redirect('/admin/?section='+key+'&saved')
     }catch(err){
-      if(!err.status)console.error(err)
+      if(!err.status)console.error('Request failed',err.code||err.name)
       send(page('Parish office',`<h1>${err.status?escape(err.message):'Request failed.'}</h1><a href="/admin/">Return to parish office</a>`),err.status||500)
     }
   })
 }
-function start(){
-  process.umask(0o077)
+async function start(){
   const port=Number(process.env.PORT||3000)
-  const origin=process.env.SITE_ORIGIN||'http://localhost:'+port
-  const production=process.env.NODE_ENV==='production'||origin.startsWith('https:')
-  if(production){
-    if(!origin.startsWith('https://')||new URL(origin).origin!==origin)throw Error('Set SITE_ORIGIN to the exact HTTPS origin without a trailing slash')
-    if(!path.isAbsolute(process.env.PARISH_DATA||''))throw Error('Set PARISH_DATA to an absolute persistent directory')
-  }else if(origin!=='http://localhost:'+port)throw Error('Use HTTPS for public hosting')
-  const dir=path.resolve(process.env.PARISH_DATA||path.join(os.homedir(),'.stantonysshrinetuty'))
-  const relative=path.relative(root,dir)
-  if(!path.isAbsolute(relative)&&relative!=='..'&&!relative.startsWith('..'+path.sep))throw Error('Keep PARISH_DATA outside the website folder')
-  const file=path.join(dir,'parish.sqlite')
+  const production=process.env.NODE_ENV==='production'
+  const origin=process.env.SITE_ORIGIN||(production?'https://stantonysshrinetuty.com':'http://localhost:'+port)
+  if(production&&(!origin.startsWith('https://')||new URL(origin).origin!==origin))throw Error('Invalid HTTPS origin')
   const secret=process.env.PARISH_SETUP_CODE
-  if(production && !fs.existsSync(file) && !secret)throw Error('Database missing. Restore your backup or configure first signup.')
-  if(production && secret && !/^[a-f0-9]{48}$/i.test(secret))throw Error('Use 48 random hexadecimal characters for PARISH_SETUP_CODE')
-  fs.mkdirSync(dir,{recursive:true,mode:0o700})
-  const db=open(file)
-  const code=db.prepare('SELECT id FROM priest').get()?null:production?secret:randomBytes(10).toString('hex')
-  if(production && code===undefined)throw Error('Configure PARISH_SETUP_CODE for first signup')
-  const server=createServer(db,origin,code).listen(port,production?'0.0.0.0':'127.0.0.1',()=>{
+  if(secret&&!/^[a-f0-9]{48}$/i.test(secret))throw Error('Invalid setup code format')
+  const host=production?'0.0.0.0':'127.0.0.1'
+  // hPanel can create its database connection after the initial deployment.
+  if(production&&!process.env.DATABASE_URL&&!process.env.DB_NAME){
+    console.warn('Connect Hostinger MySQL and restart the app.')
+    return http.createServer((req,res)=>{
+      res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'})
+      res.end("St. Antony's Shrine - Website setup in progress.")
+    }).listen(port,host)
+  }
+  const db=await open()
+  const user=await db.priest()
+  const code=user?null:production?secret:randomBytes(10).toString('hex')
+  const server=createServer(db,origin,code).listen(port,host,()=>{
     console.log('Parish office '+origin+'/admin/')
     if(code&&!production)console.log('Private one-time signup code:',code)
   })
-  const shutdown=()=>server.close(()=>db.close())
+  const shutdown=()=>server.close()
+  const cleanup=()=>{
+    process.off('SIGTERM',shutdown)
+    process.off('SIGINT',shutdown)
+    db.close().catch(()=>console.error('Database shutdown failed'))
+  }
+  server.once('close',cleanup)
   process.once('SIGTERM',shutdown)
   process.once('SIGINT',shutdown)
   return server
 }
-if(require.main===module)start()
-module.exports={createServer,start}
+function launch(){
+  start().catch(err=>{
+    console.error('Startup failed. Check MySQL and site settings.',err.code||err.name)
+    process.exitCode=1
+  })
+}
+if(require.main===module)launch()
+module.exports={createServer,start,launch}

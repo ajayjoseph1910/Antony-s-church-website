@@ -1,33 +1,76 @@
-# St. Antony’s Shrine parish office
+﻿# St. Antony's Shrine | MySQL edition
 
-Use Node.js 24. From the project root run `npm ci` once, then `npm start`. Keep that terminal running. Open [Parish Office](http://localhost:3000/admin/) or follow the footer link at [the homepage](http://localhost:3000/). Live Server and opening HTML files directly show the static fallback only.
+## See the website locally
 
-## First signup
+Run npm run preview from the project folder. Open http://localhost:3000 and
+http://localhost:3000/admin/ in your browser. Use the setup code printed in
+the terminal. The preview creates its own temporary MySQL instance. All
+preview accounts and changes disappear when you stop it with Ctrl+C.
 
-Give the priest the private code printed by the server over a trusted channel. Enter that code, an email and a password of 12–128 characters. Show password toggles visibility. Creating the only account opens login. Restarting before signup changes the code. After signup the database prevents additional accounts, even after restarts. Keep the password in a password manager. There is no email reset service.
+Run npm test to run both integration tests against disposable MySQL databases.
+These commands use the installed MySQL 8.0 server executable on Windows.
+Set MYSQLD_PATH if your MySQL server executable is installed elsewhere.
 
-Log out after editing. Sessions expire after eight hours or when the process restarts. Multiple failed attempts from the same connection address can temporarily block login for one minute.
+## Save local edits
 
-## Publishing
+For a persistent local site, create a private MySQL database and dedicated user
+with access to it. Put the following settings in a local .env file, replacing
+the example values. Keep the file private. Start with npm start on Node 24.
+Use the setup code shown in the terminal during the first local registration.
 
-Open a section and expand a row to edit it, or use Add new entry. Publish saves one row immediately. Reload the public page to see the result. Reload other open editor tabs after a save. Only enter information intended for public display.
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_NAME=your_database
+    DB_USER=your_database_user
+    DB_PASSWORD="your_database_password"
 
-- Add announcements newest first. Mass timings feed the homepage, weekly schedule and Tamil guide. Special festival events remain separate.
-- Images accepts JPEG, PNG and WebP up to 5 MB. The Gallery and Homepage gallery boxes control the two photo lists. Replacing a built-in image also updates its other uses, including the banner or priest portraits. Restore original resets that entry. Delete removes a newly uploaded entry.
-- Enter one contact per line with Tamil names in the same order. Use Zone contacts to update the three existing zones. Keep original group numbers such as 1அ when editing.
-- The first start imports backend/directory.json and the initial settings in backend/content.cjs. Later edits are stored in SQLite. Keep the paired HTML comment markers when editing page templates.
+The app creates shrine_priest, shrine_content and shrine_images automatically.
+Existing SQLite accounts, edits and uploads are not imported. Keep a private
+backup of parish.sqlite for any future migration.
 
-## Hosting and backups
+## Hostinger
 
-The default database is `.stantonysshrinetuty/parish.sqlite` under the account running Node's home directory. It contains the priest account, published content and uploaded photographs. Set PARISH_DATA to an absolute persistent directory outside the website if needed. Keep it private. Stop the server before copying the database for backup or restoring it. Back up the website files separately. Moving to a new machine requires the same database to retain the account and content.
+Use a Node.js 24 web app with npm, optional dependencies and server.js as
+the production entry point. Use one process. Set NODE_ENV to production and
+SITE_ORIGIN to https://stantonysshrinetuty.com without a trailing slash.
+Enable HTTPS and forward www to the canonical domain. Hostinger supplies PORT.
 
-### Hostinger launch
+Connect a dedicated Hostinger MySQL database through Add to app. Keep the
+generated DATABASE_URL across releases. The app accepts local MySQL on
+127.0.0.1. You can also use the individual settings above without DATABASE_URL.
+An unconfigured production app shows a setup message.
 
-1. Confirm the plan supports a Node.js 24 web app with a custom entry point, native npm modules and a private writable directory that persists across redeployments. Confirm the absolute path with Hostinger. If storage is ephemeral, use a persistent VPS or migrate the database before launch.
-2. Back up the current database before starting this release. The first launch on an older database updates the two PDF directories once. The ZIP excludes all local database changes, uploads and accounts. To retain them, transfer a stopped database privately into the persistent directory as parish.sqlite.
-3. Create a Node.js web app in hPanel. Upload dist/shrine-hostinger.zip, select Node 24 and server.js as the entry point. Install dependencies from the lockfile with optional dependencies enabled for Sharp. No frontend build is required. Use a single process. Never serve the project folder directly through a static file server.
-4. Set NODE_ENV to production, SITE_ORIGIN to https://stantonysshrinetuty.com without a trailing slash and PARISH_DATA to the confirmed absolute private directory outside the deployment. Use the platform PORT. Force HTTPS, redirect www to the canonical host, block direct public access to the backend port and forward all paths through the proxy. Preserve the Origin header. Allow 6 MB uploads. Bypass shared caches for /admin/, HTML and uploaded photos. Use edge rate limits for login and signup. The app shares eight attempts per minute across the single account.
-5. For a new account only, generate a random setup code privately with `node -p "require('node:crypto').randomBytes(24).toString('hex')"`. Set it as PARISH_SETUP_CODE in hPanel. Use it at /admin/ over HTTPS. Remove the variable after signup and redeploy. Confirm login still works. If storage disappears, restore the database before continuing.
-6. Verify the domain, HTTPS redirect, Tamil switch, map, PDF, image publishing, login and logout. Check edits survive a redeploy. Schedule private database backups and test restoration.
+For first signup, create a private 48-character code using this command.
 
-Run `npm test` locally for isolated HTTP and production configuration tests. Rebuild the archive with `python backend/package.py` from the project root after changes.
+    node -p "require('node:crypto').randomBytes(24).toString('hex')"
+
+Set PARISH_SETUP_CODE in the hosting environment, then redeploy. Register at
+/admin/ over HTTPS. Remove the code after registration and redeploy. Confirm
+the account, an announcement and an uploaded photo survive a redeploy.
+
+Publish saves one editor row at a time. Reload the public page to see changes.
+Use one contact per line with matching Tamil names in the same order. Empty
+translations use English. Uploaded JPEG, PNG and WebP photos must be 5 MB or
+less and at most 25 megapixels. Log out after editing.
+
+Back up the entire MySQL database including binary photo data before updates.
+Keep a separate copy off the hosting account and test restoring into a separate
+database. Code updates alone do not restore lost MySQL records.
+
+## Forgot password
+
+Verify stantonysshrinetuty.com in Resend using its DNS instructions. Create
+a sending-only API key restricted to that domain. Save it privately in hPanel
+as RESEND_API_KEY and redeploy. The default sender is
+recovery@stantonysshrinetuty.com. Set RESEND_FROM to a plain email address
+if using another verified sending domain. Remove obsolete SMTP variables.
+No mailbox password is needed. Login works without the key, but recovery
+requires it. Test live delivery after deployment.
+
+On /admin/ choose Forgot password?, enter the registered admin email, then
+enter the eight-digit code from that inbox and the new password twice.
+Only the registered address can receive codes. Each code expires in ten
+minutes, after five incorrect guesses, on replacement or on server restart.
+Wait at least one minute between requests. At most five codes are sent each
+hour per running server. Changing the password ends existing login sessions.
+Verify delivery to the registered mailbox after configuring the live site.

@@ -766,7 +766,17 @@ footer a:hover {
     }
 
     .serving-section {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        overflow-wrap: anywhere;
+    }
+
+    html[lang="ta"] .serving-section .small-title {
+        letter-spacing: normal;
+    }
+
+    html[lang="ta"] .serving-section h2 {
+        font-size: clamp(22px, 7vw, 32px);
+        line-height: 1.5;
     }
 
     .serving-image {
